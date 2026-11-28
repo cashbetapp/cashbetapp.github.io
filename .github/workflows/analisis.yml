@@ -1,0 +1,45 @@
+name: Análisis de resultados (no publica la app)
+
+# Descifra el registro, cuenta los picks que salieron en la app (acierto y ROI por grupo)
+# y deja SOLO los totales en la rama "analisis". No toca main, la app ni la rama datos.
+on:
+  push:
+    branches: [main]
+    paths: ["robot/analisis.py", ".github/workflows/analisis.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  analisis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Traer la rama datos (solo lectura)
+        run: |
+          git clone -q --depth 1 --branch datos "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
+          rm -rf data/.git
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descifrar el registro
+        env:
+          ROBOT_PASS: ${{ secrets.ROBOT_PASS }}
+        run: |
+          pip install -q cryptography
+          python robot/privado.py descifrar data
+      - name: Analizar
+        working-directory: robot
+        run: python analisis.py 2026-11-13
+      - name: Guardar los totales en la rama analisis
+        run: |
+          mkdir out && cp data/analisis.json out/
+          cd out
+          git init -q -b analisis
+          git config user.name "robot-cashbet"
+          git config user.email "robot-cashbet@users.noreply.github.com"
+          git add -A
+          git commit -q -m "analisis $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" analisis
