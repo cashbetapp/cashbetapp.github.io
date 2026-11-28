@@ -1,0 +1,1566 @@
+{
+ "generado": "2026-11-28T20:34Z",
+ "desde": "2026-11-13",
+ "picks_vistos": 1326,
+ "global": {
+  "todos": {
+   "n": 850,
+   "aciertos": 551,
+   "nulos": 77,
+   "pendientes": 399,
+   "acierto": 64.8,
+   "prob_media": 68.7,
+   "con_cuota_real": 273,
+   "roi": {
+    "n": 273,
+    "u": -14.72,
+    "pct": -5.4,
+    "cuota_media": 1.8
+   }
+  }
+ },
+ "banda": {
+  "65-69 %": {
+   "n": 112,
+   "aciertos": 64,
+   "nulos": 1,
+   "pendientes": 7,
+   "acierto": 57.1,
+   "prob_media": 66.8,
+   "con_cuota_real": 112,
+   "roi": {
+    "n": 112,
+    "u": -0.68,
+    "pct": -0.6,
+    "cuota_media": 1.76
+   }
+  },
+  "70-73 %": {
+   "n": 593,
+   "aciertos": 415,
+   "nulos": 75,
+   "pendientes": 391,
+   "acierto": 70.0,
+   "prob_media": 70.8,
+   "con_cuota_real": 16,
+   "roi": {
+    "n": 16,
+    "u": -0.4,
+    "pct": -2.5,
+    "cuota_media": 1.74
+   }
+  },
+  "74 %+": {
+   "n": 4,
+   "aciertos": 1,
+   "nulos": 0,
+   "pendientes": 1,
+   "acierto": 25.0,
+   "prob_media": 75.4,
+   "con_cuota_real": 4,
+   "roi": {
+    "n": 4,
+    "u": -2.19,
+    "pct": -54.8,
+    "cuota_media": 1.66
+   }
+  },
+  "menos de 65 %": {
+   "n": 141,
+   "aciertos": 71,
+   "nulos": 1,
+   "pendientes": 0,
+   "acierto": 50.4,
+   "prob_media": 61.4,
+   "con_cuota_real": 141,
+   "roi": {
+    "n": 141,
+    "u": -11.45,
+    "pct": -8.1,
+    "cuota_media": 1.84
+   }
+  }
+ },
+ "deporte": {
+  "futbol": {
+   "n": 577,
+   "aciertos": 406,
+   "nulos": 75,
+   "pendientes": 389,
+   "acierto": 70.4,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "nba": {
+   "n": 273,
+   "aciertos": 145,
+   "nulos": 2,
+   "pendientes": 10,
+   "acierto": 53.1,
+   "prob_media": 64.3,
+   "con_cuota_real": 273,
+   "roi": {
+    "n": 273,
+    "u": -14.72,
+    "pct": -5.4,
+    "cuota_media": 1.8
+   }
+  }
+ },
+ "coleccion": {
+  "extra": {
+   "n": 556,
+   "aciertos": 388,
+   "nulos": 75,
+   "pendientes": 377,
+   "acierto": 69.8,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "partidos": {
+   "n": 21,
+   "aciertos": 18,
+   "nulos": 0,
+   "pendientes": 12,
+   "acierto": 85.7,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "props": {
+   "n": 273,
+   "aciertos": 145,
+   "nulos": 2,
+   "pendientes": 10,
+   "acierto": 53.1,
+   "prob_media": 64.3,
+   "con_cuota_real": 273,
+   "roi": {
+    "n": 273,
+    "u": -14.72,
+    "pct": -5.4,
+    "cuota_media": 1.8
+   }
+  }
+ },
+ "tipo": {
+  "Córners (equipo) · Menos": {
+   "n": 20,
+   "aciertos": 11,
+   "nulos": 0,
+   "pendientes": 10,
+   "acierto": 55.0,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Córners (equipo) · Más": {
+   "n": 19,
+   "aciertos": 15,
+   "nulos": 1,
+   "pendientes": 13,
+   "acierto": 78.9,
+   "prob_media": 70.9,
+   "con_cuota_real": 0
+  },
+  "Córners (partido) · Menos": {
+   "n": 11,
+   "aciertos": 7,
+   "nulos": 0,
+   "pendientes": 10,
+   "acierto": 63.6,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Córners (partido) · Más": {
+   "n": 13,
+   "aciertos": 9,
+   "nulos": 0,
+   "pendientes": 5,
+   "acierto": 69.2,
+   "prob_media": 70.9,
+   "con_cuota_real": 0
+  },
+  "Faltas (equipo) · Menos": {
+   "n": 10,
+   "aciertos": 8,
+   "nulos": 0,
+   "pendientes": 2,
+   "acierto": 80.0,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Faltas (equipo) · Más": {
+   "n": 7,
+   "aciertos": 5,
+   "nulos": 0,
+   "pendientes": 2,
+   "acierto": 71.4,
+   "prob_media": 71.0,
+   "con_cuota_real": 0
+  },
+  "Faltas (jugador) · Menos": {
+   "n": 96,
+   "aciertos": 74,
+   "nulos": 20,
+   "pendientes": 66,
+   "acierto": 77.1,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Faltas (jugador) · Más": {
+   "n": 83,
+   "aciertos": 47,
+   "nulos": 15,
+   "pendientes": 55,
+   "acierto": 56.6,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "Faltas (partido) · Menos": {
+   "n": 8,
+   "aciertos": 8,
+   "nulos": 0,
+   "pendientes": 9,
+   "acierto": 100.0,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Faltas (partido) · Más": {
+   "n": 2,
+   "aciertos": 1,
+   "nulos": 0,
+   "pendientes": 6,
+   "acierto": 50.0,
+   "prob_media": 71.3,
+   "con_cuota_real": 0
+  },
+  "Jugador NBA · Asistencias · Menos": {
+   "n": 20,
+   "aciertos": 12,
+   "nulos": 0,
+   "pendientes": 2,
+   "acierto": 60.0,
+   "prob_media": 65.8,
+   "con_cuota_real": 20,
+   "roi": {
+    "n": 20,
+    "u": 0.26,
+    "pct": 1.3,
+    "cuota_media": 1.7
+   }
+  },
+  "Jugador NBA · Asistencias · Más": {
+   "n": 2,
+   "aciertos": 1,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 50.0,
+   "prob_media": 66.9,
+   "con_cuota_real": 2,
+   "roi": {
+    "n": 2,
+    "u": -0.39,
+    "pct": -19.5,
+    "cuota_media": 1.65
+   }
+  },
+  "Jugador NBA · Ast+Reb · Menos": {
+   "n": 25,
+   "aciertos": 12,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 48.0,
+   "prob_media": 63.6,
+   "con_cuota_real": 25,
+   "roi": {
+    "n": 25,
+    "u": -4.21,
+    "pct": -16.8,
+    "cuota_media": 1.75
+   }
+  },
+  "Jugador NBA · Ast+Reb · Más": {
+   "n": 5,
+   "aciertos": 3,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 60.0,
+   "prob_media": 64.3,
+   "con_cuota_real": 5,
+   "roi": {
+    "n": 5,
+    "u": 0.39,
+    "pct": 7.8,
+    "cuota_media": 1.86
+   }
+  },
+  "Jugador NBA · Pts+Ast · Menos": {
+   "n": 31,
+   "aciertos": 15,
+   "nulos": 0,
+   "pendientes": 1,
+   "acierto": 48.4,
+   "prob_media": 63.5,
+   "con_cuota_real": 31,
+   "roi": {
+    "n": 31,
+    "u": -3.68,
+    "pct": -11.9,
+    "cuota_media": 1.82
+   }
+  },
+  "Jugador NBA · Pts+Ast · Más": {
+   "n": 2,
+   "aciertos": 0,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 0.0,
+   "prob_media": 65.8,
+   "con_cuota_real": 2,
+   "roi": {
+    "n": 2,
+    "u": -2,
+    "pct": -100.0,
+    "cuota_media": 1.82
+   }
+  },
+  "Jugador NBA · Pts+Reb · Menos": {
+   "n": 31,
+   "aciertos": 17,
+   "nulos": 0,
+   "pendientes": 2,
+   "acierto": 54.8,
+   "prob_media": 63.9,
+   "con_cuota_real": 31,
+   "roi": {
+    "n": 31,
+    "u": 0.62,
+    "pct": 2.0,
+    "cuota_media": 1.84
+   }
+  },
+  "Jugador NBA · Pts+Reb · Más": {
+   "n": 2,
+   "aciertos": 2,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 100.0,
+   "prob_media": 66.0,
+   "con_cuota_real": 2,
+   "roi": {
+    "n": 2,
+    "u": 1.43,
+    "pct": 71.5,
+    "cuota_media": 1.71
+   }
+  },
+  "Jugador NBA · Pts+Reb+Ast · Menos": {
+   "n": 23,
+   "aciertos": 15,
+   "nulos": 0,
+   "pendientes": 2,
+   "acierto": 65.2,
+   "prob_media": 65.7,
+   "con_cuota_real": 23,
+   "roi": {
+    "n": 23,
+    "u": 4.02,
+    "pct": 17.5,
+    "cuota_media": 1.81
+   }
+  },
+  "Jugador NBA · Pts+Reb+Ast · Más": {
+   "n": 4,
+   "aciertos": 4,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 100.0,
+   "prob_media": 64.5,
+   "con_cuota_real": 4,
+   "roi": {
+    "n": 4,
+    "u": 3.63,
+    "pct": 90.8,
+    "cuota_media": 1.91
+   }
+  },
+  "Jugador NBA · Puntos · Menos": {
+   "n": 41,
+   "aciertos": 22,
+   "nulos": 1,
+   "pendientes": 2,
+   "acierto": 53.7,
+   "prob_media": 62.5,
+   "con_cuota_real": 41,
+   "roi": {
+    "n": 41,
+    "u": -0.14,
+    "pct": -0.3,
+    "cuota_media": 1.87
+   }
+  },
+  "Jugador NBA · Puntos · Más": {
+   "n": 11,
+   "aciertos": 8,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 72.7,
+   "prob_media": 66.0,
+   "con_cuota_real": 11,
+   "roi": {
+    "n": 11,
+    "u": 2.74,
+    "pct": 24.9,
+    "cuota_media": 1.8
+   }
+  },
+  "Jugador NBA · Rebotes · Menos": {
+   "n": 42,
+   "aciertos": 20,
+   "nulos": 1,
+   "pendientes": 0,
+   "acierto": 47.6,
+   "prob_media": 65.0,
+   "con_cuota_real": 42,
+   "roi": {
+    "n": 42,
+    "u": -6.94,
+    "pct": -16.5,
+    "cuota_media": 1.76
+   }
+  },
+  "Jugador NBA · Rebotes · Más": {
+   "n": 4,
+   "aciertos": 2,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 50.0,
+   "prob_media": 70.2,
+   "con_cuota_real": 4,
+   "roi": {
+    "n": 4,
+    "u": -0.74,
+    "pct": -18.5,
+    "cuota_media": 1.79
+   }
+  },
+  "Jugador NBA · Triples · Menos": {
+   "n": 30,
+   "aciertos": 12,
+   "nulos": 0,
+   "pendientes": 1,
+   "acierto": 40.0,
+   "prob_media": 64.1,
+   "con_cuota_real": 30,
+   "roi": {
+    "n": 30,
+    "u": -9.71,
+    "pct": -32.4,
+    "cuota_media": 1.78
+   }
+  },
+  "Partido · fútbol · 12": {
+   "n": 8,
+   "aciertos": 6,
+   "nulos": 0,
+   "pendientes": 6,
+   "acierto": 75.0,
+   "prob_media": 70.9,
+   "con_cuota_real": 0
+  },
+  "Partido · fútbol · 1X": {
+   "n": 2,
+   "aciertos": 2,
+   "nulos": 0,
+   "pendientes": 1,
+   "acierto": 100.0,
+   "prob_media": 70.5,
+   "con_cuota_real": 0
+  },
+  "Partido · fútbol · X2": {
+   "n": 1,
+   "aciertos": 1,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 100.0,
+   "prob_media": 71.0,
+   "con_cuota_real": 0
+  },
+  "Partido · fútbol · mas_1.5": {
+   "n": 1,
+   "aciertos": 1,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 100.0,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Partido · fútbol · mas_2.5": {
+   "n": 3,
+   "aciertos": 3,
+   "nulos": 0,
+   "pendientes": 1,
+   "acierto": 100.0,
+   "prob_media": 70.4,
+   "con_cuota_real": 0
+  },
+  "Partido · fútbol · menos_3.5": {
+   "n": 6,
+   "aciertos": 5,
+   "nulos": 0,
+   "pendientes": 4,
+   "acierto": 83.3,
+   "prob_media": 70.9,
+   "con_cuota_real": 0
+  },
+  "Tarjetas (equipo) · Menos": {
+   "n": 8,
+   "aciertos": 7,
+   "nulos": 1,
+   "pendientes": 1,
+   "acierto": 87.5,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "Tarjetas (equipo) · Más": {
+   "n": 1,
+   "aciertos": 0,
+   "nulos": 1,
+   "pendientes": 4,
+   "acierto": 0.0,
+   "prob_media": 71.0,
+   "con_cuota_real": 0
+  },
+  "Tarjetas (partido) · Menos": {
+   "n": 17,
+   "aciertos": 11,
+   "nulos": 0,
+   "pendientes": 9,
+   "acierto": 64.7,
+   "prob_media": 70.6,
+   "con_cuota_real": 0
+  },
+  "Tarjetas (partido) · Más": {
+   "n": 7,
+   "aciertos": 6,
+   "nulos": 0,
+   "pendientes": 5,
+   "acierto": 85.7,
+   "prob_media": 70.6,
+   "con_cuota_real": 0
+  },
+  "Tiros (equipo) · Menos": {
+   "n": 11,
+   "aciertos": 7,
+   "nulos": 0,
+   "pendientes": 7,
+   "acierto": 63.6,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Tiros (equipo) · Más": {
+   "n": 13,
+   "aciertos": 11,
+   "nulos": 0,
+   "pendientes": 10,
+   "acierto": 84.6,
+   "prob_media": 70.9,
+   "con_cuota_real": 0
+  },
+  "Tiros (jugador) · Menos": {
+   "n": 71,
+   "aciertos": 48,
+   "nulos": 21,
+   "pendientes": 52,
+   "acierto": 67.6,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Tiros (jugador) · Más": {
+   "n": 48,
+   "aciertos": 27,
+   "nulos": 11,
+   "pendientes": 31,
+   "acierto": 56.2,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Tiros (partido) · Menos": {
+   "n": 3,
+   "aciertos": 3,
+   "nulos": 0,
+   "pendientes": 1,
+   "acierto": 100.0,
+   "prob_media": 70.1,
+   "con_cuota_real": 0
+  },
+  "Tiros (partido) · Más": {
+   "n": 2,
+   "aciertos": 2,
+   "nulos": 0,
+   "pendientes": 3,
+   "acierto": 100.0,
+   "prob_media": 71.3,
+   "con_cuota_real": 0
+  },
+  "Tiros a puerta (equipo) · Menos": {
+   "n": 16,
+   "aciertos": 11,
+   "nulos": 0,
+   "pendientes": 9,
+   "acierto": 68.8,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "Tiros a puerta (equipo) · Más": {
+   "n": 15,
+   "aciertos": 12,
+   "nulos": 0,
+   "pendientes": 9,
+   "acierto": 80.0,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Tiros a puerta (jugador) · Menos": {
+   "n": 53,
+   "aciertos": 41,
+   "nulos": 2,
+   "pendientes": 39,
+   "acierto": 77.4,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Tiros a puerta (jugador) · Más": {
+   "n": 5,
+   "aciertos": 3,
+   "nulos": 3,
+   "pendientes": 4,
+   "acierto": 60.0,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "Tiros a puerta (partido) · Menos": {
+   "n": 7,
+   "aciertos": 5,
+   "nulos": 0,
+   "pendientes": 5,
+   "acierto": 71.4,
+   "prob_media": 70.6,
+   "con_cuota_real": 0
+  },
+  "Tiros a puerta (partido) · Más": {
+   "n": 10,
+   "aciertos": 9,
+   "nulos": 0,
+   "pendientes": 10,
+   "acierto": 90.0,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  }
+ },
+ "mercado": {
+  "Córners (equipo)": {
+   "n": 32,
+   "aciertos": 22,
+   "nulos": 1,
+   "pendientes": 23,
+   "acierto": 68.8,
+   "prob_media": 70.9,
+   "con_cuota_real": 0
+  },
+  "Córners (equipo) · liga nueva": {
+   "n": 7,
+   "aciertos": 4,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 57.1,
+   "prob_media": 70.6,
+   "con_cuota_real": 0
+  },
+  "Córners (partido)": {
+   "n": 22,
+   "aciertos": 15,
+   "nulos": 0,
+   "pendientes": 15,
+   "acierto": 68.2,
+   "prob_media": 70.9,
+   "con_cuota_real": 0
+  },
+  "Córners (partido) · liga nueva": {
+   "n": 2,
+   "aciertos": 1,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 50.0,
+   "prob_media": 70.4,
+   "con_cuota_real": 0
+  },
+  "Faltas (equipo)": {
+   "n": 12,
+   "aciertos": 8,
+   "nulos": 0,
+   "pendientes": 4,
+   "acierto": 66.7,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Faltas (equipo) · liga nueva": {
+   "n": 5,
+   "aciertos": 5,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 100.0,
+   "prob_media": 71.1,
+   "con_cuota_real": 0
+  },
+  "Faltas (jugador)": {
+   "n": 138,
+   "aciertos": 93,
+   "nulos": 18,
+   "pendientes": 120,
+   "acierto": 67.4,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "Faltas (jugador) · liga nueva": {
+   "n": 41,
+   "aciertos": 28,
+   "nulos": 17,
+   "pendientes": 1,
+   "acierto": 68.3,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "Faltas (partido)": {
+   "n": 5,
+   "aciertos": 5,
+   "nulos": 0,
+   "pendientes": 15,
+   "acierto": 100.0,
+   "prob_media": 70.9,
+   "con_cuota_real": 0
+  },
+  "Faltas (partido) · liga nueva": {
+   "n": 5,
+   "aciertos": 4,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 80.0,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "Goles": {
+   "n": 7,
+   "aciertos": 6,
+   "nulos": 0,
+   "pendientes": 5,
+   "acierto": 85.7,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Goles · liga nueva": {
+   "n": 3,
+   "aciertos": 3,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 100.0,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "Jugadores NBA · Asistencias": {
+   "n": 22,
+   "aciertos": 13,
+   "nulos": 0,
+   "pendientes": 2,
+   "acierto": 59.1,
+   "prob_media": 65.9,
+   "con_cuota_real": 22,
+   "roi": {
+    "n": 22,
+    "u": -0.13,
+    "pct": -0.6,
+    "cuota_media": 1.7
+   }
+  },
+  "Jugadores NBA · Ast+Reb": {
+   "n": 30,
+   "aciertos": 15,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 50.0,
+   "prob_media": 63.7,
+   "con_cuota_real": 30,
+   "roi": {
+    "n": 30,
+    "u": -3.82,
+    "pct": -12.7,
+    "cuota_media": 1.77
+   }
+  },
+  "Jugadores NBA · Pts+Ast": {
+   "n": 33,
+   "aciertos": 15,
+   "nulos": 0,
+   "pendientes": 1,
+   "acierto": 45.5,
+   "prob_media": 63.6,
+   "con_cuota_real": 33,
+   "roi": {
+    "n": 33,
+    "u": -5.68,
+    "pct": -17.2,
+    "cuota_media": 1.82
+   }
+  },
+  "Jugadores NBA · Pts+Reb": {
+   "n": 33,
+   "aciertos": 19,
+   "nulos": 0,
+   "pendientes": 2,
+   "acierto": 57.6,
+   "prob_media": 64.0,
+   "con_cuota_real": 33,
+   "roi": {
+    "n": 33,
+    "u": 2.05,
+    "pct": 6.2,
+    "cuota_media": 1.83
+   }
+  },
+  "Jugadores NBA · Pts+Reb+Ast": {
+   "n": 27,
+   "aciertos": 19,
+   "nulos": 0,
+   "pendientes": 2,
+   "acierto": 70.4,
+   "prob_media": 65.5,
+   "con_cuota_real": 27,
+   "roi": {
+    "n": 27,
+    "u": 7.65,
+    "pct": 28.3,
+    "cuota_media": 1.83
+   }
+  },
+  "Jugadores NBA · Puntos": {
+   "n": 52,
+   "aciertos": 30,
+   "nulos": 1,
+   "pendientes": 2,
+   "acierto": 57.7,
+   "prob_media": 63.3,
+   "con_cuota_real": 52,
+   "roi": {
+    "n": 52,
+    "u": 2.6,
+    "pct": 5.0,
+    "cuota_media": 1.85
+   }
+  },
+  "Jugadores NBA · Rebotes": {
+   "n": 46,
+   "aciertos": 22,
+   "nulos": 1,
+   "pendientes": 0,
+   "acierto": 47.8,
+   "prob_media": 65.4,
+   "con_cuota_real": 46,
+   "roi": {
+    "n": 46,
+    "u": -7.68,
+    "pct": -16.7,
+    "cuota_media": 1.76
+   }
+  },
+  "Jugadores NBA · Triples": {
+   "n": 30,
+   "aciertos": 12,
+   "nulos": 0,
+   "pendientes": 1,
+   "acierto": 40.0,
+   "prob_media": 64.1,
+   "con_cuota_real": 30,
+   "roi": {
+    "n": 30,
+    "u": -9.71,
+    "pct": -32.4,
+    "cuota_media": 1.78
+   }
+  },
+  "Resultado": {
+   "n": 7,
+   "aciertos": 5,
+   "nulos": 0,
+   "pendientes": 7,
+   "acierto": 71.4,
+   "prob_media": 71.1,
+   "con_cuota_real": 0
+  },
+  "Resultado · liga nueva": {
+   "n": 4,
+   "aciertos": 4,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 100.0,
+   "prob_media": 70.5,
+   "con_cuota_real": 0
+  },
+  "Tarjetas (equipo)": {
+   "n": 5,
+   "aciertos": 4,
+   "nulos": 2,
+   "pendientes": 5,
+   "acierto": 80.0,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "Tarjetas (equipo) · liga nueva": {
+   "n": 4,
+   "aciertos": 3,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 75.0,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Tarjetas (partido)": {
+   "n": 21,
+   "aciertos": 15,
+   "nulos": 0,
+   "pendientes": 14,
+   "acierto": 71.4,
+   "prob_media": 70.6,
+   "con_cuota_real": 0
+  },
+  "Tarjetas (partido) · liga nueva": {
+   "n": 3,
+   "aciertos": 2,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 66.7,
+   "prob_media": 70.3,
+   "con_cuota_real": 0
+  },
+  "Tiros (equipo)": {
+   "n": 20,
+   "aciertos": 16,
+   "nulos": 0,
+   "pendientes": 17,
+   "acierto": 80.0,
+   "prob_media": 70.9,
+   "con_cuota_real": 0
+  },
+  "Tiros (equipo) · liga nueva": {
+   "n": 4,
+   "aciertos": 2,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 50.0,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Tiros (jugador)": {
+   "n": 84,
+   "aciertos": 54,
+   "nulos": 21,
+   "pendientes": 83,
+   "acierto": 64.3,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Tiros (jugador) · liga nueva": {
+   "n": 35,
+   "aciertos": 21,
+   "nulos": 11,
+   "pendientes": 0,
+   "acierto": 60.0,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "Tiros (partido)": {
+   "n": 1,
+   "aciertos": 1,
+   "nulos": 0,
+   "pendientes": 4,
+   "acierto": 100.0,
+   "prob_media": 71.4,
+   "con_cuota_real": 0
+  },
+  "Tiros (partido) · liga nueva": {
+   "n": 4,
+   "aciertos": 4,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 100.0,
+   "prob_media": 70.4,
+   "con_cuota_real": 0
+  },
+  "Tiros a puerta (equipo)": {
+   "n": 22,
+   "aciertos": 18,
+   "nulos": 0,
+   "pendientes": 17,
+   "acierto": 81.8,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "Tiros a puerta (equipo) · liga nueva": {
+   "n": 9,
+   "aciertos": 5,
+   "nulos": 0,
+   "pendientes": 1,
+   "acierto": 55.6,
+   "prob_media": 70.9,
+   "con_cuota_real": 0
+  },
+  "Tiros a puerta (jugador)": {
+   "n": 53,
+   "aciertos": 41,
+   "nulos": 5,
+   "pendientes": 43,
+   "acierto": 77.4,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "Tiros a puerta (jugador) · liga nueva": {
+   "n": 5,
+   "aciertos": 3,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 60.0,
+   "prob_media": 70.5,
+   "con_cuota_real": 0
+  },
+  "Tiros a puerta (partido)": {
+   "n": 12,
+   "aciertos": 11,
+   "nulos": 0,
+   "pendientes": 14,
+   "acierto": 91.7,
+   "prob_media": 70.6,
+   "con_cuota_real": 0
+  },
+  "Tiros a puerta (partido) · liga nueva": {
+   "n": 5,
+   "aciertos": 3,
+   "nulos": 0,
+   "pendientes": 1,
+   "acierto": 60.0,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  }
+ },
+ "dia": {
+  "2026-11-13": {
+   "n": 17,
+   "aciertos": 15,
+   "nulos": 3,
+   "pendientes": 0,
+   "acierto": 88.2,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "2026-11-14": {
+   "n": 39,
+   "aciertos": 22,
+   "nulos": 4,
+   "pendientes": 0,
+   "acierto": 56.4,
+   "prob_media": 67.6,
+   "con_cuota_real": 24,
+   "roi": {
+    "n": 24,
+    "u": -6.66,
+    "pct": -27.8,
+    "cuota_media": 1.79
+   }
+  },
+  "2026-11-15": {
+   "n": 54,
+   "aciertos": 32,
+   "nulos": 7,
+   "pendientes": 0,
+   "acierto": 59.3,
+   "prob_media": 67.6,
+   "con_cuota_real": 30,
+   "roi": {
+    "n": 30,
+    "u": -5.1,
+    "pct": -17.0,
+    "cuota_media": 1.77
+   }
+  },
+  "2026-11-16": {
+   "n": 33,
+   "aciertos": 22,
+   "nulos": 5,
+   "pendientes": 0,
+   "acierto": 66.7,
+   "prob_media": 69.3,
+   "con_cuota_real": 6,
+   "roi": {
+    "n": 6,
+    "u": -0.6,
+    "pct": -10.0,
+    "cuota_media": 1.85
+   }
+  },
+  "2026-11-17": {
+   "n": 72,
+   "aciertos": 38,
+   "nulos": 12,
+   "pendientes": 0,
+   "acierto": 52.8,
+   "prob_media": 68.5,
+   "con_cuota_real": 23,
+   "roi": {
+    "n": 23,
+    "u": 0.36,
+    "pct": 1.6,
+    "cuota_media": 1.84
+   }
+  },
+  "2026-11-18": {
+   "n": 21,
+   "aciertos": 13,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 61.9,
+   "prob_media": 66.9,
+   "con_cuota_real": 15,
+   "roi": {
+    "n": 15,
+    "u": -0.8,
+    "pct": -5.3,
+    "cuota_media": 1.8
+   }
+  },
+  "2026-11-19": {
+   "n": 25,
+   "aciertos": 12,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 48.0,
+   "prob_media": 64.7,
+   "con_cuota_real": 25,
+   "roi": {
+    "n": 25,
+    "u": -4.16,
+    "pct": -16.6,
+    "cuota_media": 1.78
+   }
+  },
+  "2026-11-20": {
+   "n": 28,
+   "aciertos": 18,
+   "nulos": 4,
+   "pendientes": 0,
+   "acierto": 64.3,
+   "prob_media": 68.0,
+   "con_cuota_real": 12,
+   "roi": {
+    "n": 12,
+    "u": 0.64,
+    "pct": 5.3,
+    "cuota_media": 1.82
+   }
+  },
+  "2026-11-21": {
+   "n": 153,
+   "aciertos": 102,
+   "nulos": 12,
+   "pendientes": 0,
+   "acierto": 66.7,
+   "prob_media": 69.7,
+   "con_cuota_real": 25,
+   "roi": {
+    "n": 25,
+    "u": -0.31,
+    "pct": -1.2,
+    "cuota_media": 1.77
+   }
+  },
+  "2026-11-22": {
+   "n": 117,
+   "aciertos": 85,
+   "nulos": 8,
+   "pendientes": 0,
+   "acierto": 72.6,
+   "prob_media": 70.0,
+   "con_cuota_real": 19,
+   "roi": {
+    "n": 19,
+    "u": 4.14,
+    "pct": 21.8,
+    "cuota_media": 1.79
+   }
+  },
+  "2026-11-23": {
+   "n": 36,
+   "aciertos": 26,
+   "nulos": 2,
+   "pendientes": 0,
+   "acierto": 72.2,
+   "prob_media": 67.7,
+   "con_cuota_real": 15,
+   "roi": {
+    "n": 15,
+    "u": 2.72,
+    "pct": 18.1,
+    "cuota_media": 1.79
+   }
+  },
+  "2026-11-24": {
+   "n": 63,
+   "aciertos": 36,
+   "nulos": 3,
+   "pendientes": 0,
+   "acierto": 57.1,
+   "prob_media": 68.0,
+   "con_cuota_real": 23,
+   "roi": {
+    "n": 23,
+    "u": -3.84,
+    "pct": -16.7,
+    "cuota_media": 1.76
+   }
+  },
+  "2026-11-25": {
+   "n": 45,
+   "aciertos": 30,
+   "nulos": 10,
+   "pendientes": 0,
+   "acierto": 66.7,
+   "prob_media": 69.0,
+   "con_cuota_real": 8,
+   "roi": {
+    "n": 8,
+    "u": 1.07,
+    "pct": 13.4,
+    "cuota_media": 1.8
+   }
+  },
+  "2026-11-26": {
+   "n": 22,
+   "aciertos": 11,
+   "nulos": 1,
+   "pendientes": 0,
+   "acierto": 50.0,
+   "prob_media": 64.3,
+   "con_cuota_real": 21,
+   "roi": {
+    "n": 21,
+    "u": -3.06,
+    "pct": -14.6,
+    "cuota_media": 1.81
+   }
+  },
+  "2026-11-27": {
+   "n": 34,
+   "aciertos": 23,
+   "nulos": 1,
+   "pendientes": 0,
+   "acierto": 67.6,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "2026-11-28": {
+   "n": 91,
+   "aciertos": 66,
+   "nulos": 5,
+   "pendientes": 31,
+   "acierto": 72.5,
+   "prob_media": 68.7,
+   "con_cuota_real": 27,
+   "roi": {
+    "n": 27,
+    "u": 0.88,
+    "pct": 3.3,
+    "cuota_media": 1.85
+   }
+  },
+  "2026-11-29": {
+   "n": 0,
+   "aciertos": 0,
+   "nulos": 0,
+   "pendientes": 117
+  },
+  "2026-11-30": {
+   "n": 0,
+   "aciertos": 0,
+   "nulos": 0,
+   "pendientes": 21
+  },
+  "2026-12-01": {
+   "n": 0,
+   "aciertos": 0,
+   "nulos": 0,
+   "pendientes": 8
+  },
+  "2026-12-02": {
+   "n": 0,
+   "aciertos": 0,
+   "nulos": 0,
+   "pendientes": 63
+  },
+  "2026-12-03": {
+   "n": 0,
+   "aciertos": 0,
+   "nulos": 0,
+   "pendientes": 7
+  },
+  "2026-12-04": {
+   "n": 0,
+   "aciertos": 0,
+   "nulos": 0,
+   "pendientes": 21
+  },
+  "2026-12-05": {
+   "n": 0,
+   "aciertos": 0,
+   "nulos": 0,
+   "pendientes": 131
+  }
+ },
+ "respaldado": {
+  "no": {
+   "n": 833,
+   "aciertos": 543,
+   "nulos": 77,
+   "pendientes": 396,
+   "acierto": 65.2,
+   "prob_media": 68.6,
+   "con_cuota_real": 256,
+   "roi": {
+    "n": 256,
+    "u": -11.85,
+    "pct": -4.6,
+    "cuota_media": 1.8
+   }
+  },
+  "sí": {
+   "n": 17,
+   "aciertos": 8,
+   "nulos": 0,
+   "pendientes": 3,
+   "acierto": 47.1,
+   "prob_media": 71.1,
+   "con_cuota_real": 17,
+   "roi": {
+    "n": 17,
+    "u": -2.87,
+    "pct": -16.9,
+    "cuota_media": 1.8
+   }
+  }
+ },
+ "nba_props_lado": {
+  "Menos · titular-regla": {
+   "n": 243,
+   "aciertos": 125,
+   "nulos": 2,
+   "pendientes": 10,
+   "acierto": 51.4,
+   "prob_media": 64.1,
+   "con_cuota_real": 243,
+   "roi": {
+    "n": 243,
+    "u": -19.78,
+    "pct": -8.1,
+    "cuota_media": 1.8
+   }
+  },
+  "Más · titular-regla": {
+   "n": 30,
+   "aciertos": 20,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 66.7,
+   "prob_media": 66.1,
+   "con_cuota_real": 30,
+   "roi": {
+    "n": 30,
+    "u": 5.06,
+    "pct": 16.9,
+    "cuota_media": 1.81
+   }
+  }
+ },
+ "banda_deporte": {
+  "futbol · 70-73 %": {
+   "n": 577,
+   "aciertos": 406,
+   "nulos": 75,
+   "pendientes": 389,
+   "acierto": 70.4,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "nba · 65-69 %": {
+   "n": 112,
+   "aciertos": 64,
+   "nulos": 1,
+   "pendientes": 7,
+   "acierto": 57.1,
+   "prob_media": 66.8,
+   "con_cuota_real": 112,
+   "roi": {
+    "n": 112,
+    "u": -0.68,
+    "pct": -0.6,
+    "cuota_media": 1.76
+   }
+  },
+  "nba · 70-73 %": {
+   "n": 16,
+   "aciertos": 9,
+   "nulos": 0,
+   "pendientes": 2,
+   "acierto": 56.2,
+   "prob_media": 70.8,
+   "con_cuota_real": 16,
+   "roi": {
+    "n": 16,
+    "u": -0.4,
+    "pct": -2.5,
+    "cuota_media": 1.74
+   }
+  },
+  "nba · 74 %+": {
+   "n": 4,
+   "aciertos": 1,
+   "nulos": 0,
+   "pendientes": 1,
+   "acierto": 25.0,
+   "prob_media": 75.4,
+   "con_cuota_real": 4,
+   "roi": {
+    "n": 4,
+    "u": -2.19,
+    "pct": -54.8,
+    "cuota_media": 1.66
+   }
+  },
+  "nba · menos de 65 %": {
+   "n": 141,
+   "aciertos": 71,
+   "nulos": 1,
+   "pendientes": 0,
+   "acierto": 50.4,
+   "prob_media": 61.4,
+   "con_cuota_real": 141,
+   "roi": {
+    "n": 141,
+    "u": -11.45,
+    "pct": -8.1,
+    "cuota_media": 1.84
+   }
+  }
+ },
+ "liga": {
+  "Bundesliga": {
+   "n": 66,
+   "aciertos": 48,
+   "nulos": 5,
+   "pendientes": 39,
+   "acierto": 72.7,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "Champions League": {
+   "n": 76,
+   "aciertos": 50,
+   "nulos": 12,
+   "pendientes": 0,
+   "acierto": 65.8,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "LaLiga": {
+   "n": 70,
+   "aciertos": 50,
+   "nulos": 10,
+   "pendientes": 71,
+   "acierto": 71.4,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Liga BetPlay": {
+   "n": 9,
+   "aciertos": 6,
+   "nulos": 3,
+   "pendientes": 11,
+   "acierto": 66.7,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Liga MX": {
+   "n": 10,
+   "aciertos": 9,
+   "nulos": 0,
+   "pendientes": 3,
+   "acierto": 90.0,
+   "prob_media": 70.9,
+   "con_cuota_real": 0
+  },
+  "Ligue 1": {
+   "n": 72,
+   "aciertos": 54,
+   "nulos": 6,
+   "pendientes": 82,
+   "acierto": 75.0,
+   "prob_media": 70.9,
+   "con_cuota_real": 0
+  },
+  "NBA": {
+   "n": 273,
+   "aciertos": 145,
+   "nulos": 2,
+   "pendientes": 10,
+   "acierto": 53.1,
+   "prob_media": 64.3,
+   "con_cuota_real": 273,
+   "roi": {
+    "n": 273,
+    "u": -14.72,
+    "pct": -5.4,
+    "cuota_media": 1.8
+   }
+  },
+  "Premier League": {
+   "n": 75,
+   "aciertos": 50,
+   "nulos": 6,
+   "pendientes": 123,
+   "acierto": 66.7,
+   "prob_media": 70.8,
+   "con_cuota_real": 0
+  },
+  "Selecciones": {
+   "n": 136,
+   "aciertos": 92,
+   "nulos": 28,
+   "pendientes": 3,
+   "acierto": 67.6,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "Serie A": {
+   "n": 62,
+   "aciertos": 46,
+   "nulos": 5,
+   "pendientes": 57,
+   "acierto": 74.2,
+   "prob_media": 70.7,
+   "con_cuota_real": 0
+  },
+  "mex.1": {
+   "n": 1,
+   "aciertos": 1,
+   "nulos": 0,
+   "pendientes": 0,
+   "acierto": 100.0,
+   "prob_media": 73.4,
+   "con_cuota_real": 0
+  }
+ }
+}
