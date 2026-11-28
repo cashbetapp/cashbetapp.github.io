@@ -31,6 +31,9 @@ MARGEN = 1.05               # sin cuota de la casa: vale la pena si paga 5 % má
 # 55-65 % acertaba 53-63 % y 70 %+ acertaba 75 % (fútbol). Solo se publica desde 70 %.
 PMIN, PMAX = 0.70, 0.85     # picks por probabilidad (sin cuota de casa)
 PUB_MIN = 0.645              # pedido del usuario 2026-11-28: ningún pick de menos de 65 % sale en la app
+# análisis 2026-11-28 (picks que salieron en la app): acierto real frente a lo que decían
+FLOJOS_NBA_MENOS = {"Triples", "Rebotes", "Ast+Reb", "Pts+Ast"}   # Menos: 40 %, 48 %, 48 %, 48 % (decían ~64 %)
+FLOJOS_JUG_MAS = {"fal", "tir"}                                    # fútbol jugador Más: faltas 57 %, tiros 56 % (decían 71 %)
 TOP = 0.74                  # 74 %+ = "máxima confianza": van primero en las listas
 NBA_MIN_N, NBA_MIN_AC = 30, 0.70   # la NBA vuelve a las listas cuando sus picks de 70 %+ acierten 70 %+ en 30 o más
 # pedido del usuario 2026-11-12: "cuotas 1.20 no gracias, mejor no salga nada" -> ningún pick se
@@ -1435,6 +1438,17 @@ def main():
         q.update({"val": v} if v else {"oculto": True})
         ocultos += not v
     print(f"validación: {ocultos} picks ocultos (se registran, no se muestran); {con_resp} experimentales con respaldo del historial")
+    # análisis 2026-11-28 (1.326 picks que salieron en la app, 13 al 28-nov): estos tipos fallan mucho más de
+    # lo que prometen -> se siguen anotando en el registro (para ver si mejoran) pero la app no los muestra
+    flojos = 0
+    for g in f + nb:
+        for q in (g.get("extra") or {}).get("jug", []) + (g.get("extra") or {}).get("picks", []):
+            if q.get("sc") == "j" and q.get("s") in FLOJOS_JUG_MAS and "|mas|" in str(q.get("m")) and not q.get("oculto"):
+                q.pop("val", None); q["oculto"] = True; flojos += 1
+    for q in pr:
+        if q.get("lado") == "menos" and q.get("tipo") in FLOJOS_NBA_MENOS and not q.get("oculto"):
+            q.pop("val", None); q["oculto"] = True; flojos += 1
+    print(f"tipos flojos ocultos: {flojos}")
     # pedido del usuario (2026-11-13): RESPALDADO = las estadísticas Y la línea del mercado lo apoyan
     rsp_n = 0
     try:
