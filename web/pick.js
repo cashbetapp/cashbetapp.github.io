@@ -1,5 +1,7 @@
 // CASHBET — ficha de pick (equipo, partido o jugador) y lista de Predicciones.
 // Usa las funciones y datos de app.js (D, esc, pct, odd, crest, ic, store...).
+// etiqueta para los picks de 74 %+ (pedido del usuario 2026-11-28)
+const maxConf = (p) => Math.round((p || 0) * 100) >= 74 ? `<div class="pcv top">${ic("bolt")}Máxima confianza</div>` : "";
 
 I.filtro = '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>';
 I.ball = '<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M21 10.5 16 10M18 19l-3-4.5M6 19l3-4.5M3 10.5 8 10"/>';
@@ -517,7 +519,7 @@ function pcCard(e) {
     pill = `${up ? "Más" : "Menos"} de ${x.linea} ${x.tipo.toLowerCase()}`; attr = `data-pr="${D.props.indexOf(x)}"`; cuota = x.cuota; liga = "NBA";
   }
   return `<button class="pcard ${jug || pan ? "jg" : ""}" ${attr}>${img}<div class="pcm"><div class="pcl">${jug ? lab : esc(lab)}</div><div class="pct">${esc(tit)}</div><div class="pcs">${esc(sub)}</div>
-    <span class="pcpill ${up ? "" : "bad"}">${ic(up ? "up" : "down")}<span>${esc(pill)}</span></span>${e.rsp ? `<div class="pcv rsp">${ic("shield")}Respaldado · ${e.rsp.u} de ${e.rsp.n} · casa ${Math.round(e.rsp.casa * 100)} %</div>` : ""}${e.vl && e.vl.e === "validado" ? `<div class="pcv validado">Validado · ${String(e.vl.ac).replace(".", ",")} % en ${e.vl.n} picks</div>` : ""}</div>
+    <span class="pcpill ${up ? "" : "bad"}">${ic(up ? "up" : "down")}<span>${esc(pill)}</span></span>${maxConf(e.p)}${e.rsp ? `<div class="pcv rsp">${ic("shield")}<span>Respaldado · ${e.rsp.u}/${e.rsp.n}</span></div>` : ""}${e.vl && e.vl.e === "validado" ? `<div class="pcv validado">Validado · ${String(e.vl.ac).replace(".", ",")} % en ${e.vl.n} picks</div>` : ""}</div>
     <div class="pcr"><span class="pcp ${Math.round(e.p * 100) >= 70 ? "hi" : ""}"><i></i>${pct(e.p)}</span></div>
     <div class="pcb">${e.val != null ? `<span class="pcval">+${Math.round(e.val * 100)}%</span><span class="pcc">${odd(e.casa)}</span>` : e.prueba ? `<span class="pcc" title="Cuota de la casa (en prueba)">${odd(e.casa)}</span>` : `<span class="pcc" title="Vale la pena desde esta cuota">${odd(e.min || cuota)}</span>`}</div></button>`;
 }

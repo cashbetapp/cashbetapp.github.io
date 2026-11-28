@@ -1022,6 +1022,14 @@ def ledger(partidos, props_, extras=None):
     hace7 = (now() - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H:%MZ")
     sem = [e for e in list(L["partidos"].values()) + list(L["extra"].values()) if e["at"] >= hace7 and e.get("ok") is not None]
     semana = {"n": len(sem), "g": sum(1 for e in sem if e["ok"])}
+    # pedido del usuario 2026-11-28: acierto REAL de lo que salió en la app (campo vis), para mostrarlo en Inicio
+    def en_app(dias):
+        desde = (now() - dt.timedelta(days=dias)).strftime("%Y-%m-%dT%H:%MZ")
+        xs = [e for c in ("partidos", "props", "extra") for e in L[c].values()
+              if e.get("vis") and e["at"] >= desde and e.get("estado") in ("acierto", "fallo") and not e.get("ret")]
+        g = sum(1 for e in xs if e["estado"] == "acierto")
+        return {"dias": dias, "n": len(xs), "g": g, "ef": round(100 * g / len(xs), 1) if xs else None}
+    app = {"d7": en_app(7), "d30": en_app(30)}
     por = {}
     for e in L["extra"].values():
         por.setdefault(e["s"] + "_" + ("j" if e["sc"] == "j" else "t" if e["sc"] == "t" else "e"), []).append(e)
@@ -1044,7 +1052,7 @@ def ledger(partidos, props_, extras=None):
             x[kk] = round(x[kk] / x["n"], 3)
     return {"partidos": stats(L["partidos"].values()), "props": stats(L["props"].values()), "ultimos": hist,
             "valor": stats(val), "valor_por": vp, "sello": {"n": n, "h": h, "t": ahora},
-            "extra": stats(L["extra"].values()), "extra_por": {k: stats(v) for k, v in por.items()}, "semana": semana}
+            "extra": stats(L["extra"].values()), "extra_por": {k: stats(v) for k, v in por.items()}, "semana": semana, "app": app}
 
 
 MERCADO = {"res": "Resultado", "cor": "Córners", "sot": "Tiros a puerta", "tir": "Tiros", "fal": "Faltas", "tar": "Tarjetas"}

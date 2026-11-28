@@ -79,6 +79,16 @@ function openCalFiltros() {
 }
 
 // ------------------------------------------------------------ INICIO
+// acierto REAL de los picks que salieron en la app (lo calcula el robot desde el registro sellado)
+function aciertoApp() {
+  const ap = D.registro && D.registro.app;
+  if (!ap) return "";
+  const fila = (x, t) => x && x.n >= 10 ? `<div class="aar"><div class="aat"><span>${t}</span><b class="${x.ef >= 70 ? "hi" : ""}">${Math.round(x.ef)}%</b></div>
+    <div class="aab"><i class="${x.ef >= 70 ? "hi" : ""}" style="width:${x.ef}%"></i></div><small>${x.g.toLocaleString("es-CO")} de ${x.n.toLocaleString("es-CO")} picks acertados</small></div>` : "";
+  const h = fila(ap.d7, "Últimos 7 días") + fila(ap.d30, "Últimos 30 días");
+  return h ? `<div class="aac"><div class="aah">${ic("shieldOk")}<b>Acierto real en la app</b></div>${h}
+    <div class="aan">Solo cuenta picks que salieron en CASHBET antes del partido, ya calificados. Registro sellado: no se borran los fallos.</div></div>` : "";
+}
 function inicio() {
   const its = mejores((typeof soloNba20 === "function" ? soloNba20(pickItems()) : pickItems()).filter((e) => e.k !== "pr"), 3);   // el mejor de cada partido (+ fuertes)
   const rec = (D.registro && D.registro.partidos) || { n: 0 }, sem = (D.registro && D.registro.semana) || { n: 0 };
@@ -104,6 +114,7 @@ function inicio() {
       <div class="tile"><div class="k">Efectividad</div><div class="v">${real ? Math.round(rec.ef) : Math.round(efPrueba)}%<small>${real ? "real" : "prueba"}</small></div></div>
       <div class="tile"><div class="k">Racha</div><div class="v">${rec.n ? (/G$/.test(rec.racha) ? rec.racha.replace(" ", "") : "0") : "—"}</div></div>
       <div class="tile"><div class="k">Cuota prom.</div><div class="v">${cprom ? odd(cprom) : "—"}</div></div></div>
+    ${aciertoApp()}
     ${top.length ? `<div class="sec"><h2 class="ih">${ic("bolt")}Picks destacados (${top.length})</h2><button class="pill dk" data-go="picks">Top picks</button></div>
       <div class="car">${top.map(heroPick).join("")}</div><div class="dots">${top.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
     <div class="sec"><h2 class="ih">${ic("trend")}Picks principales</h2><button class="pill dk" data-go="picks">Ver todo ${ic("right")}</button></div>
@@ -133,7 +144,7 @@ function heroPick(e) {
     img = x.foto ? `<img class="hpimg foto" src="${esc(x.foto)}" alt="">` : "";
   }
   const pk = esc(pick).replace(/(\d+(?:\.\d+)?)/, "<em>$1</em>");
-  return `<button class="hp${e.err != null ? " herr" : ""}" ${attr}><span class="hpchip">${lk ? lgLogo(lk, 16) : ""}${esc(chip)}</span><div class="hpt"><small>${esc(small)}</small><h3>${esc(big)}</h3><span>${esc(sub)}</span>
+  return `<button class="hp${e.err != null ? " herr" : ""}" ${attr}><span class="hpchip">${lk ? lgLogo(lk, 16) : ""}${esc(chip)}</span><div class="hpt"><small>${esc(small)}</small><h3>${esc(big)}</h3><span>${esc(sub)}</span>${maxConf(e.p)}
       <div class="hpk">${pk}</div><div class="hpb"><span class="hc">${e.err != null ? `casa ${odd(e.cuota)} · justa ${odd(1 / e.p)} · <b>+${Math.round(e.err * 100)}%</b>` : e.val != null ? `casa ${odd(e.casa)} · <b>valor ${valTxt(e.val)}</b>` : `vale desde ${odd(e.min || cuota)}`}</span><span class="ha">${pct(e.p)} · Análisis ${ic("right")}</span></div></div>${img}</button>`;
 }
 
