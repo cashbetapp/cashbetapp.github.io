@@ -1,7 +1,8 @@
 name: Reloj del robot
 
 # GitHub casi no respeta el horario "cron" en este repositorio (el 11-nov solo lo lanzó 2 veces en el día).
-# Este reloj espera hasta el minuto 17 de la siguiente hora, lanza el robot y se vuelve a lanzar a sí mismo.
+# Este reloj espera hasta el siguiente minuto 17, 37 o 57 (cada 20 min, pedido del usuario 2026-11-28: resultados
+# más rápidos en el historial), lanza el robot y se vuelve a lanzar a sí mismo.
 # Solo puede haber un reloj esperando (grupo "reloj"); el cron de abajo lo revive si alguna vez se cae.
 # Para apagarlo: Actions > Reloj del robot > "..." > Disable workflow.
 
@@ -26,11 +27,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
-      - name: Esperar hasta el minuto 17 de la siguiente hora
+      - name: Esperar hasta el siguiente minuto 17, 37 o 57
         run: |
           ahora=$(date -u +%s)
-          prox=$(( (ahora / 3600) * 3600 + 17 * 60 ))
-          [ "$prox" -le $(( ahora + 60 )) ] && prox=$(( prox + 3600 ))
+          prox=$(( (ahora / 1200) * 1200 + 17 * 60 ))
+          while [ "$prox" -le $(( ahora + 60 )) ]; do prox=$(( prox + 1200 )); done
           echo "Esperando $(( (prox - ahora) / 60 )) minutos"
           sleep $(( prox - ahora ))
 
