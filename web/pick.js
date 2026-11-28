@@ -69,7 +69,7 @@ function openPick(gid, m, keep) {
         <div class="pkt">${mini}<h3>${esc(titulo)}</h3></div>
         <div class="pkm">${esc(abT(g.h))} vs ${esc(abT(g.a))} · ${cuandoPk(g.at)}${g.ven ? `<br>${ic("pin")}${esc(g.ven)}${g.city ? `, ${esc(g.city)}` : ""}` : ""}</div>
         <span class="pkpill ${up ? "" : "bad"}">${ic(up ? "up" : "down")}<span>${esc(pkPill(P))}</span></span>
-        <div class="pkprog ${x.p >= 0.7 ? "hi" : ""}"><span><i style="width:${x.p * 100}%"></i></span><b>${pct(x.p)}</b></div>
+        <div class="pkprog ${Math.round(x.p * 100) >= 70 ? "hi" : ""}"><span><i style="width:${x.p * 100}%"></i></span><b>${pct(x.p)}</b></div>
       </div>${bigImg(P)}</div>
     <button class="pkseg ${seg[sid] ? "on" : ""}" data-act="pkfollow">${ic(seg[sid] ? "check" : "heart")}${seg[sid] ? "Siguiendo" : "Seguir Predicción"}</button>
     <div class="pktabs">${[["resumen", "Resumen"], ["contexto", "Contexto"], ["analisis", "Análisis IA"]].map(([k, l]) => `<button class="${tab === k ? "on" : ""}" data-act="pktab" data-k="${k}">${l}</button>`).join("")}</div>
@@ -518,7 +518,7 @@ function pcCard(e) {
   }
   return `<button class="pcard ${jug || pan ? "jg" : ""}" ${attr}>${img}<div class="pcm"><div class="pcl">${jug ? lab : esc(lab)}</div><div class="pct">${esc(tit)}</div><div class="pcs">${esc(sub)}</div>
     <span class="pcpill ${up ? "" : "bad"}">${ic(up ? "up" : "down")}<span>${esc(pill)}</span></span>${e.rsp ? `<div class="pcv rsp">${ic("shield")}Respaldado · ${e.rsp.u} de ${e.rsp.n} · casa ${Math.round(e.rsp.casa * 100)} %</div>` : ""}${e.vl && e.vl.e === "validado" ? `<div class="pcv validado">Validado · ${String(e.vl.ac).replace(".", ",")} % en ${e.vl.n} picks</div>` : ""}</div>
-    <div class="pcr"><span class="pcp"><i></i>${pct(e.p)}</span></div>
+    <div class="pcr"><span class="pcp ${Math.round(e.p * 100) >= 70 ? "hi" : ""}"><i></i>${pct(e.p)}</span></div>
     <div class="pcb">${e.val != null ? `<span class="pcval">+${Math.round(e.val * 100)}%</span><span class="pcc">${odd(e.casa)}</span>` : e.prueba ? `<span class="pcc" title="Cuota de la casa (en prueba)">${odd(e.casa)}</span>` : `<span class="pcc" title="Vale la pena desde esta cuota">${odd(e.min || cuota)}</span>`}</div></button>`;
 }
 // ---- orden de la lista (como IABET; aquí todas las opciones son gratis)
@@ -546,7 +546,7 @@ function openFiltros() {
   const juegos = D.partidos.filter((g) => esHoy(g.at) && new Date(g.at) > Date.now() && (ui.pdep === "todos" || g.dep === ui.pdep));
   const op = (grp, k, l, cur) => `<button class="${cur === k ? "on" : ""}" data-act="${grp}" data-k="${k}"><span>${l}</span>${cur === k ? ic("check") : ""}</button>`;
   openSheet(`<h2 class="pkh2" style="margin-top:4px">Filtros</h2>
-    <div class="fl">DEPORTE</div><div class="flist">${[["todos", "Todos"], ["futbol", "Fútbol"], ["nba", "Baloncesto (NBA)"]].map(([k, l]) => `<button class="${ui.pdep === k ? "on" : ""}" data-act="pdep" data-k="${k}"><span>${l}</span>${ui.pdep === k ? ic("check") : ""}</button>`).join("")}</div>
+    <div class="fl">DEPORTE</div><div class="flist">${[["todos", "Todos"], ["futbol", "⚽ Fútbol"], ["nba", "🏀 Baloncesto (NBA)"]].map(([k, l]) => `<button class="${ui.pdep === k ? "on" : ""}" data-act="pdep" data-k="${k}"><span>${l}</span>${ui.pdep === k ? ic("check") : ""}</button>`).join("")}</div>
     <div class="fl">ORDENAR POR</div><div class="flist">${ORDS.map(([k, l]) => op("pord", k, l, ui.pord || "conf")).join("")}</div>
     <div class="fl">JUEGO</div><div class="flist fscroll">${op("pgame", "todos", "Todos los juegos", ui.pgame || "todos")}${juegos.map((g) => op("pgame", g.id, `${esc(g.dep === "nba" ? `${abT(g.a)} @ ${abT(g.h)}` : `${abT(g.h)} vs ${abT(g.a)}`)} · ${hora(g.at)}`, ui.pgame || "todos")).join("")}</div>
     <div class="fl">MERCADO</div><div class="flist">${MK.map(([k, l]) => `<button class="${ui.pmk === k ? "on" : ""}" data-act="pmk" data-k="${k}"><span>${l}</span>${ui.pmk === k ? ic("check") : ""}</button>`).join("")}</div>

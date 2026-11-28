@@ -49,8 +49,8 @@ function corregirProps() {
     }
     if (x.cuota) x.valor = Math.round((x.p * x.cuota - 1) * 1000) / 1000;
   }
-  // con menos de 50 % real no es pick: fuera de las listas
-  if (D.propsOk) D.propsOk = D.propsOk.filter((x) => x.p >= 0.5);
+  // con menos de 65 % (pedido del usuario 2026-11-28) no es pick: fuera de las listas
+  if (D.propsOk) D.propsOk = D.propsOk.filter((x) => Math.round(x.p * 100) >= 65);
 }
 function erroresCuota() {
   if (!HIST && typeof cargarHist === "function") cargarHist();
@@ -98,7 +98,7 @@ function errores() {
   const n = (d) => todos.filter((e) => d === "todos" || e.dep === d).length;
   return header("Errores de cuota", "La casa paga más que la cuota justa del modelo") + `
     <div class="pkvale v">${ic("bolt")}<span><b>¿Qué es un error de cuota?</b> Cuando un pick pasa ${Math.round(ERR_PMIN * 100)}% o más de las veces y la casa paga más que la cuota justa. Ejemplo: 70% de probabilidad debería pagar 1.43; si la casa paga 1.60, hay +12% de ventaja <b>si el modelo tiene razón</b>. Es una posible ventaja, no un error confirmado de la casa ni una ganancia segura.</span></div>
-    <div class="pk5 wide" style="margin-top:12px">${[["todos", "Todos"], ["futbol", "Fútbol"], ["nba", "NBA"]].map(([k, l]) => `<button class="${ui.errDep === k ? "on" : ""}" data-act="errdep" data-k="${k}">${l} (${n(k)})</button>`).join("")}</div>
+    <div class="pk5 wide" style="margin-top:12px">${[["todos", "Todos"], ["futbol", "⚽ Fútbol"], ["nba", "🏀 NBA"]].map(([k, l]) => `<button class="${ui.errDep === k ? "on" : ""}" data-act="errdep" data-k="${k}">${l} (${n(k)})</button>`).join("")}</div>
     ${xs.length ? xs.map(errFila).join("") : `<div class="sgvac"><span>${ic("bolt")}</span><b>Sin errores de cuota ahora</b><p>Ninguna cuota supera la cuota justa del modelo en los partidos de las próximas 36 horas. El robot revisa cada hora.</p></div>`}
     <div class="small" style="margin:14px 2px">La probabilidad ya viene corregida con lo que el modelo acertó de verdad en ese mercado (Historial). Si antes se equivocó más de lo que decía, aquí se baja. Los de jugadores NBA siguen <b>en prueba</b>: su historial todavía es corto. Las cuotas cambian: confirma en tu casa antes de apostar. Ningún pick es seguro.</div>`;
 }

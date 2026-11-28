@@ -426,6 +426,7 @@ img.pcimg.foto { object-fit: cover; object-position: top; border-radius: 14px; h
 .pcr { position: absolute; top: 14px; right: 14px; display: flex; flex-direction: column; align-items: flex-end; height: calc(100% - 28px); justify-content: space-between; }
 .pcp { display: flex; align-items: center; gap: 6px; background: rgba(240,138,28,.12); color: #f08a1c; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 99px; }
 .pcp i { width: 7px; height: 7px; border-radius: 50%; background: #f08a1c; }
+.pcp.hi { background: rgba(34,197,94,.13); color: #22c55e; } .pcp.hi i { background: #22c55e; }
 .pcc { font-size: 11.5px; color: var(--tx3); background: var(--card2); padding: 3px 9px; border-radius: 99px; }
 .fl { font-size: 12px; font-weight: 700; letter-spacing: .8px; color: var(--tx3); margin: 20px 2px 8px; }
 .flist { background: var(--pkt); border-radius: 16px; overflow: hidden; }

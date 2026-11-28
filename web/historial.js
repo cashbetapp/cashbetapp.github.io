@@ -178,7 +178,7 @@ function historial() {
     <div class="sec"><h2>Todos los picks</h2></div>
     <div class="hchips">${chip("hst", "todos", "Todos")}${chip("hst", "acierto", "Aciertos")}${chip("hst", "fallo", "Fallos")}${chip("hst", "pend", "Pendientes")}${chip("hst", "nulo", "Nulos")}${chip("hst", "push", "Push")}${chip("hst", "ret", "Retirados")}</div>
     <div class="hchips">${chip("hdia", "todos", "Todas las fechas")}${chip("hdia", "hoy", "Hoy")}${chip("hdia", "ayer", "Ayer")}${chip("hdia", "7", "Últimos 7 días")}${chip("hdia", "prox", "Próximos")}</div>
-    <div class="hchips">${chip("hdep", "todos", "Todos los deportes")}${chip("hdep", "futbol", "Fútbol")}${chip("hdep", "nba", "NBA")}</div>
+    <div class="hchips">${chip("hdep", "todos", "Todos los deportes")}${chip("hdep", "futbol", "⚽ Fútbol")}${chip("hdep", "nba", "🏀 NBA")}</div>
     <div class="hchips">${chip("hmk", "todos", "Todos los mercados")}${Object.keys(H.mercado).map((k) => chip("hmk", k, esc(k))).join("")}</div>
     <div class="small" style="margin:4px 2px 8px">${n0(total)} picks de los últimos 14 días${ui.hst === "todos" ? " (sin retirados)" : ""}. Historial privado: solo lo ve esta cuenta. <button class="hlink" data-act="hledger">Descargar el registro completo (ledger.json)</button></div>
     ${lista || `<div class="empty">No hay picks con este filtro.</div>`}

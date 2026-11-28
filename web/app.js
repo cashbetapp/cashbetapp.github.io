@@ -120,7 +120,13 @@ async function load() {
     if (g.pick && g.pick.oculto) g.pick.bajo = true;
     if (g.extra) { g.extra.picks = g.extra.picks.filter((x) => !x.oculto); g.extra.jug = g.extra.jug.filter((x) => !x.oculto); }
   });
-  D.propsOk = D.propsOk.filter((x) => !x.oculto);
+  // pedido del usuario (2026-11-28): ningún pick de menos de 65 % se muestra
+  const p65 = (x) => Math.round((x.p || 0) * 100) >= 65;
+  D.partidos.forEach((g) => {
+    if (g.pick && !p65(g.pick)) g.pick.bajo = true;
+    if (g.extra) { g.extra.picks = g.extra.picks.filter(p65); g.extra.jug = g.extra.jug.filter(p65); }
+  });
+  D.propsOk = D.propsOk.filter((x) => !x.oculto && p65(x));
   route();
   if (typeof avisoPriv === "function") setTimeout(avisoPriv, 600);
 }
@@ -262,7 +268,7 @@ function calendarioViejo() {
   else gs.sort((a, b) => b.pick.p - a.pick.p);
   return header("Calendario", `${gs.length} partidos · ${cap(fmtD.format(dias[ui.cal]))}`) + `
   <div class="chips" style="margin-top:14px">${dias.map((d, i) => `<button class="chip ${i === ui.cal ? "on" : ""}" data-act="cal" data-i="${i}">${i === 0 ? "Hoy" : i === 1 ? "Mañana" : cap(fmtS.format(d))}</button>`).join("")}</div>
-  <div class="chips">${[["todos", "Todos"], ["futbol", "Fútbol"], ["nba", "NBA"]].map(([k, t]) => `<button class="chip ${ui.calDep === k ? "on" : ""}" data-act="caldep" data-k="${k}">${t}</button>`).join("")}</div>
+  <div class="chips">${[["todos", "Todos"], ["futbol", "⚽ Fútbol"], ["nba", "🏀 NBA"]].map(([k, t]) => `<button class="chip ${ui.calDep === k ? "on" : ""}" data-act="caldep" data-k="${k}">${t}</button>`).join("")}</div>
   <div class="chips">${[["conf", "Mayor confianza"], ["liga", "Por liga"]].map(([k, t]) => `<button class="chip ${ui.calOrd === k ? "on" : ""}" data-act="calord" data-k="${k}">${t}</button>`).join("")}</div>
   ${!porLiga ? gs.map(rowCard).join("") || `<div class="empty">No hay partidos este día en las ligas que seguimos.</div>` : Object.entries(ligas).map(([l, xs]) => `<div class="day">${esc(l)}</div>${xs.map(rowCard).join("")}`).join("") || `<div class="empty">No hay partidos este día en las ligas que seguimos.</div>`}`;
 }
@@ -290,7 +296,7 @@ function picksViejo() {
     body = gs.map((g, i) => vCard(g, i)).join("") || `<div class="empty">Hoy ya no quedan picks. Los de mañana aparecen aquí desde mañana; puedes verlos antes en el Calendario.</div>`;
   }
   return header("Picks", f === "jugadores" ? `Jugadores NBA de hoy donde el modelo ve ventaja · ${D.propsOk.filter((x) => esHoy(x.at)).length}` : `Hoy · ordenados por confianza · cuota ${odd(D.cuota_min || 1.3)} o más`) + `
-  <div class="chips" style="margin-top:14px">${[["todos", "Todos"], ["futbol", "Fútbol"], ["nba", "NBA"], ["cor", "Córners"], ["sot", "Tiros a puerta"], ["tir", "Tiros"], ["fal", "Faltas"], ["tar", "Tarjetas"], ["jugfut", "Jugadores fútbol"], ["jugadores", "Jugadores NBA"]].map(([k, t]) => `<button class="chip ${f === k ? "on" : ""}" data-act="pf" data-k="${k}">${t}</button>`).join("")}</div>${body}`;
+  <div class="chips" style="margin-top:14px">${[["todos", "Todos"], ["futbol", "⚽ Fútbol"], ["nba", "🏀 NBA"], ["cor", "Córners"], ["sot", "Tiros a puerta"], ["tir", "Tiros"], ["fal", "Faltas"], ["tar", "Tarjetas"], ["jugfut", "⚽ Jugadores fútbol"], ["jugadores", "🏀 Jugadores NBA"]].map(([k, t]) => `<button class="chip ${f === k ? "on" : ""}" data-act="pf" data-k="${k}">${t}</button>`).join("")}</div>${body}`;
 }
 function vCard(g, i) {
   const up = isUp(g.pick.m), c = g.pick.cuota, casa = c ? 1 / c : null;

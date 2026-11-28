@@ -30,6 +30,7 @@ MARGEN = 1.05               # sin cuota de la casa: vale la pena si paga 5 % má
 # pedido del usuario 2026-11-11 ("solo picks muy probables"): medido en 1.671 picks jugados,
 # 55-65 % acertaba 53-63 % y 70 %+ acertaba 75 % (fútbol). Solo se publica desde 70 %.
 PMIN, PMAX = 0.70, 0.85     # picks por probabilidad (sin cuota de casa)
+PUB_MIN = 0.645              # pedido del usuario 2026-11-28: ningún pick de menos de 65 % sale en la app
 TOP = 0.74                  # 74 %+ = "máxima confianza": van primero en las listas
 NBA_MIN_N, NBA_MIN_AC = 30, 0.70   # la NBA vuelve a las listas cuando sus picks de 70 %+ acierten 70 %+ en 30 o más
 # pedido del usuario 2026-11-12: "cuotas 1.20 no gracias, mejor no salga nada" -> ningún pick se
@@ -1364,7 +1365,7 @@ def main():
     except Exception as e:
         print("candidatos_fuente:", e)
     # solo picks de 70 %+ (y la NBA solo si ya lo demostró); lo demás no entra a listas ni al registro
-    pr = [x for x in pr if (x.get("mil") or x.get("dia") or (nba_ok and PMIN <= x["p"])) and (x.get("cuota") or x.get("justa") or 1 / x["p"]) >= CUOTA_PISO]
+    pr = [x for x in pr if x["p"] >= PUB_MIN and (x.get("mil") or x.get("dia") or (nba_ok and PMIN <= x["p"])) and (x.get("cuota") or x.get("justa") or 1 / x["p"]) >= CUOTA_PISO]
     # pedido del usuario (2026-11-13): los "Más" de jugadores NBA solo para TITULARES (los suplentes no)
     try:
         tit = titulares_nba()

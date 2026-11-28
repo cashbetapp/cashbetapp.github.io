@@ -1,6 +1,6 @@
 // CASHBET: guarda la app para abrir rápido; los pronósticos siempre se piden nuevos.
-const V = "cashbet-v99";
-const SHELL = ["./", "index.html", "styles.css?v=99", "app.js?v=99", "pick.js?v=99", "nba.js?v=99", "vistas.js?v=99", "historial.js?v=99", "privacidad.js?v=99", "cuenta.js?v=99", "seguidos.js?v=99", "matchpick.js?v=99", "inicio2.js?v=99", "resultados.js?v=99", "envivo.js?v=99", "futvivo.js?v=99", "bankroll.js?v=99", "previa.js?v=99", "proppick.js?v=99", "errores.js?v=99", "odds.js?v=99", "push.js?v=99", "sonido.js?v=99", "perfil.js?v=99", "manifest.webmanifest", "icon-192.png", "img/logo-cara.png", "img/logo.jpg"];
+const V = "cashbet-v101";
+const SHELL = ["./", "index.html", "styles.css?v=101", "app.js?v=101", "pick.js?v=101", "nba.js?v=101", "vistas.js?v=101", "historial.js?v=101", "privacidad.js?v=101", "cuenta.js?v=101", "seguidos.js?v=101", "matchpick.js?v=101", "inicio2.js?v=101", "resultados.js?v=101", "envivo.js?v=101", "futvivo.js?v=101", "bankroll.js?v=101", "previa.js?v=101", "proppick.js?v=101", "errores.js?v=101", "odds.js?v=101", "push.js?v=101", "sonido.js?v=101", "perfil.js?v=101", "manifest.webmanifest", "icon-192.png", "img/logo-cara.png", "img/logo.jpg"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

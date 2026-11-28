@@ -219,7 +219,7 @@ function seguidos() {
 function openSgFiltros() {
   const op = (grp, k, l) => `<button class="${ui[grp] === k ? "on" : ""}" data-act="${grp}" data-k="${k}"><span>${l}</span>${ui[grp] === k ? ic("check") : ""}</button>`;
   openSheet(`<h2 class="pkh2" style="margin-top:4px">Filtros</h2>
-    <div class="fl">DEPORTE</div><div class="flist">${op("sgDep", "todos", "Todos los deportes")}${op("sgDep", "futbol", "Fútbol")}${op("sgDep", "nba", "Baloncesto (NBA)")}</div>
+    <div class="fl">DEPORTE</div><div class="flist">${op("sgDep", "todos", "Todos los deportes")}${op("sgDep", "futbol", "⚽ Fútbol")}${op("sgDep", "nba", "🏀 Baloncesto (NBA)")}</div>
     <div class="fl">ESTADO</div><div class="flist">${op("sgEst", "todos", "Todos")}${op("sgEst", "pend", "Pendientes")}${op("sgEst", "acierto", "Aciertos")}${op("sgEst", "fallo", "Fallos")}${op("sgEst", "nulo", "Nulos")}</div>`);
   $(".sheet").classList.add("pk");
 }

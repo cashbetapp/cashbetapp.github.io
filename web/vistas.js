@@ -53,7 +53,7 @@ function calendario() {
   const keys = ordenLigas().filter((k) => grupos[k]);
   const dias = { [ui.cal]: dia };
   const lab = ui.cal === 0 ? "Hoy" : ui.cal === 1 ? "Mañana" : ui.cal === -1 ? "Ayer" : cap(fmtS.format(dia));
-  const depTxt = ui.calDep === "futbol" ? "Fútbol" : ui.calDep === "nba" ? "Baloncesto" : "";
+  const depTxt = ui.calDep === "futbol" ? "⚽ Fútbol" : ui.calDep === "nba" ? "🏀 Baloncesto" : "";
   const fil = ui.calDep !== "todos" || ui.calLg !== "todas";
   const solo = keys.length === 1;
   return header("Calendario", `${gs.length} juegos · ${fmtD.format(dias[ui.cal])}`) + `
@@ -69,10 +69,10 @@ function calendario() {
 `;
 }
 function openCalFiltros() {
-  const dep = [["todos", "Todos"], ["futbol", "Fútbol"], ["nba", "Baloncesto"]];
+  const dep = [["todos", "Todos"], ["futbol", "⚽ Fútbol"], ["nba", "🏀 Baloncesto"]];
   const lgs = ordenLigas().filter((k) => ui.calDep === "todos" || (ui.calDep === "nba") === (k === "nba"));
   openSheet(`<h2 class="pkh2" style="margin-top:4px">Filtros</h2>
-    <div class="fl">DEPORTE</div><div class="flist">${dep.map(([k, l]) => `<button class="${ui.calDep === k ? "on" : ""}" data-act="cdep" data-k="${k}"><span class="fli">${k === "nba" ? lgLogo("nba", 22) : ic("ball")}${l}</span>${ui.calDep === k ? ic("check") : ""}</button>`).join("")}</div>
+    <div class="fl">DEPORTE</div><div class="flist">${dep.map(([k, l]) => `<button class="${ui.calDep === k ? "on" : ""}" data-act="cdep" data-k="${k}"><span class="fli">${l}</span>${ui.calDep === k ? ic("check") : ""}</button>`).join("")}</div>
     <div class="fl">LIGA</div><div class="flist">${[["todas", "Todas las ligas"], ...lgs.map((k) => [k, D.ligas[k].n])].map(([k, l]) => `<button class="${ui.calLg === k ? "on" : ""}" data-act="clg" data-k="${k}"><span class="fli">${k === "todas" ? "" : lgLogo(k, 22)}${esc(l)}</span>${ui.calLg === k ? ic("check") : ""}</button>`).join("")}</div>
     <button class="bigbtn" data-act="cfreset" style="margin-top:16px">Quitar filtros</button>`);
   $(".sheet").classList.add("pk");
