@@ -31,6 +31,7 @@ header h1 svg{width:30px;height:30px;color:var(--verde)}
 .btn.pri{background:var(--verde);border-color:var(--verde);color:#06130b;font-weight:600}
 .btn.pri:hover{filter:brightness(1.08)}
 .btn.peligro{color:var(--rojo)}
+.btn.conectado{color:#7be3a8;border-color:#2f6b4c}
 .btn.chico{padding:6px 10px;font-size:13.5px}
 .resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--radio);padding:14px 16px}
@@ -104,6 +105,49 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .borrar:hover{color:var(--rojo)}.borrar svg{width:15px;height:15px}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px}
 .chk input{width:auto}
+.acc2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.grande{background:var(--panel);border:1px solid var(--line);border-radius:var(--radio);padding:14px 16px;display:flex;gap:12px;align-items:center;text-align:left;cursor:pointer}
+.grande:hover{border-color:#3a4766}
+.grande b{display:block;font-size:15.5px}.grande span{color:var(--mut);font-size:13px}
+.grande .ico{width:44px;height:44px}
+.grande.ia{background:linear-gradient(135deg,#1a2240,#22194a);border-color:#3b3470}
+.pieapp{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);align-items:center}
+.pieapp .nota{flex-basis:100%;margin:0}
+.totales{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.totales .tile{padding:10px 12px}.totales .v{font-size:17px}
+.items{border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .q{flex:1;min-width:0}.item .q b{display:block;font-weight:600}.item .q span{color:var(--mut);font-size:12.5px}
+.item .w{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.item .w span{display:block;color:var(--mut);font-size:12px;font-weight:400}
+.agregar{background:#0f1626;border:1px solid var(--line);border-radius:12px;padding:12px}
+.agregar .campos{grid-template-columns:2fr 1.3fr 1.2fr}
+.agregar .pie{position:static;margin:12px 0 0;padding:0;border:0;background:none}
+.sec{background:#0f1626;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.sec h4{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
+.sec p{margin:6px 0}.sec ol,.sec ul{margin:6px 0;padding-left:20px}.sec li{margin:4px 0}
+.punto{width:10px;height:10px;border-radius:50%;flex:none}
+.medidor{height:10px;background:#1c2639;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.medidor i{display:block;height:100%;border-radius:99px}
+.chat{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.msg{padding:10px 13px;border-radius:14px;max-width:92%;font-size:14.5px;line-height:1.5}
+.msg.yo{align-self:flex-end;background:#17284a;border-bottom-right-radius:4px}
+.msg.ia{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.ia p{margin:0 0 8px}.msg.ia p:last-child{margin:0}.msg.ia ul,.msg.ia ol{margin:4px 0 8px;padding-left:20px}
+.escribir{display:flex;gap:8px;position:sticky;bottom:0;background:var(--panel);padding:10px 0 0}
+.escribir textarea{flex:1;background:#0f1626;border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:none;height:46px;font-size:16px}
+.sugs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sugs button{background:#0f1626;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;color:#c2cbdb}
+.escribiendo{color:var(--mut);font-size:13px;align-self:flex-start}
+.pasos{margin:8px 0;padding-left:20px}.pasos li{margin:6px 0}
+a{color:#7fb0ff}
+@media (max-width:640px){
+  .acc2{grid-template-columns:1fr;gap:8px}
+  .totales{grid-template-columns:1fr 1fr}
+  .agregar .campos{grid-template-columns:1fr 1fr}.agregar .campo:first-child{grid-column:1/-1}
+  .agregar .pie .btn{flex:1}
+  .escribir{bottom:calc(-24px - env(safe-area-inset-bottom));padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+}
 @media (max-width:640px){
   .wrap{padding:calc(14px + env(safe-area-inset-top)) 12px calc(40px + env(safe-area-inset-bottom))}
   header{gap:8px}header h1{font-size:21px;flex-basis:100%}
@@ -130,18 +174,56 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <div class="wrap">
   <header>
     <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>Mis Deudas</h1>
-    <button class="btn" onclick="exportar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>Guardar respaldo</button>
-    <button class="btn" onclick="document.getElementById('archivo').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 19h16"/></svg>Cargar respaldo</button>
-    <input type="file" id="archivo" accept=".json" hidden onchange="importar(this)">
+    <button class="btn" id="btCuenta" onclick="abrirCuenta()">Iniciar sesión</button>
     <button class="btn pri" onclick="abrirDeuda()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nueva deuda</button>
   </header>
 
   <div class="resumen" id="resumen"></div>
+  <div class="acc2">
+    <button class="grande" onclick="abrirPlata()"><div class="ico" style="background:#133524;color:#2fbf71"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></div><div><b>Mi sueldo y gastos</b><span id="subPlata">Anota lo que ganas y lo que gastas</span></div></button>
+    <button class="grande ia" onclick="abrirAsesor()"><div class="ico" style="background:#2f1b45;color:#c46cff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8z"/></svg></div><div><b>Asesor experto</b><span>Tu plan para salir de deudas y chat con IA</span></div></button>
+  </div>
   <div class="alertas" id="alertas"></div>
   <h2>Tus deudas</h2>
   <div class="grid" id="lista"></div>
   <div id="ordenBox"></div>
+  <div class="pieapp">
+    <button class="btn" onclick="exportar()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>Guardar respaldo</button>
+    <button class="btn" onclick="document.getElementById('archivo').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 19h16"/></svg>Cargar respaldo</button>
+    <input type="file" id="archivo" accept=".json" hidden onchange="importar(this)">
+    <p class="nota">Inicia sesión para guardar tus datos en tu cuenta y verlos en el celular y en el PC. También puedes guardar un respaldo en un archivo.</p>
+  </div>
 </div>
+
+<!-- Modal: sueldo y gastos -->
+<div class="fondo" id="mPlata"><div class="modal ancho">
+  <h3>Mi sueldo y gastos<button class="x" onclick="cerrar('mPlata')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h3>
+  <div class="totales" id="platTot"></div>
+  <div class="tabs" id="platTabs"><button data-t="ing" onclick="tabPlata('ing')">Lo que gano</button><button data-t="gas" onclick="tabPlata('gas')">Lo que gasto</button></div>
+  <div class="items" id="platLista"></div>
+  <div class="agregar">
+    <div class="campos">
+      <div class="campo"><label id="lpNom">Nombre</label><input id="pNom"></div>
+      <div class="campo"><label>Valor</label><input id="pVal" inputmode="numeric" placeholder="$ 0" oninput="fmtInput(this)"></div>
+      <div class="campo"><label>Cada cuánto</label><select id="pFrec"><option value="mensual">Cada mes</option><option value="quincenal">Cada quincena</option><option value="semanal">Cada semana</option><option value="diario">Cada día</option></select></div>
+      <div class="campo" id="cpCat"><label>Tipo de gasto</label><select id="pCat"></select></div>
+    </div>
+    <div class="pie"><button class="btn pri" onclick="agregarPlata()" id="bpAgregar">Agregar</button></div>
+  </div>
+</div></div>
+
+<!-- Modal: cuenta -->
+<div class="fondo" id="mCuenta"><div class="modal">
+  <h3>Mi cuenta<button class="x" onclick="cerrar('mCuenta')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h3>
+  <div id="cuentaBox"></div>
+</div></div>
+
+<!-- Modal: asesor -->
+<div class="fondo" id="mAsesor"><div class="modal ancho">
+  <h3><div class="ico" style="background:#2f1b45;color:#c46cff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/></svg></div>Asesor experto<button class="x" onclick="cerrar('mAsesor')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h3>
+  <div class="tabs" id="aseTabs"><button data-t="plan" onclick="tabAsesor('plan')">Mi plan</button><button data-t="chat" onclick="tabAsesor('chat')">Preguntarle a la IA</button></div>
+  <div id="aseBox"></div>
+</div></div>
 
 <!-- Modal: crear / editar deuda -->
 <div class="fondo" id="mDeuda"><div class="modal">
@@ -208,7 +290,9 @@ const tasaMensual=(t,tipo)=>tipo==='MV'?t/100:Math.pow(1+t/100,1/12)-1;
 /* ================== datos ================== */
 let datos={deudas:[]};
 try{const g=JSON.parse(localStorage.getItem(CLAVE));if(g&&Array.isArray(g.deudas))datos=g}catch(e){}
-const guardar=()=>localStorage.setItem(CLAVE,JSON.stringify(datos));
+function normalizar(){datos.ingresos=Array.isArray(datos.ingresos)?datos.ingresos:[];datos.gastos=Array.isArray(datos.gastos)?datos.gastos:[]}
+normalizar();
+const guardar=()=>{datos.mod=Date.now();localStorage.setItem(CLAVE,JSON.stringify(datos));programarSubida()};
 
 const TIPOS={
   tarjeta:{n:'Tarjeta de crédito',c:'#4f8cff',bg:'#17284a',svg:'<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/>'},
@@ -312,6 +396,7 @@ function proyeccion(d,c){
 function pintar(){
   const HOY=hoy();
   const cs=datos.deudas.map(d=>({d,c:calcular(d,HOY)}));
+  subPlata(cs);
   const activas=cs.filter(x=>!x.c.pagada);
   const total=activas.reduce((s,x)=>s+x.c.saldo,0);
   const vencido=activas.reduce((s,x)=>s+x.c.venc,0);
@@ -487,6 +572,376 @@ function borrarMov(mid){
   d.movs=d.movs.filter(m=>m.id!==mid);guardar();pintar();verDetalle(detId);
 }
 
+/* ================== sueldo y gastos ================== */
+const FREC={mensual:[1,'al mes'],quincenal:[2,'por quincena'],semanal:[52/12,'por semana'],diario:[30,'al día']};
+const CATS=['Arriendo o vivienda','Servicios (luz, agua, gas)','Comida y mercado','Transporte','Celular e internet','Salud','Estudio','Hijos y familia','Ropa y personales','Salidas y diversión','Suscripciones','Otros'];
+const alMes=x=>x.valor*(FREC[x.frec]?.[0]||1);
+function totalesPlata(cs){
+  cs=cs||datos.deudas.map(d=>({d,c:calcular(d)}));
+  const ing=datos.ingresos.reduce((s,x)=>s+alMes(x),0), gas=datos.gastos.reduce((s,x)=>s+alMes(x),0);
+  const cuotas=cs.filter(x=>!x.c.pagada).reduce((s,x)=>s+Math.min(x.d.cuota||0,Math.max(0,x.c.saldo)),0);
+  return {ing,gas,cuotas,libre:ing-gas-cuotas};
+}
+function subPlata(cs){
+  const t=totalesPlata(cs),el=document.getElementById('subPlata');
+  if(!datos.ingresos.length){el.textContent='Anota lo que ganas y lo que gastas';el.style.color=''}
+  else{el.textContent=t.libre>=0?'Te quedan '+$m(t.libre)+' libres al mes':'Te faltan '+$m(-t.libre)+' cada mes';el.style.color=t.libre>=0?'var(--verde)':'var(--rojo)'}
+}
+let platTab='ing';
+function abrirPlata(){document.getElementById('pCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');tabPlata(platTab);abrir('mPlata')}
+function tabPlata(t){
+  platTab=t;document.querySelectorAll('#platTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.getElementById('cpCat').style.display=t==='gas'?'':'none';
+  document.getElementById('lpNom').textContent=t==='ing'?'¿De dónde sale?':'¿En qué gastas?';
+  document.getElementById('pNom').placeholder=t==='ing'?'Ej: Sueldo, ventas, arriendo que recibo':'Ej: Arriendo, mercado, bus';
+  document.getElementById('bpAgregar').textContent=t==='ing'?'Agregar ingreso':'Agregar gasto';
+  val('pFrec','mensual');pintarPlata();
+}
+function pintarPlata(){
+  const t=totalesPlata();
+  document.getElementById('platTot').innerHTML=`
+    <div class="tile"><div class="et">Ganas al mes</div><div class="v" style="color:var(--verde)">${$m(t.ing)}</div></div>
+    <div class="tile"><div class="et">Gastas al mes</div><div class="v">${$m(t.gas)}</div></div>
+    <div class="tile"><div class="et">Cuotas de deudas</div><div class="v">${$m(t.cuotas)}</div></div>
+    <div class="tile"><div class="et">${t.libre>=0?'Te queda libre':'Te falta'}</div><div class="v" style="color:${t.libre>=0?'var(--verde)':'var(--rojo)'}">${$m(Math.abs(t.libre))}</div></div>`;
+  const arr=platTab==='ing'?datos.ingresos:datos.gastos;
+  document.getElementById('platLista').innerHTML=arr.length?arr.map(x=>`<div class="item"><div class="q"><b>${esc(x.nombre)}</b><span>${platTab==='gas'?esc(x.cat)+' · ':''}${$m(x.valor)} ${FREC[x.frec][1]}</span></div><div class="w">${$m(alMes(x))}<span>al mes</span></div><button class="borrar" title="Quitar" onclick="quitarPlata('${x.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join('')
+   :`<div class="item"><div class="q" style="color:var(--mut)">${platTab==='ing'?'Agrega tu sueldo y cualquier otro ingreso.':'Agrega tus gastos: arriendo, servicios, mercado, transporte...'}</div></div>`;
+}
+function agregarPlata(){
+  const nombre=val('pNom').trim(),v=num(val('pVal'));
+  if(!nombre)return alert('Escribe el nombre.');if(!v)return alert('Escribe el valor.');
+  const x={id:uid(),nombre,valor:v,frec:val('pFrec')};if(platTab==='gas')x.cat=val('pCat');
+  (platTab==='ing'?datos.ingresos:datos.gastos).push(x);guardar();val('pNom','');val('pVal','');pintarPlata();pintar();
+}
+function quitarPlata(id){
+  if(!confirm('¿Quitar este '+(platTab==='ing'?'ingreso':'gasto')+'?'))return;
+  datos.ingresos=datos.ingresos.filter(x=>x.id!==id);datos.gastos=datos.gastos.filter(x=>x.id!==id);guardar();pintarPlata();pintar();
+}
+
+/* ================== asesor: plan calculado ================== */
+// Simula mes a mes: cada deuda paga su cuota; la plata extra (y las cuotas de las que se terminan) va a la prioridad.
+function simular(lista,extra,bola){
+  const ds=lista.map(x=>({n:x.d.nombre,s:Math.max(0,x.c.saldo),m:x.c.mC,man:x.d.manejo||0,q:Math.min(x.d.cuota||0,Math.max(0,x.c.saldo)),fin:null}));
+  let mes=0,int=0;
+  while(ds.some(d=>d.s>0.5)&&mes<600){
+    mes++;let bolsa=extra;
+    for(const d of ds){if(d.s<=0.5){if(bola)bolsa+=d.q;continue}const i=d.s*d.m+d.man;d.s+=i;int+=i;const p=Math.min(d.q,d.s);d.s-=p;if(p<d.q&&bola)bolsa+=d.q-p}
+    for(const d of ds){if(bolsa<=0)break;if(d.s<=0.5)continue;const p=Math.min(bolsa,d.s);d.s-=p;bolsa-=p}
+    for(const d of ds)if(d.s<=0.5&&!d.fin){d.s=0;d.fin=mes}
+  }
+  return {meses:mes,int,ds,nunca:mes>=600};
+}
+const enMeses=n=>{const a=Math.floor(n/12),m=n%12;return ((a?a+(a===1?' año':' años'):'')+(a&&m?' y ':'')+(m?m+(m===1?' mes':' meses'):''))||'menos de 1 mes'};
+const mesAnio=n=>{const f=sumarMeses(hoy(),n,1);return ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][Number(f.slice(5,7))-1]+' de '+f.slice(0,4)};
+function prioridad(activas){return [...activas].sort((a,b)=>(b.c.venc>0)-(a.c.venc>0)||b.c.mC-a.c.mC||a.c.saldo-b.c.saldo)}
+
+function analisis(){
+  const cs=datos.deudas.map(d=>({d,c:calcular(d)})),act=cs.filter(x=>!x.c.pagada),t=totalesPlata(cs);
+  const ord=prioridad(act);
+  const extra=Math.max(0,Math.floor(t.libre*0.8/1000)*1000);
+  const base=simular(ord.filter(x=>(x.d.cuota||0)>0),0,false),plan=simular(ord,extra,true);
+  return {cs,act,t,ord,extra,base,plan};
+}
+const P=c=>`<span class="punto" style="background:${c}"></span>`;
+function planHTML(){
+  const A=analisis(),{act,t,ord,extra,base,plan}=A;
+  if(!act.length)return `<div class="sec"><h4>${P('var(--verde)')}No tienes deudas activas</h4><p>Agrega tus deudas en la pantalla principal y aquí te armo un plan para pagarlas. Si ya no debes nada, ¡felicitaciones! Ahora la meta es ahorrar al menos 3 meses de gastos para emergencias.</p></div>`;
+  let o='';
+  // 1. diagnóstico
+  if(!datos.ingresos.length){
+    o+=`<div class="sec"><h4>${P('var(--ambar)')}Primero: cuéntame cuánto ganas</h4><p>Para darte un plan completo necesito tu sueldo y tus gastos. Toca <b>Mi sueldo y gastos</b> en la pantalla principal y agrégalos. Mientras tanto, esto es lo que puedo decirte:</p></div>`;
+  }else{
+    const pct=t.ing>0?t.cuotas/t.ing*100:100;
+    const [col,txt]=pct<30?['var(--verde)','Sano: tus cuotas son menos del 30 % de lo que ganas.']:pct<40?['var(--ambar)','Con cuidado: entre 30 % y 40 %. No saques más créditos.']:pct<60?['var(--rojo)','Alto: más del 40 % de lo que ganas se va en deudas. Los bancos ya lo ven como riesgo.']:['var(--rojo)','Crítico: más del 60 % de tu ingreso se va en cuotas.'];
+    o+=`<div class="sec"><h4>${P(col)}Tu nivel de endeudamiento: ${pct.toFixed(0)} %</h4>
+      <div class="medidor"><i style="width:${Math.min(100,pct)}%;background:${col}"></i></div><p>${txt}</p>
+      <p>Ganas <b>${$m(t.ing)}</b> al mes, gastas <b>${$m(t.gas)}</b> y pagas <b>${$m(t.cuotas)}</b> en cuotas. ${t.libre>=0?`Te quedan <b style="color:var(--verde)">${$m(t.libre)}</b> libres.`:`<b style="color:var(--rojo)">Te faltan ${$m(-t.libre)} cada mes</b>: estás gastando más de lo que ganas.`}</p></div>`;
+  }
+  // 2. urgente
+  const urg=[];
+  act.filter(x=>x.c.venc>0).forEach(x=>urg.push(`<b>${esc(x.d.nombre)}</b> está en mora hace ${difDias(x.c.moraDesde,hoy())} días: paga ya los <b>${$m(x.c.venc)}</b> atrasados. Cada día suma interés de mora y te pueden reportar en centrales de riesgo (Datacrédito). Si no te alcanza, llama a la entidad y pide un <b>acuerdo de pago por escrito</b>.`));
+  act.filter(x=>x.d.cuota>0&&x.d.cuota<=x.c.saldo*x.c.mC+(x.d.manejo||0)).forEach(x=>urg.push(`Con la cuota de <b>${esc(x.d.nombre)}</b> (${$m(x.d.cuota)}) <b>nunca terminas</b>: los intereses del mes son ${$m(x.c.saldo*x.c.mC+(x.d.manejo||0))}. Tienes que abonar más o pedir una refinanciación.`));
+  if(datos.ingresos.length&&t.libre<0)urg.push(`Te faltan <b>${$m(-t.libre)}</b> al mes. Así la deuda va a crecer. Mira abajo en qué recortar y no uses la tarjeta para cubrir gastos del día a día.`);
+  if(urg.length)o+=`<div class="sec"><h4>${P('var(--rojo)')}Lo urgente</h4><ul>${urg.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  // 3. plan de pagos
+  const pend=act.filter(x=>x.c.prox&&x.c.aPagar>0).map(x=>esc(x.d.nombre)+': '+$m(x.c.aPagar)+' antes del '+fFecha(x.c.prox)).join('; ');
+  let pasos=`<li>Paga <b>siempre la cuota mínima de todas</b> antes de su fecha${pend?' ('+pend+')':''}.</li>`;
+  if(extra>0)pasos+=`<li>De los ${$m(t.libre)} que te sobran, abona <b>${$m(extra)} extra cada mes a ${esc(ord[0].d.nombre)}</b>${ord[0].c.venc>0?' (primero sácala de mora)':ord[0].d.tasa>0?', porque es la que más interés te cobra':''}. Guarda el resto (${$m(t.libre-extra)}) para imprevistos.</li>`;
+  else if(datos.ingresos.length)pasos+=`<li>Ahora no te sobra plata para abonar extra. La prioridad es <b>bajar gastos</b> hasta liberar al menos ${$m(Math.max(50000,-t.libre+50000))} al mes.</li>`;
+  if(ord.length>1)pasos+=`<li>Cuando termines una deuda, <b>no gastes esa cuota</b>: súmala al abono de la siguiente. Orden: ${ord.map((x,i)=>(i+1)+'. '+esc(x.d.nombre)).join(', ')}.</li>`;
+  let res='';
+  if(plan.nunca)res=`<p style="color:var(--rojo)"><b>Con lo que pagas hoy no alcanzas a terminar.</b> Necesitas pagar más cada mes o negociar con las entidades.</p>`;
+  else{
+    res=`<p>Siguiendo este plan quedas <b>libre de deudas en ${enMeses(plan.meses)}</b> (${mesAnio(plan.meses)}) y pagas <b>${$m(plan.int)}</b> en intereses.</p>`;
+    if(!base.nunca&&extra>0&&base.int-plan.int>1000)res+=`<p>Si solo pagaras las cuotas mínimas tardarías ${enMeses(base.meses)} y pagarías ${$m(base.int)}: <b style="color:var(--verde)">te ahorras ${$m(base.int-plan.int)}</b>${base.meses>plan.meses?' y terminas '+enMeses(base.meses-plan.meses)+' antes':''}.</p>`;
+    if(base.nunca&&base.ds.length&&extra>0)res+=`<p>Solo con las cuotas mínimas no terminarías nunca. El abono extra es lo que te saca.</p>`;
+    if(ord.length>1)res+=`<ul>${plan.ds.filter(d=>d.fin).sort((a,b)=>a.fin-b.fin).map(d=>`<li>${esc(d.n)}: pagada en ${mesAnio(d.fin)}</li>`).join('')}</ul>`;
+  }
+  o+=`<div class="sec"><h4>${P('var(--azul)')}Tu plan de pagos</h4><ol class="pasos">${pasos}</ol>${res}</div>`;
+  // 4. gastos
+  if(datos.gastos.length){
+    const porCat={};datos.gastos.forEach(g=>porCat[g.cat||'Otros']=(porCat[g.cat||'Otros']||0)+alMes(g));
+    const top=Object.entries(porCat).sort((a,b)=>b[1]-a[1]);
+    const recortables=top.filter(([c])=>/Salidas|Suscrip|Ropa|Otros|Celular/.test(c));
+    o+=`<div class="sec"><h4>${P('var(--ambar)')}Tus gastos</h4><ul>${top.slice(0,5).map(([c,v])=>`<li>${esc(c)}: <b>${$m(v)}</b> al mes${t.ing?' ('+(v/t.ing*100).toFixed(0)+' % de lo que ganas)':''}</li>`).join('')}</ul>
+      ${recortables.length?`<p>Donde más fácil puedes recortar: <b>${recortables.slice(0,3).map(([c])=>esc(c)).join(', ')}</b>. Si bajas un 30 % ahí, liberas unos <b>${$m(recortables.reduce((s,[,v])=>s+v,0)*0.3)}</b> al mes para tus deudas.</p>`:''}
+      ${t.ing?`<p>Regla sana: máximo 50 % de lo que ganas en necesidades, 30 % en gustos y al menos 20 % para pagar deudas y ahorrar.</p>`:''}</div>`;
+  }
+  // 5. consejos
+  const tips=[];
+  if(act.some(x=>x.d.tipo==='tarjeta'))tips.push('Con la tarjeta de crédito: compra a <b>1 cuota</b> (no a 12 o 36) y <b>no saques avances</b>: tienen el interés más alto y lo cobran desde el primer día.');
+  if(act.some(x=>x.c.mC>=0.018)&&act.length>1)tips.push('Tienes deudas con interés alto. Pregunta en tu banco por una <b>compra de cartera</b> o unificación de deudas a una tasa más baja: una sola cuota y menos interés.');
+  tips.push('Cuando abones extra, pide que sea <b>abono a capital</b> (reduciendo el plazo). En Colombia puedes pagar anticipado sin multa.');
+  tips.push('No pidas un préstamo para pagar otro, y <b>nunca uses préstamos "gota a gota"</b>: cobran intereses ilegales y es peligroso.');
+  tips.push('Ten un pequeño fondo para emergencias (aunque sea '+$m(Math.max(100000,Math.round((t.gas||500000)*0.25/10000)*10000))+'), así un imprevisto no te obliga a usar la tarjeta.');
+  tips.push('Programa los pagos el mismo día que te llega el sueldo y anota cada abono aquí para que la app te lleve la cuenta.');
+  o+=`<div class="sec"><h4>${P('#c46cff')}Consejos de experto para ti</h4><ul>${tips.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  o+=`<p class="nota">Este plan lo calcula la app con tus datos. Para preguntas más específicas usa <b>Preguntarle a la IA</b>.</p>`;
+  return o;
+}
+
+/* ================== asesor: chat con IA (Gemini, gratis) ================== */
+const CLAVE_IA='misdeudas_iakey',CLAVE_CHAT='misdeudas_chat';
+let chat=[];try{chat=JSON.parse(localStorage.getItem(CLAVE_CHAT))||[]}catch(e){}
+const guardarChat=()=>localStorage.setItem(CLAVE_CHAT,JSON.stringify(chat.slice(-40)));
+let aseTab='plan',pensando=false;
+function abrirAsesor(){tabAsesor(aseTab);abrir('mAsesor')}
+function tabAsesor(t){aseTab=t;document.querySelectorAll('#aseTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));pintarAsesor()}
+function pintarAsesor(){
+  const B=document.getElementById('aseBox');
+  if(aseTab==='plan'){B.innerHTML=planHTML();return}
+  const key=localStorage.getItem(CLAVE_IA);
+  if(!key){B.innerHTML=`<div class="sec"><h4>${P('#c46cff')}Activa la IA (gratis, una sola vez)</h4>
+    <p>El chat usa la inteligencia artificial de Google (Gemini). Es gratis; solo necesitas una clave:</p>
+    <ol class="pasos"><li>Abre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></li><li>Entra con tu cuenta de Gmail.</li><li>Toca <b>Create API key</b> (Crear clave) y cópiala.</li><li>Pégala aquí abajo y toca <b>Guardar</b>.</li></ol>
+    <div class="campo"><input id="iaKey" placeholder="Pega aquí tu clave (empieza por AIza...)" autocomplete="off"></div>
+    <div class="pie" style="position:static;margin:12px 0 0;padding:0;border:0;background:none"><button class="btn pri" onclick="guardarKey()">Guardar</button></div>
+    <p class="nota">La clave se guarda solo en este aparato y no va en los respaldos. Cuando uses el chat, tus números se envían a Google para que la IA responda; en el plan gratis Google puede usarlos para mejorar su servicio. No escribas números de tarjeta, de cuenta ni tu cédula.</p></div>`;return}
+  const sugs=['Analiza mi situación y dame un plan','¿A cuál deuda le abono primero?','¿Cómo salgo de la mora?','¿Me conviene una compra de cartera?','¿En qué puedo recortar gastos?'];
+  B.innerHTML=`${chat.length?'':`<p class="nota" style="margin-top:0">Pregúntale lo que quieras sobre tus deudas. La IA ya conoce tus deudas, tu sueldo y tus gastos.</p>`}
+    <div class="chat" id="chatBox">${chat.map(m=>`<div class="msg ${m.r==='user'?'yo':'ia'}">${m.r==='user'?esc(m.t).replace(/\n/g,'<br>'):md(m.t)}</div>`).join('')}${pensando?'<div class="escribiendo">El asesor está escribiendo...</div>':''}</div>
+    ${pensando?'':`<div class="sugs">${sugs.map(s=>`<button onclick="preguntar(this.textContent)">${s}</button>`).join('')}</div>`}
+    <div class="escribir"><textarea id="iaTxt" placeholder="Escribe tu pregunta..." onkeydown="if(event.key==='Enter'&&!event.shiftKey&&matchMedia('(pointer:fine)').matches){event.preventDefault();preguntar()}"></textarea><button class="btn pri" onclick="preguntar()" ${pensando?'disabled':''}>Enviar</button></div>
+    <p class="nota">${chat.length?'<a href="#" onclick="nuevaCharla();return false">Nueva conversación</a> · ':''}<a href="#" onclick="borrarKey();return false">Cambiar clave</a> · La IA puede equivocarse: revisa las cifras importantes.</p>`;
+  const cb=document.getElementById('chatBox');if(cb&&cb.lastElementChild)cb.lastElementChild.scrollIntoView({block:'start'});
+}
+function guardarKey(){const k=val('iaKey').trim();if(k.length<20)return alert('Esa clave no parece completa. Cópiala otra vez.');localStorage.setItem(CLAVE_IA,k);pintarAsesor()}
+function borrarKey(){if(confirm('¿Quitar la clave guardada?')){localStorage.removeItem(CLAVE_IA);pintarAsesor()}}
+function nuevaCharla(){if(confirm('¿Borrar esta conversación?')){chat=[];guardarChat();pintarAsesor()}}
+function md(s){
+  const L=esc(s).split('\n');let o='',lista=null;
+  const inl=x=>x.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*?)\*/g,'$1<i>$2</i>');
+  const cerrarL=()=>{if(lista){o+='</'+lista+'>';lista=null}};
+  for(const l of L){
+    let m;
+    if(m=l.match(/^\s*[-*•]\s+(.*)/)){if(lista!=='ul'){cerrarL();o+='<ul>';lista='ul'}o+='<li>'+inl(m[1])+'</li>'}
+    else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(lista!=='ol'){cerrarL();o+='<ol>';lista='ol'}o+='<li>'+inl(m[1])+'</li>'}
+    else if(m=l.match(/^#{1,6}\s+(.*)/)){cerrarL();o+='<p><b>'+inl(m[1])+'</b></p>'}
+    else if(l.trim()===''){cerrarL()}
+    else{cerrarL();o+='<p>'+inl(l)+'</p>'}
+  }
+  cerrarL();return o;
+}
+function contextoIA(){
+  const A=analisis(),{act,t,ord,extra,plan,base}=A;
+  const tasa=x=>x.d.tasa?(String(x.d.tasa)+(x.d.tasaTipo==='MV'?'% mensual':'% E.A.')+' (= '+(x.c.mC*100).toFixed(2)+'% mensual)'):'sin interés';
+  let s='Fecha de hoy: '+fFecha(hoy())+'. País: Colombia, pesos colombianos (COP).\n\n';
+  s+='INGRESOS: '+(datos.ingresos.length?datos.ingresos.map(x=>x.nombre+' '+$m(x.valor)+' '+FREC[x.frec][1]).join('; ')+'. Total al mes: '+$m(t.ing):'el usuario NO ha registrado ingresos todavía')+'\n';
+  s+='GASTOS: '+(datos.gastos.length?datos.gastos.map(x=>x.nombre+' ['+x.cat+'] '+$m(x.valor)+' '+FREC[x.frec][1]).join('; ')+'. Total al mes: '+$m(t.gas):'no ha registrado gastos')+'\n';
+  s+='CUOTAS DE DEUDAS AL MES: '+$m(t.cuotas)+'. LIBRE AL MES (ingresos - gastos - cuotas): '+$m(t.libre)+'\n\nDEUDAS ACTIVAS:\n';
+  act.forEach(x=>{const d=x.d,c=x.c;s+='- '+d.nombre+' ('+(TIPOS[d.tipo]?.n||'Otro')+'): saldo '+$m(c.saldo)+'; cuota mensual '+$m(d.cuota||0)+'; interés '+tasa(x)+(d.manejo?'; cuota de manejo '+$m(d.manejo):'')+(c.prox?'; próximo pago '+fFecha(c.prox)+' por '+$m(c.aPagar):'')+(c.venc>0?'; EN MORA hace '+difDias(c.moraDesde,hoy())+' días con '+$m(c.venc)+' atrasados':'; al día')+'; ya abonó '+$m(c.pagTot)+'; intereses generados '+$m(c.intTot+c.moraTot)+'\n'});
+  if(!act.length)s+='(ninguna)\n';
+  const pagadas=A.cs.filter(x=>x.c.pagada);if(pagadas.length)s+='Deudas ya pagadas: '+pagadas.map(x=>x.d.nombre).join(', ')+'\n';
+  if(act.length){s+='\nCÁLCULO DE LA APP (método avalancha, mora primero y luego mayor interés): orden sugerido '+ord.map(x=>x.d.nombre).join(' > ')+'. Abono extra sugerido '+$m(extra)+' al mes. ';
+    s+=plan.nunca?'Con lo que paga hoy NO termina nunca.':'Con el plan termina en '+enMeses(plan.meses)+' pagando '+$m(plan.int)+' de intereses.';
+    if(!base.nunca)s+=' Solo con mínimos: '+enMeses(base.meses)+' y '+$m(base.int)+' de intereses.';}
+  return s;
+}
+const SISTEMA=`Eres un asesor financiero profesional colombiano experto en manejo de deudas personales, presupuesto y finanzas del hogar. Hablas con una persona que no es experta: usa español sencillo y cercano, de tú, pero con la seriedad de un profesional.
+Reglas:
+- Basa todo en los DATOS REALES del usuario que vienen abajo. Usa cifras concretas en pesos colombianos ($ 1.234.567). No inventes deudas, tasas ni ingresos que no estén.
+- Si falta un dato importante (por ejemplo el sueldo), dilo y pídelo.
+- Prioriza así: 1) salir de la mora, 2) no dejar de pagar ninguna cuota mínima, 3) abonar extra a la deuda con mayor interés (avalancha), 4) fondo de emergencia, 5) ahorro.
+- Conoces el contexto colombiano: tasa de usura, centrales de riesgo (Datacrédito, TransUnion), derecho a abonar a capital y pagar anticipado sin multa, compra de cartera, refinanciación, acuerdos de pago, cuota de manejo, avances con tarjeta, Nequi, gota a gota (desaconséjalo siempre).
+- Sé directo y práctico: da pasos numerados con montos y fechas. Respuestas cortas (máximo unas 200 palabras) salvo que pidan más detalle.
+- Si la situación es grave (gasta más de lo que gana, o cuotas mayores al 50 % del ingreso), dilo con claridad y sin juzgar, y propón un plan realista.
+- No prometas resultados, no recomiendes inversiones riesgosas ni apuestas como forma de pagar deudas. No pidas datos personales sensibles.
+- Escribe en texto simple: puedes usar **negritas** y listas con guiones o números, sin tablas.`;
+const MODELOS=['gemini-3.5-flash','gemini-2.5-flash','gemini-flash-latest'];
+async function llamarIA(){
+  const key=localStorage.getItem(CLAVE_IA);
+  const cuerpo={systemInstruction:{parts:[{text:SISTEMA+'\n\nDATOS DEL USUARIO (actualizados ahora):\n'+contextoIA()}]},
+    contents:chat.slice(-16).map(m=>({role:m.r,parts:[{text:m.t}]})),generationConfig:{temperature:0.5,maxOutputTokens:2000}};
+  let ultimo='';
+  for(const mod of MODELOS){
+    let r;
+    try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+mod+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(cuerpo)})}
+    catch(e){throw new Error('No hay conexión a internet. La IA necesita internet (el resto de la app funciona sin él).')}
+    if(r.ok){const j=await r.json();const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();if(t)return t;ultimo='La IA no respondió. Intenta preguntar de otra forma.';continue}
+    let txt='';try{txt=JSON.stringify(await r.json())}catch(e){}
+    if(r.status===404){ultimo='No encontré el modelo de IA.';continue}
+    if(r.status===400&&/API_KEY|api key/i.test(txt))throw new Error('La clave no es válida. Toca "Cambiar clave" y pégala de nuevo.');
+    if(r.status===403)throw new Error('Google rechazó la clave. Revisa que la copiaste completa (toca "Cambiar clave").');
+    if(r.status===429){ultimo='Se llenó el límite gratis por ahora. Espera un minuto e intenta otra vez.';continue}
+    if(r.status>=500){ultimo='Google está ocupado. Intenta en un momento.';continue}
+    throw new Error('Error de la IA ('+r.status+'). Intenta otra vez.');
+  }
+  throw new Error(ultimo||'No se pudo hablar con la IA.');
+}
+async function preguntar(t){
+  if(pensando)return;
+  const q=(t||val('iaTxt')||'').trim();if(!q)return;
+  chat.push({r:'user',t:q});guardarChat();pensando=true;pintarAsesor();
+  try{const a=await llamarIA();chat.push({r:'model',t:a})}
+  catch(e){chat.pop();pensando=false;pintarAsesor();val('iaTxt',q);alert(e.message);return}
+  pensando=false;guardarChat();pintarAsesor();
+}
+
+/* ================== cuenta: guardar en la nube (Firebase, gratis) ================== */
+// Con cuenta, los datos se guardan en Firestore (deudas/{uid}) y se ven en el celular y en el PC.
+// Solo el dueño puede leer o escribir su documento (regla de seguridad en Firebase).
+const WEB='https://cashbetapp.github.io/deudas/';
+const ES_WEB=location.protocol.startsWith('http');
+const FB_CFG={apiKey:"AIzaSyBMfr10eraDEdxCtOWLkQrKS-70OqptRnU",authDomain:"cashbet-2562a.firebaseapp.com",projectId:"cashbet-2562a",storageBucket:"cashbet-2562a.firebasestorage.app",messagingSenderId:"797897281390",appId:"1:797897281390:web:080d3f747e9652185a7b7f"};
+let FB=null,fbProm=null,USUARIO=null,escucha=null,subirT=null,syncEstado='';
+function cargarJS(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function fbCargar(){
+  if(!fbProm)fbProm=(async()=>{
+    const b='https://www.gstatic.com/firebasejs/10.12.2/';
+    await cargarJS(b+'firebase-app-compat.js');
+    await Promise.all([cargarJS(b+'firebase-auth-compat.js'),cargarJS(b+'firebase-firestore-compat.js')]);
+    const app=firebase.apps.length?firebase.app():firebase.initializeApp(FB_CFG);
+    const auth=firebase.auth();auth.languageCode='es';
+    FB={auth,db:firebase.firestore()};
+    auth.onAuthStateChanged(alUsuario);
+    try{await auth.getRedirectResult()}catch(e){}
+    return FB;
+  })().catch(e=>{fbProm=null;throw e});
+  return fbProm;
+}
+const vacio=x=>!x.deudas.length&&!(x.ingresos||[]).length&&!(x.gastos||[]).length;
+// junta dos copias sin perder nada: deudas, ingresos, gastos y abonos se unen por su id
+function unir(a,b){
+  const r=JSON.parse(JSON.stringify(a));
+  for(const k of ['deudas','ingresos','gastos']){
+    r[k]=r[k]||[];
+    for(const x of (b[k]||[])){
+      const y=r[k].find(z=>z.id===x.id);
+      if(!y){r[k].push(x);continue}
+      if(k==='deudas')for(const m of (x.movs||[]))if(!y.movs.some(n=>n.id===m.id))y.movs.push(m);
+    }
+  }
+  return r;
+}
+const docNube=()=>FB.db.collection('deudas').doc(USUARIO.uid);
+function ponerEstado(t){syncEstado=t;pintarCuenta()}
+function errNube(e){
+  console.warn(e);
+  if(e&&e.code==='permission-denied')ponerEstado('Falta activar el permiso en Firebase (regla "deudas").');
+  else ponerEstado('No se pudo guardar en la nube. Se reintenta al tener internet.');
+}
+async function alUsuario(u){
+  if(escucha){escucha();escucha=null}
+  USUARIO=u||null;
+  if(!u){ponerEstado('');pintarCuenta();return}
+  localStorage.setItem('misdeudas_cuenta','1');
+  ponerEstado('Conectando...');
+  try{
+    const snap=await docNube().get();
+    if(snap.exists){
+      const nube=JSON.parse(snap.data().d||'{"deudas":[]}');
+      if(vacio(datos))datos=nube;
+      else if(localStorage.getItem('misdeudas_uid')!==u.uid)datos=unir(datos,nube);   // primera vez en este aparato
+      else if((nube.mod||0)>(datos.mod||0))datos=nube;
+      normalizar();localStorage.setItem(CLAVE,JSON.stringify(datos));
+    }
+    localStorage.setItem('misdeudas_uid',u.uid);
+    await subirAhora();
+    refrescarTodo();
+    escucha=docNube().onSnapshot(s=>{
+      if(!s.exists||s.metadata.hasPendingWrites)return;
+      const n=s.data();
+      if((n.mod||0)>(datos.mod||0)){datos=JSON.parse(n.d);normalizar();localStorage.setItem(CLAVE,JSON.stringify(datos));refrescarTodo()}
+      ponerEstado('Guardado en tu cuenta');
+    },errNube);
+  }catch(e){errNube(e)}
+}
+async function subirAhora(){
+  if(!USUARIO)return;
+  clearTimeout(subirT);ponerEstado('Guardando...');
+  try{await docNube().set({d:JSON.stringify(datos),mod:datos.mod||Date.now(),v:1});ponerEstado('Guardado en tu cuenta')}
+  catch(e){errNube(e)}
+}
+function programarSubida(){if(USUARIO){clearTimeout(subirT);ponerEstado('Guardando...');subirT=setTimeout(subirAhora,700)}}
+function refrescarTodo(){
+  pintar();
+  if(document.getElementById('mDet').classList.contains('on')&&datos.deudas.some(x=>x.id===detId))verDetalle(detId);
+  else if(document.getElementById('mDet').classList.contains('on'))cerrar('mDet');
+  if(document.getElementById('mPlata').classList.contains('on'))pintarPlata();
+  if(document.getElementById('mAsesor').classList.contains('on')&&aseTab==='plan')pintarAsesor();
+}
+async function entrarGoogle(){
+  try{
+    ponerEstado('Abriendo Google...');
+    await fbCargar();
+    const prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
+    try{await FB.auth.signInWithPopup(prov)}
+    catch(e){
+      if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code))await FB.auth.signInWithRedirect(prov);
+      else if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request')ponerEstado('');
+      else throw e;
+    }
+  }catch(e){ponerEstado('');alert(e&&e.code==='auth/network-request-failed'?'No hay internet. Conéctate e intenta otra vez.':'No se pudo iniciar sesión ('+(e.code||e.message)+').')}
+}
+async function salir(){
+  if(!confirm('¿Cerrar sesión? Tus datos siguen guardados en tu cuenta.'))return;
+  const borrar=confirm('¿Quieres también borrar los datos de ESTE aparato?\n\nAceptar = borrarlos de aquí (siguen en tu cuenta)\nCancelar = dejarlos aquí');
+  await FB.auth.signOut();localStorage.removeItem('misdeudas_cuenta');localStorage.removeItem('misdeudas_uid');
+  if(borrar){datos={deudas:[]};normalizar();localStorage.setItem(CLAVE,JSON.stringify(datos))}
+  refrescarTodo();pintarCuenta();
+}
+function abrirCuenta(){pintarCuenta();abrir('mCuenta')}
+function pintarCuenta(){
+  // botón de arriba
+  const bt=document.getElementById('btCuenta');
+  if(bt){bt.innerHTML=(USUARIO?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8a4 4 0 0 1-.5 10z"/><path d="m9 13 2 2 4-4"/></svg>'+esc((USUARIO.displayName||USUARIO.email||'Mi cuenta').split(' ')[0])
+    :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Iniciar sesión');
+    bt.classList.toggle('conectado',!!USUARIO)}
+  const B=document.getElementById('cuentaBox');if(!B)return;
+  if(!ES_WEB){B.innerHTML=`<p>Para iniciar sesión y ver tus deudas en el celular y en el PC, usa la <b>versión web</b> de la app.</p>
+    <p>Toca el botón y se abre con todas las deudas que ya tienes aquí. Allí toca <b>Iniciar sesión</b>.</p>
+    <div class="pie" style="position:static;margin:14px 0 0;padding:0;border:0;background:none"><button class="btn pri" onclick="irWeb()">Abrir la versión web con mis datos</button></div>
+    <p class="nota">Dirección: ${WEB} (en el PC la puedes instalar desde Chrome con el ícono de instalar de la barra de direcciones).</p>`;return}
+  if(!USUARIO){B.innerHTML=`<p>Inicia sesión con tu cuenta de Google y tus deudas, abonos, sueldo y gastos quedan guardados en tu cuenta. Así los ves igual en el <b>celular</b> y en el <b>PC</b>, y no se pierden si cambias de celular.</p>
+    <ul class="pasos"><li>Lo que cambies en un aparato aparece solo en el otro.</li><li>Solo tú puedes ver tus datos.</li><li>Sin internet la app sigue funcionando y se pone al día cuando vuelva la conexión.</li></ul>
+    <div class="pie" style="position:static;margin:14px 0 0;padding:0;border:0;background:none"><button class="btn pri" onclick="entrarGoogle()"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>Entrar con Google</button></div>
+    ${syncEstado?`<p class="nota">${esc(syncEstado)}</p>`:''}`;return}
+  const ok=/Guardado/.test(syncEstado),mal=/Falta|No se pudo/.test(syncEstado);
+  B.innerHTML=`<div class="sec"><h4>${P(ok?'var(--verde)':mal?'var(--rojo)':'var(--ambar)')}${esc(syncEstado||'Conectado')}</h4>
+    <p>Cuenta: <b>${esc(USUARIO.email||'')}</b></p>
+    <p class="nota" style="margin:0">Entra con esta misma cuenta en el celular y en el PC (${WEB}) para ver lo mismo en los dos.</p></div>
+    <div class="pie" style="position:static;margin:14px 0 0;padding:0;border:0;background:none"><button class="btn" onclick="subirAhora()">Guardar ahora</button><button class="btn peligro" onclick="salir()">Cerrar sesión</button></div>`;
+  const ps=document.getElementById('pieSync');if(ps)ps.textContent='';
+}
+function irWeb(){
+  const j=JSON.stringify(datos);const b64=btoa(unescape(encodeURIComponent(j)));
+  window.open(WEB+'#importar='+b64,'_blank');
+}
+// llegan datos desde la app del escritorio
+function recibirImportacion(){
+  if(!location.hash.startsWith('#importar='))return;
+  try{
+    const j=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(10)))));
+    history.replaceState(null,'',location.pathname+location.search);
+    if(!Array.isArray(j.deudas))return;
+    if(vacio(datos)||confirm('Llegaron '+j.deudas.length+' deudas desde el PC. ¿Las junto con las que ya hay aquí?')){
+      datos=vacio(datos)?j:unir(datos,j);normalizar();guardar();pintar();
+      setTimeout(()=>{alert('Listo, tus datos ya están aquí. Ahora toca "Iniciar sesión" para guardarlos en tu cuenta.');abrirCuenta()},300);
+    }
+  }catch(e){history.replaceState(null,'',location.pathname);alert('No se pudieron pasar los datos. Usa Guardar respaldo / Cargar respaldo.')}
+}
+
 /* ================== respaldo ================== */
 function exportar(){
   const b=new Blob([JSON.stringify(datos,null,1)],{type:'application/json'});
@@ -496,13 +951,16 @@ function importar(inp){
   const f=inp.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{try{const j=JSON.parse(r.result);if(!Array.isArray(j.deudas))throw 0;
     if(!confirm('Esto reemplaza lo que tienes ahora por el respaldo ('+j.deudas.length+' deudas). ¿Seguir?'))return;
-    datos=j;guardar();pintar();}catch(e){alert('Ese archivo no es un respaldo válido.')}inp.value=''};
+    datos=j;normalizar();guardar();pintar();}catch(e){alert('Ese archivo no es un respaldo válido.')}inp.value=''};
   r.readAsText(f);
 }
 
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if(location.protocol.startsWith('http')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-pintar();
+pintar();pintarCuenta();
+if(ES_WEB){recibirImportacion();
+  const reconectar=()=>{if(localStorage.getItem('misdeudas_cuenta')==='1'&&!FB)fbCargar().catch(()=>{fbProm=null})};
+  reconectar();addEventListener('online',reconectar);}
 // se actualiza sola: al volver a la ventana y cada hora (si la dejas abierta varios días)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintar()});
 setInterval(pintar,36e5);
