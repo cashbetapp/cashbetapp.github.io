@@ -1,0 +1,2842 @@
+{
+ "generado": "2026-12-06T17:18Z",
+ "reglas": {
+  "probabilidad": "70-85 %",
+  "cuota_minima": 1.4,
+  "objetivo_diario": "15-20 (no se rellena si no hay oportunidades)",
+  "categorias": "validado / en evaluación / experimental según validacion.json (sin cambios)",
+  "nba_en_listas": false
+ },
+ "cobertura": {
+  "2026-12-06": {
+   "futbol": 7,
+   "nba": 7
+  },
+  "2026-12-07": {
+   "futbol": 3,
+   "nba": 4
+  },
+  "2026-12-08": {
+   "futbol": 11,
+   "nba": 2
+  },
+  "2026-12-09": {
+   "futbol": 13,
+   "nba": 0
+  },
+  "2026-12-10": {
+   "futbol": 0,
+   "nba": 13
+  },
+  "2026-12-11": {
+   "futbol": 4,
+   "nba": 0
+  },
+  "2026-12-12": {
+   "futbol": 21,
+   "nba": 8
+  },
+  "2026-12-13": {
+   "futbol": 20,
+   "nba": 6
+  }
+ },
+ "ligas": {
+  "LaLiga": 13,
+  "NBA": 40,
+  "Serie A": 11,
+  "Bundesliga": 9,
+  "Liga BetPlay": 6,
+  "Liga MX": 1,
+  "Champions League": 18,
+  "Ligue 1": 10,
+  "Selecciones": 2,
+  "Premier League": 9
+ },
+ "candidatos": 38937,
+ "mercados_evaluados": 44,
+ "por_mercado": {
+  "Tiros (jugador)": 9258,
+  "Tiros a puerta (jugador)": 6172,
+  "Faltas (jugador)": 6172,
+  "Tarjetas (jugador)": 3086,
+  "Córners (equipo)": 1540,
+  "Tiros a puerta (equipo)": 1400,
+  "Tiros (equipo)": 1400,
+  "Tarjetas (equipo)": 1232,
+  "Faltas (equipo)": 1120,
+  "Tiros a puerta (partido)": 840,
+  "Tiros (partido)": 840,
+  "pts (equipo)": 800,
+  "Córners (partido)": 770,
+  "Tarjetas (partido)": 770,
+  "Faltas (partido)": 700,
+  "Goles": 616,
+  "Resultado": 462,
+  "Tiros (jugador) · liga nueva": 216,
+  "Tiros a puerta (jugador) · liga nueva": 144,
+  "Faltas (jugador) · liga nueva": 144,
+  "Jugadores NBA · Puntos": 113,
+  "Jugadores NBA · Pts+Reb": 107,
+  "Jugadores NBA · Rebotes": 105,
+  "Jugadores NBA · Triples": 88,
+  "Jugadores NBA · Pts+Ast": 86,
+  "Jugadores NBA · Pts+Reb+Ast": 85,
+  "Jugadores NBA · Ast+Reb": 83,
+  "NBA · Ganador": 80,
+  "Jugadores NBA · Asistencias": 80,
+  "Tarjetas (jugador) · liga nueva": 72,
+  "Córners (equipo) · liga nueva": 40,
+  "Tiros a puerta (equipo) · liga nueva": 40,
+  "Tiros (equipo) · liga nueva": 40,
+  "Faltas (equipo) · liga nueva": 32,
+  "Tarjetas (equipo) · liga nueva": 32,
+  "Tiros a puerta (partido) · liga nueva": 24,
+  "Tiros (partido) · liga nueva": 24,
+  "Córners (partido) · liga nueva": 20,
+  "Faltas (partido) · liga nueva": 20,
+  "Tarjetas (partido) · liga nueva": 20,
+  "NBA · Hándicap": 18,
+  "NBA · Total de puntos": 18,
+  "Goles · liga nueva": 16,
+  "Resultado · liga nueva": 12
+ },
+ "escenarios": {
+  "1.18": {
+   "descartes": {
+    "probabilidad < 70 %": 25709,
+    "probabilidad > 85 % (el modelo no publica tan alto)": 5468,
+    "duplicado o correlacionado con otro pick del mismo partido": 2745,
+    "liga sin picks de jugadores (pedido del usuario)": 2304,
+    "NBA bloqueada (no demostró 70 % real)": 50,
+    "cuota real sin valor (EV < 0)": 2,
+    "cuota < 1.18": 2
+   },
+   "descartes_pct": {
+    "probabilidad < 70 %": 66.0,
+    "probabilidad > 85 % (el modelo no publica tan alto)": 14.0,
+    "duplicado o correlacionado con otro pick del mismo partido": 7.0,
+    "liga sin picks de jugadores (pedido del usuario)": 5.9,
+    "NBA bloqueada (no demostró 70 % real)": 0.1,
+    "cuota real sin valor (EV < 0)": 0.0,
+    "cuota < 1.18": 0.0
+   },
+   "publicables_por_dia": {
+    "2026-12-06": 139,
+    "2026-12-07": 93,
+    "2026-12-08": 288,
+    "2026-12-09": 322,
+    "2026-12-10": 0,
+    "2026-12-11": 122,
+    "2026-12-12": 658,
+    "2026-12-13": 596
+   },
+   "experimentales_por_dia": {
+    "2026-12-06": 32,
+    "2026-12-07": 16,
+    "2026-12-08": 51,
+    "2026-12-09": 86,
+    "2026-12-10": 0,
+    "2026-12-11": 20,
+    "2026-12-12": 103,
+    "2026-12-13": 131
+   },
+   "por_mercado": {
+    "Faltas (jugador)": 1096,
+    "Córners (equipo)": 154,
+    "Tiros a puerta (jugador)": 151,
+    "Tiros (equipo)": 140,
+    "Faltas (equipo)": 140,
+    "Tiros a puerta (equipo)": 140,
+    "Tarjetas (equipo)": 135,
+    "Tiros (jugador)": 101,
+    "Tarjetas (partido)": 77,
+    "Córners (partido)": 77,
+    "Resultado": 73,
+    "Goles": 72,
+    "Tiros a puerta (partido)": 70,
+    "Faltas (partido)": 70,
+    "Tiros (partido)": 69,
+    "Faltas (jugador) · liga nueva": 27,
+    "Tarjetas (jugador)": 25,
+    "Tiros (jugador) · liga nueva": 5,
+    "Faltas (equipo) · liga nueva": 4,
+    "Tarjetas (equipo) · liga nueva": 4,
+    "Córners (equipo) · liga nueva": 4,
+    "Tiros a puerta (equipo) · liga nueva": 4,
+    "Tiros (equipo) · liga nueva": 4,
+    "Resultado · liga nueva": 2,
+    "Tiros a puerta (partido) · liga nueva": 2,
+    "Faltas (partido) · liga nueva": 2,
+    "Tarjetas (partido) · liga nueva": 2,
+    "Córners (partido) · liga nueva": 2,
+    "Tiros (partido) · liga nueva": 2,
+    "Goles · liga nueva": 1,
+    "Tiros a puerta (jugador) · liga nueva": 1,
+    "Tarjetas (jugador) · liga nueva": 1
+   },
+   "por_categoria": {
+    "en evaluación": 2218,
+    "experimental": 439
+   }
+  },
+  "1.30": {
+   "descartes": {
+    "probabilidad < 70 %": 25709,
+    "probabilidad > 85 % (el modelo no publica tan alto)": 5468,
+    "cuota < 1.30": 2997,
+    "liga sin picks de jugadores (pedido del usuario)": 2304,
+    "duplicado o correlacionado con otro pick del mismo partido": 559,
+    "NBA bloqueada (no demostró 70 % real)": 45
+   },
+   "descartes_pct": {
+    "probabilidad < 70 %": 66.0,
+    "probabilidad > 85 % (el modelo no publica tan alto)": 14.0,
+    "cuota < 1.30": 7.7,
+    "liga sin picks de jugadores (pedido del usuario)": 5.9,
+    "duplicado o correlacionado con otro pick del mismo partido": 1.4,
+    "NBA bloqueada (no demostró 70 % real)": 0.1
+   },
+   "publicables_por_dia": {
+    "2026-12-06": 96,
+    "2026-12-07": 75,
+    "2026-12-08": 220,
+    "2026-12-09": 245,
+    "2026-12-10": 0,
+    "2026-12-11": 95,
+    "2026-12-12": 453,
+    "2026-12-13": 439
+   },
+   "experimentales_por_dia": {
+    "2026-12-06": 15,
+    "2026-12-07": 8,
+    "2026-12-08": 22,
+    "2026-12-09": 48,
+    "2026-12-10": 0,
+    "2026-12-11": 12,
+    "2026-12-12": 56,
+    "2026-12-13": 71
+   },
+   "por_mercado": {
+    "Faltas (jugador)": 612,
+    "Tiros (jugador)": 230,
+    "Tiros a puerta (jugador)": 144,
+    "Córners (equipo)": 123,
+    "Faltas (equipo)": 89,
+    "Tiros (equipo)": 81,
+    "Tiros a puerta (equipo)": 81,
+    "Córners (partido)": 71,
+    "Tarjetas (equipo)": 68,
+    "Resultado": 63,
+    "Faltas (partido)": 59,
+    "Tarjetas (partido)": 54,
+    "Tiros a puerta (partido)": 52,
+    "Tiros (partido)": 45,
+    "Goles": 37,
+    "Faltas (jugador) · liga nueva": 15,
+    "Tiros (jugador) · liga nueva": 6,
+    "Tarjetas (jugador)": 5,
+    "Tiros a puerta (jugador) · liga nueva": 3,
+    "Resultado · liga nueva": 2,
+    "Tiros a puerta (partido) · liga nueva": 2,
+    "Tarjetas (partido) · liga nueva": 2,
+    "Tarjetas (equipo) · liga nueva": 2,
+    "Córners (equipo) · liga nueva": 2,
+    "Goles · liga nueva": 1,
+    "Faltas (equipo) · liga nueva": 1,
+    "Faltas (partido) · liga nueva": 1,
+    "Córners (partido) · liga nueva": 1,
+    "Tiros (partido) · liga nueva": 1,
+    "Tiros a puerta (equipo) · liga nueva": 1,
+    "Tiros (equipo) · liga nueva": 1
+   },
+   "por_categoria": {
+    "en evaluación": 1623,
+    "experimental": 232
+   }
+  },
+  "1.40": {
+   "descartes": {
+    "probabilidad < 70 %": 25709,
+    "probabilidad > 85 % (el modelo no publica tan alto)": 5468,
+    "cuota < 1.40": 4826,
+    "liga sin picks de jugadores (pedido del usuario)": 2304,
+    "duplicado o correlacionado con otro pick del mismo partido": 44,
+    "NBA bloqueada (no demostró 70 % real)": 42
+   },
+   "descartes_pct": {
+    "probabilidad < 70 %": 66.0,
+    "probabilidad > 85 % (el modelo no publica tan alto)": 14.0,
+    "cuota < 1.40": 12.4,
+    "liga sin picks de jugadores (pedido del usuario)": 5.9,
+    "duplicado o correlacionado con otro pick del mismo partido": 0.1,
+    "NBA bloqueada (no demostró 70 % real)": 0.1
+   },
+   "publicables_por_dia": {
+    "2026-12-06": 30,
+    "2026-12-07": 18,
+    "2026-12-08": 62,
+    "2026-12-09": 68,
+    "2026-12-10": 0,
+    "2026-12-11": 32,
+    "2026-12-12": 134,
+    "2026-12-13": 142
+   },
+   "experimentales_por_dia": {
+    "2026-12-06": 4,
+    "2026-12-07": 1,
+    "2026-12-08": 5,
+    "2026-12-09": 11,
+    "2026-12-10": 0,
+    "2026-12-11": 5,
+    "2026-12-12": 13,
+    "2026-12-13": 19
+   },
+   "por_mercado": {
+    "Faltas (jugador)": 153,
+    "Tiros (jugador)": 89,
+    "Tiros a puerta (jugador)": 55,
+    "Córners (equipo)": 34,
+    "Tiros (equipo)": 28,
+    "Córners (partido)": 21,
+    "Tiros a puerta (partido)": 20,
+    "Tiros a puerta (equipo)": 20,
+    "Tarjetas (partido)": 19,
+    "Faltas (equipo)": 19,
+    "Tarjetas (equipo)": 18,
+    "Faltas (partido)": 17,
+    "Resultado": 16,
+    "Tiros (partido)": 15,
+    "Goles": 11,
+    "Faltas (jugador) · liga nueva": 5,
+    "Goles · liga nueva": 1,
+    "Tiros a puerta (partido) · liga nueva": 1,
+    "Tarjetas (equipo) · liga nueva": 1,
+    "Tiros (partido) · liga nueva": 1
+   },
+   "por_categoria": {
+    "en evaluación": 486,
+    "experimental": 58
+   }
+  }
+ },
+ "ranking": {
+  "2026-12-06": [
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T19:45Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Milan vs Parma",
+    "mercado": "Tiros (partido)",
+    "txt": "menos de 28.5 tiros",
+    "p": 0.7134,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T23:30Z",
+    "dep": "futbol",
+    "liga": "Liga BetPlay",
+    "partido": "Ind. Medellín vs Atl. Nacional",
+    "mercado": "Córners (equipo)",
+    "txt": "Atl. Nacional: más de 2.5 córners",
+    "p": 0.7114,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Marseille vs Nice",
+    "mercado": "Córners (equipo)",
+    "txt": "Nice: más de 2.5 córners",
+    "p": 0.7113,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T23:30Z",
+    "dep": "futbol",
+    "liga": "Liga BetPlay",
+    "partido": "Ind. Medellín vs Atl. Nacional",
+    "mercado": "Córners (equipo)",
+    "txt": "Ind. Medellín: más de 3.5 córners",
+    "p": 0.7097,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T17:30Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Getafe vs Valencia",
+    "mercado": "Tiros (partido)",
+    "txt": "más de 20.5 tiros",
+    "p": 0.709,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T23:30Z",
+    "dep": "futbol",
+    "liga": "Liga BetPlay",
+    "partido": "Once Caldas vs Santa Fe",
+    "mercado": "Córners (equipo)",
+    "txt": "Santa Fe: menos de 4.5 córners",
+    "p": 0.7051,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Marseille vs Nice",
+    "mercado": "Faltas (jugador)",
+    "txt": "Niels Nkounkou: más de 0.5 faltas",
+    "p": 0.7152,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Marseille vs Nice",
+    "mercado": "Faltas (jugador)",
+    "txt": "Alidu Seidu: más de 0.5 faltas",
+    "p": 0.7144,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Atlético vs Betis",
+    "mercado": "Faltas (jugador)",
+    "txt": "Lee Kang-In: más de 0.5 faltas",
+    "p": 0.7141,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Marseille vs Nice",
+    "mercado": "Faltas (jugador)",
+    "txt": "Mohamed Amoura: más de 0.5 faltas",
+    "p": 0.7105,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T17:30Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Getafe vs Valencia",
+    "mercado": "Faltas (jugador)",
+    "txt": "César Tárrega: más de 0.5 faltas",
+    "p": 0.7034,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Marseille vs Nice",
+    "mercado": "Faltas (jugador)",
+    "txt": "Ulisses Garcia: más de 0.5 faltas",
+    "p": 0.7003,
+    "justa": 1.43,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T19:45Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Milan vs Parma",
+    "mercado": "Tiros a puerta (partido)",
+    "txt": "más de 6.5 tiros a puerta",
+    "p": 0.7167,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.2,
+     88.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Marseille vs Nice",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Amine Gouiri: más de 0.5 tiros a puerta",
+    "p": 0.7157,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.4,
+     80.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Marseille vs Nice",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Elye Wahi: menos de 1.5 tiros a puerta",
+    "p": 0.7034,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.4,
+     80.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T17:30Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Getafe vs Valencia",
+    "mercado": "Faltas (partido)",
+    "txt": "más de 23.5 faltas",
+    "p": 0.7023,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     66.7,
+     90.0
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Marseille vs Nice",
+    "mercado": "Faltas (partido)",
+    "txt": "menos de 23.5 faltas",
+    "p": 0.7018,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     66.7,
+     90.0
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T19:45Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Milan vs Parma",
+    "mercado": "Tiros (jugador)",
+    "txt": "Sascha Britschgi: menos de 0.5 tiros",
+    "p": 0.7123,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     65.1,
+     74.9
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Atlético vs Betis",
+    "mercado": "Tiros (jugador)",
+    "txt": "Giuliano Simeone: más de 0.5 tiros",
+    "p": 0.7123,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     65.1,
+     74.9
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-06",
+    "at": "2026-12-06T19:45Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Milan vs Parma",
+    "mercado": "Tiros (jugador)",
+    "txt": "Koni De Winter: menos de 0.5 tiros",
+    "p": 0.712,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     65.1,
+     74.9
+    ],
+    "cat": "en evaluación"
+   }
+  ],
+  "2026-12-07": [
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Sevilla vs Málaga",
+    "mercado": "Córners (equipo)",
+    "txt": "Málaga: menos de 4.5 córners",
+    "p": 0.7039,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T17:30Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Venezia vs Sassuolo",
+    "mercado": "Faltas (jugador)",
+    "txt": "Antoine Hainaut: menos de 1.5 faltas",
+    "p": 0.7161,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T19:45Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Fiorentina vs Cagliari",
+    "mercado": "Faltas (jugador)",
+    "txt": "Alessandro Deiola: menos de 1.5 faltas",
+    "p": 0.7119,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Sevilla vs Málaga",
+    "mercado": "Faltas (jugador)",
+    "txt": "Enrique Salas: más de 0.5 faltas",
+    "p": 0.7105,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Sevilla vs Málaga",
+    "mercado": "Faltas (jugador)",
+    "txt": "Isaac Romero: más de 0.5 faltas",
+    "p": 0.7068,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Sevilla vs Málaga",
+    "mercado": "Faltas (jugador)",
+    "txt": "Carlos Puga: más de 0.5 faltas",
+    "p": 0.7012,
+    "justa": 1.43,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Sevilla vs Málaga",
+    "mercado": "Tiros a puerta (partido)",
+    "txt": "menos de 10.5 tiros a puerta",
+    "p": 0.7124,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.2,
+     88.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T19:45Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Fiorentina vs Cagliari",
+    "mercado": "Tiros a puerta (partido)",
+    "txt": "menos de 10.5 tiros a puerta",
+    "p": 0.7094,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.2,
+     88.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Sevilla vs Málaga",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Adrián Niño: más de 0.5 tiros a puerta",
+    "p": 0.7091,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.4,
+     80.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T17:30Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Venezia vs Sassuolo",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Kristian Thorstvedt: menos de 0.5 tiros a puerta",
+    "p": 0.7089,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.4,
+     80.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T19:45Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Fiorentina vs Cagliari",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Nicolò Fagioli: menos de 0.5 tiros a puerta",
+    "p": 0.7012,
+    "justa": 1.43,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.4,
+     80.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Sevilla vs Málaga",
+    "mercado": "Tiros (jugador)",
+    "txt": "Carlos Dotor: más de 0.5 tiros",
+    "p": 0.7102,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     65.1,
+     74.9
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T17:30Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Venezia vs Sassuolo",
+    "mercado": "Tiros (jugador)",
+    "txt": "Gianluca Busio: más de 0.5 tiros",
+    "p": 0.7093,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     65.1,
+     74.9
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T17:30Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Venezia vs Sassuolo",
+    "mercado": "Tiros (jugador)",
+    "txt": "Domenico Berardi: menos de 2.5 tiros",
+    "p": 0.7085,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     65.1,
+     74.9
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Sevilla vs Málaga",
+    "mercado": "Tiros (jugador)",
+    "txt": "Youssouf Fofana: menos de 2.5 tiros",
+    "p": 0.708,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     65.1,
+     74.9
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T19:45Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Fiorentina vs Cagliari",
+    "mercado": "Resultado",
+    "txt": "Fiorentina o empate",
+    "p": 0.7152,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     59.7,
+     84.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T17:30Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Venezia vs Sassuolo",
+    "mercado": "Tiros (equipo)",
+    "txt": "Sassuolo: más de 9.5 tiros",
+    "p": 0.7154,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     59.2,
+     78.9
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T17:30Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Venezia vs Sassuolo",
+    "mercado": "Tiros (equipo)",
+    "txt": "Venezia: más de 13.5 tiros",
+    "p": 0.7087,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     59.2,
+     78.9
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-07",
+    "at": "2026-12-07T17:30Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Venezia vs Sassuolo",
+    "mercado": "Tiros a puerta (equipo)",
+    "txt": "Sassuolo: menos de 5.5 tiros a puerta",
+    "p": 0.7029,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     54.8,
+     75.3
+    ],
+    "cat": "experimental"
+   }
+  ],
+  "2026-12-08": [
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-09T01:15Z",
+    "dep": "futbol",
+    "liga": "Liga BetPlay",
+    "partido": "Millonarios vs Cali",
+    "mercado": "Córners (equipo)",
+    "txt": "Millonarios: menos de 6.5 córners",
+    "p": 0.7161,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "AEK Athens vs Galatasaray",
+    "mercado": "Tiros (partido)",
+    "txt": "menos de 28.5 tiros",
+    "p": 0.7111,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Bayern vs Slavia Prague",
+    "mercado": "Córners (equipo)",
+    "txt": "Bayern: menos de 6.5 córners",
+    "p": 0.711,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Aston Villa vs PSG",
+    "mercado": "Tiros (partido)",
+    "txt": "más de 26.5 tiros",
+    "p": 0.7087,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Aston Villa vs PSG",
+    "mercado": "Córners (equipo)",
+    "txt": "PSG: menos de 5.5 córners",
+    "p": 0.7003,
+    "justa": 1.43,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Aston Villa vs PSG",
+    "mercado": "Faltas (jugador)",
+    "txt": "João Neves: menos de 1.5 faltas",
+    "p": 0.7165,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "AS Roma vs Sporting",
+    "mercado": "Faltas (jugador)",
+    "txt": "Mario Hermoso: menos de 1.5 faltas",
+    "p": 0.7164,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Barcelona vs Man City",
+    "mercado": "Faltas (jugador)",
+    "txt": "Rúben Dias: menos de 1.5 faltas",
+    "p": 0.7164,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "AEK Athens vs Galatasaray",
+    "mercado": "Faltas (jugador)",
+    "txt": "Lovro Majer: menos de 1.5 faltas",
+    "p": 0.716,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Bayern vs Slavia Prague",
+    "mercado": "Faltas (jugador)",
+    "txt": "Jonathan Tah: menos de 1.5 faltas",
+    "p": 0.7143,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Barcelona vs Man City",
+    "mercado": "Faltas (jugador)",
+    "txt": "Marc Guéhi: menos de 1.5 faltas",
+    "p": 0.7126,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Napoli vs Club Brugge",
+    "mercado": "Faltas (jugador)",
+    "txt": "Rafa Marín: menos de 1.5 faltas",
+    "p": 0.7123,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Man Utd vs RB Leipzig",
+    "mercado": "Faltas (jugador)",
+    "txt": "Brajan Gruda: menos de 1.5 faltas",
+    "p": 0.7104,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T17:45Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Villarreal vs Sabah",
+    "mercado": "Faltas (jugador)",
+    "txt": "Ivan Lepinjica: más de 0.5 faltas",
+    "p": 0.7101,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Aston Villa vs PSG",
+    "mercado": "Faltas (jugador)",
+    "txt": "John McGinn: más de 0.5 faltas",
+    "p": 0.71,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "AS Roma vs Sporting",
+    "mercado": "Faltas (jugador)",
+    "txt": "Sergi Altimira: menos de 1.5 faltas",
+    "p": 0.7092,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Aston Villa vs PSG",
+    "mercado": "Faltas (jugador)",
+    "txt": "Maghnes Akliouche: menos de 1.5 faltas",
+    "p": 0.7079,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "AEK Athens vs Galatasaray",
+    "mercado": "Faltas (jugador)",
+    "txt": "Razvan Marin: más de 0.5 faltas",
+    "p": 0.7061,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T17:45Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Villarreal vs Sabah",
+    "mercado": "Faltas (jugador)",
+    "txt": "Umarali Rakhmonaliev: menos de 1.5 faltas",
+    "p": 0.7059,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-08",
+    "at": "2026-12-08T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Napoli vs Club Brugge",
+    "mercado": "Faltas (jugador)",
+    "txt": "Freddie Potts: más de 0.5 faltas",
+    "p": 0.7041,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   }
+  ],
+  "2026-12-09": [
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Lens vs Bodo/Glimt",
+    "mercado": "Córners (equipo)",
+    "txt": "Bodo/Glimt: más de 2.5 córners",
+    "p": 0.7161,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "PSV vs Atlético",
+    "mercado": "Córners (equipo)",
+    "txt": "PSV: más de 3.5 córners",
+    "p": 0.7104,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-10T00:30Z",
+    "dep": "futbol",
+    "liga": "Liga BetPlay",
+    "partido": "Santa Fe vs Ind. Medellín",
+    "mercado": "Córners (equipo)",
+    "txt": "Ind. Medellín: más de 2.5 córners",
+    "p": 0.7072,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "PSV vs Atlético",
+    "mercado": "Córners (equipo)",
+    "txt": "Atlético: más de 2.5 córners",
+    "p": 0.7071,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Stuttgart vs Lille",
+    "mercado": "Tiros (partido)",
+    "txt": "más de 22.5 tiros",
+    "p": 0.7053,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Liverpool vs FC Porto",
+    "mercado": "Tiros (partido)",
+    "txt": "más de 28.5 tiros",
+    "p": 0.7044,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T17:45Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "S Bratislava vs Shakhtar",
+    "mercado": "Córners (equipo)",
+    "txt": "S Bratislava: más de 2.5 córners",
+    "p": 0.7028,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Liverpool vs FC Porto",
+    "mercado": "Córners (equipo)",
+    "txt": "Liverpool: más de 4.5 córners",
+    "p": 0.7022,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Stuttgart vs Lille",
+    "mercado": "Faltas (jugador)",
+    "txt": "Deniz Undav: menos de 1.5 faltas",
+    "p": 0.7152,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T17:45Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Betis vs Como",
+    "mercado": "Faltas (jugador)",
+    "txt": "Jacobo Ramón: menos de 1.5 faltas",
+    "p": 0.7149,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Lens vs Bodo/Glimt",
+    "mercado": "Faltas (jugador)",
+    "txt": "Franjo Ivanovic: menos de 1.5 faltas",
+    "p": 0.7145,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Arsenal vs Real Madrid",
+    "mercado": "Faltas (jugador)",
+    "txt": "Jude Bellingham: más de 0.5 faltas",
+    "p": 0.7139,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "LASK Linz vs Fenerbahce",
+    "mercado": "Faltas (jugador)",
+    "txt": "Krystof Danek: menos de 1.5 faltas",
+    "p": 0.7126,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T17:45Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "S Bratislava vs Shakhtar",
+    "mercado": "Faltas (jugador)",
+    "txt": "Sandro Cruz: menos de 1.5 faltas",
+    "p": 0.7122,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Stuttgart vs Lille",
+    "mercado": "Faltas (jugador)",
+    "txt": "Ermedin Demirovic: menos de 1.5 faltas",
+    "p": 0.7121,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T17:45Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "S Bratislava vs Shakhtar",
+    "mercado": "Faltas (jugador)",
+    "txt": "Marlon Gomes: más de 0.5 faltas",
+    "p": 0.7106,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Lens vs Bodo/Glimt",
+    "mercado": "Faltas (jugador)",
+    "txt": "Sondre Brunstad Fet: menos de 1.5 faltas",
+    "p": 0.7104,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "Dortmund vs Inter Milan",
+    "mercado": "Faltas (jugador)",
+    "txt": "Ramy Bensebaini: menos de 1.5 faltas",
+    "p": 0.7102,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T20:00Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "PSV vs Atlético",
+    "mercado": "Faltas (jugador)",
+    "txt": "Álex Baena: menos de 1.5 faltas",
+    "p": 0.7098,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-09",
+    "at": "2026-12-09T17:45Z",
+    "dep": "futbol",
+    "liga": "Champions League",
+    "partido": "S Bratislava vs Shakhtar",
+    "mercado": "Faltas (jugador)",
+    "txt": "César Blackman: más de 0.5 faltas",
+    "p": 0.7097,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   }
+  ],
+  "2026-12-10": [],
+  "2026-12-11": [
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T19:30Z",
+    "dep": "futbol",
+    "liga": "Bundesliga",
+    "partido": "Hamburg vs Schalke",
+    "mercado": "Córners (equipo)",
+    "txt": "Hamburg: más de 3.5 córners",
+    "p": 0.7165,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Elche vs Sevilla",
+    "mercado": "Tiros (partido)",
+    "txt": "menos de 26.5 tiros",
+    "p": 0.7114,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Elche vs Sevilla",
+    "mercado": "Córners (equipo)",
+    "txt": "Sevilla: menos de 4.5 córners",
+    "p": 0.7102,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Auxerre vs Toulouse",
+    "mercado": "Córners (equipo)",
+    "txt": "Auxerre: menos de 6.5 córners",
+    "p": 0.7085,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T19:45Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Udinese vs Frosinone",
+    "mercado": "Faltas (jugador)",
+    "txt": "James Abankwah: menos de 1.5 faltas",
+    "p": 0.7159,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T19:45Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Udinese vs Frosinone",
+    "mercado": "Faltas (jugador)",
+    "txt": "Keinan Davis: menos de 1.5 faltas",
+    "p": 0.7151,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T19:45Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Udinese vs Frosinone",
+    "mercado": "Faltas (jugador)",
+    "txt": "Matteo Palma: menos de 1.5 faltas",
+    "p": 0.715,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T19:30Z",
+    "dep": "futbol",
+    "liga": "Bundesliga",
+    "partido": "Hamburg vs Schalke",
+    "mercado": "Faltas (jugador)",
+    "txt": "Hwang Hee-Chan: menos de 1.5 faltas",
+    "p": 0.7117,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Elche vs Sevilla",
+    "mercado": "Faltas (jugador)",
+    "txt": "Lucas Stassin: menos de 1.5 faltas",
+    "p": 0.7116,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T19:45Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Udinese vs Frosinone",
+    "mercado": "Faltas (jugador)",
+    "txt": "Christian Kabasele: más de 0.5 faltas",
+    "p": 0.707,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Auxerre vs Toulouse",
+    "mercado": "Faltas (jugador)",
+    "txt": "Fredrik Oppegard: menos de 1.5 faltas",
+    "p": 0.7057,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Elche vs Sevilla",
+    "mercado": "Faltas (jugador)",
+    "txt": "Roy Revivo: menos de 1.5 faltas",
+    "p": 0.7041,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Auxerre vs Toulouse",
+    "mercado": "Tiros a puerta (partido)",
+    "txt": "más de 6.5 tiros a puerta",
+    "p": 0.7154,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.2,
+     88.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T19:30Z",
+    "dep": "futbol",
+    "liga": "Bundesliga",
+    "partido": "Hamburg vs Schalke",
+    "mercado": "Tiros a puerta (partido)",
+    "txt": "más de 7.5 tiros a puerta",
+    "p": 0.7151,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.2,
+     88.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Elche vs Sevilla",
+    "mercado": "Tiros a puerta (partido)",
+    "txt": "más de 6.5 tiros a puerta",
+    "p": 0.7045,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.2,
+     88.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T19:30Z",
+    "dep": "futbol",
+    "liga": "Bundesliga",
+    "partido": "Hamburg vs Schalke",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Vitalie Becker: menos de 0.5 tiros a puerta",
+    "p": 0.716,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.4,
+     80.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Auxerre vs Toulouse",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Sion Oppong: menos de 0.5 tiros a puerta",
+    "p": 0.7117,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.4,
+     80.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Elche vs Sevilla",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Enrique Salas: menos de 0.5 tiros a puerta",
+    "p": 0.7104,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.4,
+     80.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T19:45Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Udinese vs Frosinone",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Jesper Karlström: menos de 0.5 tiros a puerta",
+    "p": 0.7013,
+    "justa": 1.43,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.4,
+     80.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-11",
+    "at": "2026-12-11T19:30Z",
+    "dep": "futbol",
+    "liga": "Bundesliga",
+    "partido": "Hamburg vs Schalke",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Soufian El-Faouzi: menos de 0.5 tiros a puerta",
+    "p": 0.7008,
+    "justa": 1.43,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.4,
+     80.4
+    ],
+    "cat": "en evaluación"
+   }
+  ],
+  "2026-12-12": [
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T17:30Z",
+    "dep": "futbol",
+    "liga": "Bundesliga",
+    "partido": "Gladbach vs Frankfurt",
+    "mercado": "Córners (equipo)",
+    "txt": "Gladbach: menos de 6.5 córners",
+    "p": 0.7164,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T17:30Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Málaga vs Barcelona",
+    "mercado": "Córners (equipo)",
+    "txt": "Barcelona: menos de 6.5 córners",
+    "p": 0.7159,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Nice vs Lens",
+    "mercado": "Tiros (partido)",
+    "txt": "más de 22.5 tiros",
+    "p": 0.7154,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Brest vs Troyes",
+    "mercado": "Tiros (partido)",
+    "txt": "más de 22.5 tiros",
+    "p": 0.7151,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Angers vs Strasbourg",
+    "mercado": "Córners (equipo)",
+    "txt": "Strasbourg: menos de 5.5 córners",
+    "p": 0.7143,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T15:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Ipswich vs Newcastle",
+    "mercado": "Córners (equipo)",
+    "txt": "Ipswich: menos de 5.5 córners",
+    "p": 0.7141,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Nice vs Lens",
+    "mercado": "Córners (equipo)",
+    "txt": "Nice: más de 3.5 córners",
+    "p": 0.7129,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T14:30Z",
+    "dep": "futbol",
+    "liga": "Bundesliga",
+    "partido": "Cologne vs RB Leipzig",
+    "mercado": "Córners (equipo)",
+    "txt": "Cologne: más de 3.5 córners",
+    "p": 0.71,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Brest vs Troyes",
+    "mercado": "Córners (equipo)",
+    "txt": "Troyes: más de 3.5 córners",
+    "p": 0.7095,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T14:30Z",
+    "dep": "futbol",
+    "liga": "Bundesliga",
+    "partido": "Stuttgart vs Union Berlin",
+    "mercado": "Córners (equipo)",
+    "txt": "Union Berlin: más de 2.5 córners",
+    "p": 0.7085,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T14:30Z",
+    "dep": "futbol",
+    "liga": "Bundesliga",
+    "partido": "Stuttgart vs Union Berlin",
+    "mercado": "Córners (equipo)",
+    "txt": "Stuttgart: más de 4.5 córners",
+    "p": 0.7053,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T16:15Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "PSG vs Paris FC",
+    "mercado": "Tiros (partido)",
+    "txt": "menos de 28.5 tiros",
+    "p": 0.7016,
+    "justa": 1.43,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T14:30Z",
+    "dep": "futbol",
+    "liga": "Bundesliga",
+    "partido": "Stuttgart vs Union Berlin",
+    "mercado": "Faltas (jugador)",
+    "txt": "Atakan Karazor: más de 0.5 faltas",
+    "p": 0.7168,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Le Havre AC vs Le Mans",
+    "mercado": "Faltas (jugador)",
+    "txt": "Samuel Yohou: más de 0.5 faltas",
+    "p": 0.7162,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Le Havre AC vs Le Mans",
+    "mercado": "Faltas (jugador)",
+    "txt": "Lucas Bretelle: más de 0.5 faltas",
+    "p": 0.7162,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T17:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Man City vs Chelsea",
+    "mercado": "Faltas (jugador)",
+    "txt": "Abdukodir Khusanov: menos de 1.5 faltas",
+    "p": 0.716,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T14:00Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Cagliari vs Venezia",
+    "mercado": "Faltas (jugador)",
+    "txt": "Alieu Fadera: más de 0.5 faltas",
+    "p": 0.7156,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Betis vs Racing",
+    "mercado": "Faltas (jugador)",
+    "txt": "Matteo Prati: menos de 1.5 faltas",
+    "p": 0.7144,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Betis vs Racing",
+    "mercado": "Faltas (jugador)",
+    "txt": "Iván Martín: menos de 1.5 faltas",
+    "p": 0.7144,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-12",
+    "at": "2026-12-12T15:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Ipswich vs Newcastle",
+    "mercado": "Faltas (jugador)",
+    "txt": "Emersonn: menos de 1.5 faltas",
+    "p": 0.714,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   }
+  ],
+  "2026-12-13": [
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T14:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Arsenal vs Bournemouth",
+    "mercado": "Córners (equipo)",
+    "txt": "Arsenal: más de 3.5 córners",
+    "p": 0.715,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T16:30Z",
+    "dep": "futbol",
+    "liga": "Bundesliga",
+    "partido": "Hoffenheim vs Bayern",
+    "mercado": "Córners (equipo)",
+    "txt": "Hoffenheim: más de 3.5 córners",
+    "p": 0.7125,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T16:15Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Rennes vs Monaco",
+    "mercado": "Tiros (partido)",
+    "txt": "más de 24.5 tiros",
+    "p": 0.712,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T15:15Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Deportivo vs Athletic",
+    "mercado": "Tiros (partido)",
+    "txt": "menos de 28.5 tiros",
+    "p": 0.71,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T14:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Sunderland vs Nottm Forest",
+    "mercado": "Córners (equipo)",
+    "txt": "Sunderland: menos de 5.5 córners",
+    "p": 0.7095,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T13:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Atlético vs Valencia",
+    "mercado": "Córners (equipo)",
+    "txt": "Atlético: más de 4.5 córners",
+    "p": 0.7088,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T14:00Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Lorient vs Lille",
+    "mercado": "Tiros (partido)",
+    "txt": "más de 20.5 tiros",
+    "p": 0.7086,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T14:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Sunderland vs Nottm Forest",
+    "mercado": "Tiros (partido)",
+    "txt": "más de 22.5 tiros",
+    "p": 0.7082,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T14:30Z",
+    "dep": "futbol",
+    "liga": "Bundesliga",
+    "partido": "Mainz vs Freiburg",
+    "mercado": "Córners (equipo)",
+    "txt": "Freiburg: más de 2.5 córners",
+    "p": 0.7068,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T14:30Z",
+    "dep": "futbol",
+    "liga": "Bundesliga",
+    "partido": "Mainz vs Freiburg",
+    "mercado": "Tiros (partido)",
+    "txt": "menos de 28.5 tiros",
+    "p": 0.7056,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     91.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T17:30Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Real Sociedad vs Getafe",
+    "mercado": "Córners (equipo)",
+    "txt": "Getafe: más de 2.5 córners",
+    "p": 0.705,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T14:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Arsenal vs Bournemouth",
+    "mercado": "Córners (equipo)",
+    "txt": "Bournemouth: más de 2.5 córners",
+    "p": 0.702,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T19:45Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Lyon vs Marseille",
+    "mercado": "Córners (equipo)",
+    "txt": "Marseille: menos de 5.5 córners",
+    "p": 0.7005,
+    "justa": 1.43,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     69.4,
+     84.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T14:00Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Lorient vs Lille",
+    "mercado": "Faltas (jugador)",
+    "txt": "Ethan Mbappé: menos de 1.5 faltas",
+    "p": 0.716,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T14:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Brighton vs Everton",
+    "mercado": "Faltas (jugador)",
+    "txt": "Tyler Dibling: más de 0.5 faltas",
+    "p": 0.715,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T14:00Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Inter Milan vs Torino",
+    "mercado": "Faltas (jugador)",
+    "txt": "Alessandro Bastoni: menos de 1.5 faltas",
+    "p": 0.7149,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T14:00Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Lorient vs Lille",
+    "mercado": "Faltas (jugador)",
+    "txt": "Nabil Bentaleb: más de 0.5 faltas",
+    "p": 0.7146,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T20:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Real Madrid vs Osasuna",
+    "mercado": "Faltas (jugador)",
+    "txt": "Rubén García: más de 0.5 faltas",
+    "p": 0.7146,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T14:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Arsenal vs Bournemouth",
+    "mercado": "Faltas (jugador)",
+    "txt": "Evanilson: más de 0.5 faltas",
+    "p": 0.7142,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-13",
+    "at": "2026-12-13T16:30Z",
+    "dep": "futbol",
+    "liga": "Bundesliga",
+    "partido": "Hoffenheim vs Bayern",
+    "mercado": "Faltas (jugador)",
+    "txt": "Koki Machida: menos de 1.5 faltas",
+    "p": 0.714,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.8,
+     77.2
+    ],
+    "cat": "en evaluación"
+   }
+  ]
+ }
+}

@@ -1,0 +1,406 @@
+{
+ "corte": "2026-02-01",
+ "cuota_min": 1.18,
+ "ajustes": {
+  "equipo": {
+   "cor": {
+    "xi": 0.008,
+    "ridge": 24.0
+   },
+   "sot": {
+    "xi": 0.004,
+    "ridge": 24.0
+   },
+   "tir": {
+    "xi": 0.008,
+    "ridge": 24.0
+   },
+   "fal": {
+    "xi": 0.008,
+    "ridge": 24.0
+   },
+   "tar": {
+    "xi": 0.008,
+    "ridge": 24.0
+   }
+  },
+  "disp_t": {
+   "cor": 1.5,
+   "sot": 1.15,
+   "tir": 1.3,
+   "fal": 1.3,
+   "tar": 1.15
+  },
+  "disp_e": {
+   "cor": 1.5,
+   "sot": 1.15,
+   "tir": 1.8,
+   "fal": 1.15,
+   "tar": 1.0
+  },
+  "K": {
+   "sot": 8,
+   "tir": 4,
+   "fal": 8,
+   "tar": 32
+  },
+  "alpha": {
+   "sot": 0.5,
+   "tir": 0.5,
+   "fal": 0.5,
+   "tar": 0.0
+  }
+ },
+ "mercados": {
+  "cor_t": {
+   "titulo": "Córners del partido",
+   "n": 2057,
+   "ll": 0.6366,
+   "ll_base": 0.6469,
+   "mejora": 1.59,
+   "publicar": true,
+   "picks": 2057,
+   "acierto_picks": 76.4,
+   "dijo_picks": 75.8,
+   "calibracion": [
+    {
+     "rango": "70-80%",
+     "n": 1747,
+     "dijo": 74.7,
+     "paso": 75.9
+    },
+    {
+     "rango": "80-90%",
+     "n": 310,
+     "dijo": 81.9,
+     "paso": 79.4
+    }
+   ]
+  },
+  "cor_e": {
+   "titulo": "Córners por equipo",
+   "n": 4114,
+   "ll": 0.5883,
+   "ll_base": 0.6212,
+   "mejora": 5.29,
+   "publicar": true,
+   "picks": 4114,
+   "acierto_picks": 80.6,
+   "dijo_picks": 80.1,
+   "calibracion": [
+    {
+     "rango": "70-80%",
+     "n": 1874,
+     "dijo": 77.4,
+     "paso": 77.6
+    },
+    {
+     "rango": "80-90%",
+     "n": 2240,
+     "dijo": 82.4,
+     "paso": 83.0
+    }
+   ]
+  },
+  "sot_t": {
+   "titulo": "Tiros a puerta del partido",
+   "n": 2057,
+   "ll": 0.5706,
+   "ll_base": 0.593,
+   "mejora": 3.78,
+   "publicar": true,
+   "picks": 2057,
+   "acierto_picks": 82.7,
+   "dijo_picks": 80.7,
+   "calibracion": [
+    {
+     "rango": "70-80%",
+     "n": 748,
+     "dijo": 77.8,
+     "paso": 79.4
+    },
+    {
+     "rango": "80-90%",
+     "n": 1309,
+     "dijo": 82.4,
+     "paso": 84.6
+    }
+   ]
+  },
+  "sot_e": {
+   "titulo": "Tiros a puerta por equipo",
+   "n": 4114,
+   "ll": 0.5139,
+   "ll_base": 0.5621,
+   "mejora": 8.57,
+   "publicar": true,
+   "picks": 4112,
+   "acierto_picks": 80.9,
+   "dijo_picks": 79.4,
+   "calibracion": [
+    {
+     "rango": "70-80%",
+     "n": 2110,
+     "dijo": 76.7,
+     "paso": 78.0
+    },
+    {
+     "rango": "80-90%",
+     "n": 2002,
+     "dijo": 82.4,
+     "paso": 84.0
+    }
+   ]
+  },
+  "sot_j": {
+   "titulo": "Tiros a puerta por jugador",
+   "n": 33372,
+   "ll": 0.3673,
+   "ll_base": 0.4173,
+   "mejora": 11.97,
+   "publicar": true,
+   "picks": 16674,
+   "acierto_picks": 80.8,
+   "dijo_picks": 78.3,
+   "calibracion": [
+    {
+     "rango": "70-80%",
+     "n": 9949,
+     "dijo": 75.4,
+     "paso": 78.7
+    },
+    {
+     "rango": "80-90%",
+     "n": 6725,
+     "dijo": 82.6,
+     "paso": 83.8
+    }
+   ]
+  },
+  "tir_t": {
+   "titulo": "Tiros del partido",
+   "n": 2057,
+   "ll": 0.5323,
+   "ll_base": 0.5687,
+   "mejora": 6.4,
+   "publicar": true,
+   "picks": 2055,
+   "acierto_picks": 81.3,
+   "dijo_picks": 80.3,
+   "calibracion": [
+    {
+     "rango": "70-80%",
+     "n": 950,
+     "dijo": 77.6,
+     "paso": 78.5
+    },
+    {
+     "rango": "80-90%",
+     "n": 1105,
+     "dijo": 82.7,
+     "paso": 83.6
+    }
+   ]
+  },
+  "tir_e": {
+   "titulo": "Tiros por equipo",
+   "n": 4114,
+   "ll": 0.5157,
+   "ll_base": 0.5959,
+   "mejora": 13.46,
+   "publicar": true,
+   "picks": 4104,
+   "acierto_picks": 80.7,
+   "dijo_picks": 79.4,
+   "calibracion": [
+    {
+     "rango": "70-80%",
+     "n": 2176,
+     "dijo": 76.5,
+     "paso": 78.4
+    },
+    {
+     "rango": "80-90%",
+     "n": 1928,
+     "dijo": 82.7,
+     "paso": 83.2
+    }
+   ]
+  },
+  "tir_j": {
+   "titulo": "Tiros por jugador",
+   "n": 33372,
+   "ll": 0.4746,
+   "ll_base": 0.5537,
+   "mejora": 14.28,
+   "publicar": true,
+   "picks": 19954,
+   "acierto_picks": 76.9,
+   "dijo_picks": 78.1,
+   "calibracion": [
+    {
+     "rango": "70-80%",
+     "n": 11165,
+     "dijo": 74.7,
+     "paso": 74.1
+    },
+    {
+     "rango": "80-90%",
+     "n": 8789,
+     "dijo": 82.5,
+     "paso": 80.5
+    }
+   ]
+  },
+  "fal_t": {
+   "titulo": "Faltas del partido",
+   "n": 2057,
+   "ll": 0.5745,
+   "ll_base": 0.6205,
+   "mejora": 7.42,
+   "publicar": true,
+   "picks": 2057,
+   "acierto_picks": 80.7,
+   "dijo_picks": 80.0,
+   "calibracion": [
+    {
+     "rango": "70-80%",
+     "n": 1041,
+     "dijo": 77.8,
+     "paso": 79.4
+    },
+    {
+     "rango": "80-90%",
+     "n": 1016,
+     "dijo": 82.4,
+     "paso": 82.1
+    }
+   ]
+  },
+  "fal_e": {
+   "titulo": "Faltas por equipo",
+   "n": 4114,
+   "ll": 0.5612,
+   "ll_base": 0.598,
+   "mejora": 6.17,
+   "publicar": true,
+   "picks": 4056,
+   "acierto_picks": 78.1,
+   "dijo_picks": 78.4,
+   "calibracion": [
+    {
+     "rango": "70-80%",
+     "n": 2120,
+     "dijo": 74.7,
+     "paso": 73.6
+    },
+    {
+     "rango": "80-90%",
+     "n": 1936,
+     "dijo": 82.5,
+     "paso": 82.9
+    }
+   ]
+  },
+  "fal_j": {
+   "titulo": "Faltas por jugador",
+   "n": 33372,
+   "ll": 0.6018,
+   "ll_base": 0.6126,
+   "mejora": 1.76,
+   "publicar": true,
+   "picks": 26598,
+   "acierto_picks": 77.0,
+   "dijo_picks": 76.5,
+   "calibracion": [
+    {
+     "rango": "70-80%",
+     "n": 20293,
+     "dijo": 74.8,
+     "paso": 75.3
+    },
+    {
+     "rango": "80-90%",
+     "n": 6305,
+     "dijo": 82.3,
+     "paso": 82.7
+    }
+   ]
+  },
+  "tar_t": {
+   "titulo": "Tarjetas del partido",
+   "n": 2057,
+   "ll": 0.5438,
+   "ll_base": 0.5791,
+   "mejora": 6.1,
+   "publicar": true,
+   "picks": 2057,
+   "acierto_picks": 81.0,
+   "dijo_picks": 80.3,
+   "calibracion": [
+    {
+     "rango": "70-80%",
+     "n": 825,
+     "dijo": 76.7,
+     "paso": 76.7
+    },
+    {
+     "rango": "80-90%",
+     "n": 1232,
+     "dijo": 82.7,
+     "paso": 83.9
+    }
+   ]
+  },
+  "tar_e": {
+   "titulo": "Tarjetas por equipo",
+   "n": 4114,
+   "ll": 0.5062,
+   "ll_base": 0.5302,
+   "mejora": 4.53,
+   "publicar": true,
+   "picks": 3596,
+   "acierto_picks": 81.2,
+   "dijo_picks": 80.5,
+   "calibracion": [
+    {
+     "rango": "70-80%",
+     "n": 1326,
+     "dijo": 76.9,
+     "paso": 76.5
+    },
+    {
+     "rango": "80-90%",
+     "n": 2270,
+     "dijo": 82.6,
+     "paso": 83.9
+    }
+   ]
+  },
+  "tar_j": {
+   "titulo": "Tarjetas por jugador",
+   "n": 33372,
+   "ll": 0.4216,
+   "ll_base": 0.4265,
+   "mejora": 1.16,
+   "publicar": true,
+   "picks": 16786,
+   "acierto_picks": 81.7,
+   "dijo_picks": 81.9,
+   "calibracion": [
+    {
+     "rango": "70-80%",
+     "n": 3134,
+     "dijo": 78.1,
+     "paso": 78.2
+    },
+    {
+     "rango": "80-90%",
+     "n": 13652,
+     "dijo": 82.8,
+     "paso": 82.5
+    }
+   ]
+  }
+ }
+}

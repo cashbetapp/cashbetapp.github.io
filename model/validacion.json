@@ -1,0 +1,2537 @@
+{
+ "generado": "2026-12-06T17:17Z",
+ "objetivo": {
+  "acierto": 70.0,
+  "n_min": 100,
+  "regla": "límite inferior del intervalo de 95 % >= 70 % con 100+ picks de 70 %+"
+ },
+ "excluidos": {
+  "anotados_con_el_partido_empezado": 0
+ },
+ "sin_hora_de_publicacion": 2685,
+ "global": {
+  "todos": {
+   "n": 5607,
+   "aciertos": 3401,
+   "fallos": 2206,
+   "acierto": 60.7,
+   "ic95": [
+    59.4,
+    61.9
+   ],
+   "prob_media": 63.5,
+   "brier": 0.2321,
+   "logloss": 0.6563,
+   "roi": {
+    "n": 2256,
+    "unidades": -206.01,
+    "yield": -9.1,
+    "roi_banca_100": -206.01
+   },
+   "cuota_media": 1.77,
+   "clv": {
+    "n": 0,
+    "medio": null
+   }
+  },
+  "p70": {
+   "n": 2048,
+   "aciertos": 1468,
+   "fallos": 580,
+   "acierto": 71.7,
+   "ic95": [
+    69.7,
+    73.6
+   ],
+   "prob_media": 71.8,
+   "brier": 0.2023,
+   "logloss": 0.5942,
+   "roi": {
+    "n": 48,
+    "unidades": 3.22,
+    "yield": 6.7,
+    "roi_banca_100": 3.22
+   },
+   "cuota_media": 1.72,
+   "clv": {
+    "n": 0,
+    "medio": null
+   }
+  },
+  "p74": {
+   "n": 334,
+   "aciertos": 258,
+   "fallos": 76,
+   "acierto": 77.2,
+   "ic95": [
+    72.5,
+    81.4
+   ],
+   "prob_media": 75.5,
+   "brier": 0.1759,
+   "logloss": 0.5365,
+   "roi": {
+    "n": 14,
+    "unidades": 3.03,
+    "yield": 21.6,
+    "roi_banca_100": 3.03
+   },
+   "cuota_media": 1.7,
+   "clv": {
+    "n": 0,
+    "medio": null
+   }
+  },
+  "estado": "en camino (acierto 70 %+ sin prueba suficiente)"
+ },
+ "verificable": {
+  "todos": {
+   "n": 2922,
+   "aciertos": 1715,
+   "fallos": 1207,
+   "acierto": 58.7,
+   "ic95": [
+    56.9,
+    60.5
+   ],
+   "prob_media": 63.3,
+   "brier": 0.2374,
+   "logloss": 0.6674,
+   "roi": {
+    "n": 1622,
+    "unidades": -188.95,
+    "yield": -11.6,
+    "roi_banca_100": -188.95
+   },
+   "cuota_media": 1.77,
+   "clv": {
+    "n": 0,
+    "medio": null
+   }
+  },
+  "p70": {
+   "n": 1287,
+   "aciertos": 896,
+   "fallos": 391,
+   "acierto": 69.6,
+   "ic95": [
+    67.1,
+    72.1
+   ],
+   "prob_media": 70.8,
+   "brier": 0.2117,
+   "logloss": 0.6146,
+   "roi": {
+    "n": 30,
+    "unidades": 0.85,
+    "yield": 2.8,
+    "roi_banca_100": 0.85
+   },
+   "cuota_media": 1.71,
+   "clv": {
+    "n": 0,
+    "medio": null
+   }
+  },
+  "p74": {
+   "n": 4,
+   "aciertos": 2,
+   "fallos": 2,
+   "acierto": 50.0,
+   "ic95": [
+    15.0,
+    85.0
+   ],
+   "prob_media": 76.7,
+   "brier": 0.3265,
+   "logloss": 0.8757,
+   "roi": {
+    "n": 4,
+    "unidades": -0.59,
+    "yield": -14.8,
+    "roi_banca_100": -0.59
+   },
+   "cuota_media": 1.66,
+   "clv": {
+    "n": 0,
+    "medio": null
+   }
+  },
+  "estado": "no alcanza el 70 %"
+ },
+ "deporte": {
+  "futbol": {
+   "todos": {
+    "n": 3312,
+    "aciertos": 2215,
+    "fallos": 1097,
+    "acierto": 66.9,
+    "ic95": [
+     65.3,
+     68.5
+    ],
+    "prob_media": 68.0,
+    "brier": 0.2168,
+    "logloss": 0.6244,
+    "roi": {
+     "n": 4,
+     "unidades": -0.58,
+     "yield": -14.5,
+     "roi_banca_100": -0.58
+    },
+    "cuota_media": 1.96,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 2000,
+    "aciertos": 1438,
+    "fallos": 562,
+    "acierto": 71.9,
+    "ic95": [
+     69.9,
+     73.8
+    ],
+    "prob_media": 71.8,
+    "brier": 0.2014,
+    "logloss": 0.5922,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 320,
+    "aciertos": 248,
+    "fallos": 72,
+    "acierto": 77.5,
+    "ic95": [
+     72.6,
+     81.7
+    ],
+    "prob_media": 75.4,
+    "brier": 0.175,
+    "logloss": 0.5349,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "en camino (acierto 70 %+ sin prueba suficiente)"
+  },
+  "nba": {
+   "todos": {
+    "n": 2295,
+    "aciertos": 1186,
+    "fallos": 1109,
+    "acierto": 51.7,
+    "ic95": [
+     49.6,
+     53.7
+    ],
+    "prob_media": 57.2,
+    "brier": 0.2544,
+    "logloss": 0.7023,
+    "roi": {
+     "n": 2252,
+     "unidades": -205.43,
+     "yield": -9.1,
+     "roi_banca_100": -205.43
+    },
+    "cuota_media": 1.77,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 48,
+    "aciertos": 30,
+    "fallos": 18,
+    "acierto": 62.5,
+    "ic95": [
+     48.4,
+     74.8
+    ],
+    "prob_media": 73.6,
+    "brier": 0.2417,
+    "logloss": 0.6768,
+    "roi": {
+     "n": 48,
+     "unidades": 3.22,
+     "yield": 6.7,
+     "roi_banca_100": 3.22
+    },
+    "cuota_media": 1.72,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 14,
+    "aciertos": 10,
+    "fallos": 4,
+    "acierto": 71.4,
+    "ic95": [
+     45.4,
+     88.3
+    ],
+    "prob_media": 78.7,
+    "brier": 0.1971,
+    "logloss": 0.5748,
+    "roi": {
+     "n": 14,
+     "unidades": 3.03,
+     "yield": 21.6,
+     "roi_banca_100": 3.03
+    },
+    "cuota_media": 1.7,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "no alcanza el 70 %"
+  }
+ },
+ "mercados": {
+  "Faltas (jugador)": {
+   "todos": {
+    "n": 784,
+    "aciertos": 532,
+    "fallos": 252,
+    "acierto": 67.9,
+    "ic95": [
+     64.5,
+     71.0
+    ],
+    "prob_media": 67.6,
+    "brier": 0.2141,
+    "logloss": 0.6187,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 433,
+    "aciertos": 317,
+    "fallos": 116,
+    "acierto": 73.2,
+    "ic95": [
+     68.8,
+     77.2
+    ],
+    "prob_media": 72.0,
+    "brier": 0.1957,
+    "logloss": 0.5801,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 79,
+    "aciertos": 62,
+    "fallos": 17,
+    "acierto": 78.5,
+    "ic95": [
+     68.2,
+     86.1
+    ],
+    "prob_media": 75.4,
+    "brier": 0.1697,
+    "logloss": 0.5229,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "en camino (acierto 70 %+ sin prueba suficiente)",
+   "prueba_historica": 77.0,
+   "sobreajuste": true
+  },
+  "Tiros (jugador)": {
+   "todos": {
+    "n": 654,
+    "aciertos": 412,
+    "fallos": 242,
+    "acierto": 63.0,
+    "ic95": [
+     59.2,
+     66.6
+    ],
+    "prob_media": 66.9,
+    "brier": 0.2294,
+    "logloss": 0.6508,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 326,
+    "aciertos": 229,
+    "fallos": 97,
+    "acierto": 70.2,
+    "ic95": [
+     65.1,
+     74.9
+    ],
+    "prob_media": 72.0,
+    "brier": 0.208,
+    "logloss": 0.6063,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 71,
+    "aciertos": 56,
+    "fallos": 15,
+    "acierto": 78.9,
+    "ic95": [
+     68.0,
+     86.8
+    ],
+    "prob_media": 75.3,
+    "brier": 0.1681,
+    "logloss": 0.5198,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "en camino (acierto 70 %+ sin prueba suficiente)",
+   "prueba_historica": 76.9,
+   "sobreajuste": true
+  },
+  "Jugadores NBA · Puntos": {
+   "todos": {
+    "n": 352,
+    "aciertos": 174,
+    "fallos": 178,
+    "acierto": 49.4,
+    "ic95": [
+     44.2,
+     54.6
+    ],
+    "prob_media": 56.1,
+    "brier": 0.2538,
+    "logloss": 0.7012,
+    "roi": {
+     "n": 352,
+     "unidades": -35.81,
+     "yield": -10.2,
+     "roi_banca_100": -35.81
+    },
+    "cuota_media": 1.82,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 5,
+    "aciertos": 2,
+    "fallos": 3,
+    "acierto": 40.0,
+    "ic95": [
+     11.8,
+     76.9
+    ],
+    "prob_media": 72.2,
+    "brier": 0.3594,
+    "logloss": 0.9387,
+    "roi": {
+     "n": 5,
+     "unidades": -1.4,
+     "yield": -28.0,
+     "roi_banca_100": -1.4
+    },
+    "cuota_media": 1.79,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 1,
+    "aciertos": 0,
+    "fallos": 1,
+    "acierto": 0.0,
+    "ic95": [
+     0.0,
+     79.3
+    ],
+    "prob_media": 76.1,
+    "brier": 0.5785,
+    "logloss": 1.4296,
+    "roi": {
+     "n": 1,
+     "unidades": -1,
+     "yield": -100.0,
+     "roi_banca_100": -1
+    },
+    "cuota_media": 1.8,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "datos insuficientes"
+  },
+  "Jugadores NBA · Rebotes": {
+   "todos": {
+    "n": 330,
+    "aciertos": 180,
+    "fallos": 150,
+    "acierto": 54.5,
+    "ic95": [
+     49.2,
+     59.8
+    ],
+    "prob_media": 58.2,
+    "brier": 0.2532,
+    "logloss": 0.7005,
+    "roi": {
+     "n": 330,
+     "unidades": -19.17,
+     "yield": -5.8,
+     "roi_banca_100": -19.17
+    },
+    "cuota_media": 1.73,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 12,
+    "aciertos": 7,
+    "fallos": 5,
+    "acierto": 58.3,
+    "ic95": [
+     32.0,
+     80.7
+    ],
+    "prob_media": 73.1,
+    "brier": 0.2729,
+    "logloss": 0.7514,
+    "roi": {
+     "n": 12,
+     "unidades": -0.21,
+     "yield": -1.7,
+     "roi_banca_100": -0.21
+    },
+    "cuota_media": 1.69,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 4,
+    "aciertos": 2,
+    "fallos": 2,
+    "acierto": 50.0,
+    "ic95": [
+     15.0,
+     85.0
+    ],
+    "prob_media": 77.2,
+    "brier": 0.3244,
+    "logloss": 0.8699,
+    "roi": {
+     "n": 4,
+     "unidades": -0.76,
+     "yield": -19.0,
+     "roi_banca_100": -0.76
+    },
+    "cuota_media": 1.62,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "datos insuficientes"
+  },
+  "Jugadores NBA · Pts+Reb": {
+   "todos": {
+    "n": 317,
+    "aciertos": 163,
+    "fallos": 154,
+    "acierto": 51.4,
+    "ic95": [
+     45.9,
+     56.9
+    ],
+    "prob_media": 55.8,
+    "brier": 0.2541,
+    "logloss": 0.7019,
+    "roi": {
+     "n": 317,
+     "unidades": -20.11,
+     "yield": -6.3,
+     "roi_banca_100": -20.11
+    },
+    "cuota_media": 1.82,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 6,
+    "aciertos": 3,
+    "fallos": 3,
+    "acierto": 50.0,
+    "ic95": [
+     18.8,
+     81.2
+    ],
+    "prob_media": 72.9,
+    "brier": 0.2953,
+    "logloss": 0.7927,
+    "roi": {
+     "n": 6,
+     "unidades": -0.65,
+     "yield": -10.8,
+     "roi_banca_100": -0.65
+    },
+    "cuota_media": 1.8,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 1,
+    "aciertos": 1,
+    "fallos": 0,
+    "acierto": 100.0,
+    "ic95": [
+     20.7,
+     100.0
+    ],
+    "prob_media": 75.3,
+    "brier": 0.0608,
+    "logloss": 0.283,
+    "roi": {
+     "n": 1,
+     "unidades": 0.78,
+     "yield": 78.0,
+     "roi_banca_100": 0.78
+    },
+    "cuota_media": 1.78,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "datos insuficientes"
+  },
+  "Tiros a puerta (jugador)": {
+   "todos": {
+    "n": 311,
+    "aciertos": 206,
+    "fallos": 105,
+    "acierto": 66.2,
+    "ic95": [
+     60.8,
+     71.3
+    ],
+    "prob_media": 67.9,
+    "brier": 0.2139,
+    "logloss": 0.6171,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 172,
+    "aciertos": 128,
+    "fallos": 44,
+    "acierto": 74.4,
+    "ic95": [
+     67.4,
+     80.4
+    ],
+    "prob_media": 72.2,
+    "brier": 0.188,
+    "logloss": 0.5625,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 38,
+    "aciertos": 35,
+    "fallos": 3,
+    "acierto": 92.1,
+    "ic95": [
+     79.2,
+     97.3
+    ],
+    "prob_media": 75.4,
+    "brier": 0.1013,
+    "logloss": 0.3726,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "en camino (acierto 70 %+ sin prueba suficiente)",
+   "prueba_historica": 80.8,
+   "sobreajuste": true
+  },
+  "Jugadores NBA · Triples": {
+   "todos": {
+    "n": 267,
+    "aciertos": 135,
+    "fallos": 132,
+    "acierto": 50.6,
+    "ic95": [
+     44.6,
+     56.5
+    ],
+    "prob_media": 60.3,
+    "brier": 0.2584,
+    "logloss": 0.711,
+    "roi": {
+     "n": 267,
+     "unidades": -46.85,
+     "yield": -17.5,
+     "roi_banca_100": -46.85
+    },
+    "cuota_media": 1.65,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 8,
+    "aciertos": 5,
+    "fallos": 3,
+    "acierto": 62.5,
+    "ic95": [
+     30.6,
+     86.3
+    ],
+    "prob_media": 73.0,
+    "brier": 0.2379,
+    "logloss": 0.6684,
+    "roi": {
+     "n": 8,
+     "unidades": -0.08,
+     "yield": -1.0,
+     "roi_banca_100": -0.08
+    },
+    "cuota_media": 1.57,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 3,
+    "aciertos": 2,
+    "fallos": 1,
+    "acierto": 66.7,
+    "ic95": [
+     20.8,
+     93.9
+    ],
+    "prob_media": 76.3,
+    "brier": 0.2197,
+    "logloss": 0.6281,
+    "roi": {
+     "n": 3,
+     "unidades": 0.33,
+     "yield": 11.0,
+     "roi_banca_100": 0.33
+    },
+    "cuota_media": 1.67,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "datos insuficientes"
+  },
+  "Jugadores NBA · Pts+Reb+Ast": {
+   "todos": {
+    "n": 254,
+    "aciertos": 130,
+    "fallos": 124,
+    "acierto": 51.2,
+    "ic95": [
+     45.1,
+     57.3
+    ],
+    "prob_media": 55.8,
+    "brier": 0.2543,
+    "logloss": 0.7018,
+    "roi": {
+     "n": 254,
+     "unidades": -17.81,
+     "yield": -7.0,
+     "roi_banca_100": -17.81
+    },
+    "cuota_media": 1.82,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 5,
+    "aciertos": 4,
+    "fallos": 1,
+    "acierto": 80.0,
+    "ic95": [
+     37.6,
+     96.4
+    ],
+    "prob_media": 72.6,
+    "brier": 0.1591,
+    "logloss": 0.4983,
+    "roi": {
+     "n": 5,
+     "unidades": 2.23,
+     "yield": 44.6,
+     "roi_banca_100": 2.23
+    },
+    "cuota_media": 1.82,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 1,
+    "aciertos": 1,
+    "fallos": 0,
+    "acierto": 100.0,
+    "ic95": [
+     20.7,
+     100.0
+    ],
+    "prob_media": 77.9,
+    "brier": 0.0488,
+    "logloss": 0.2496,
+    "roi": {
+     "n": 1,
+     "unidades": 0.84,
+     "yield": 84.0,
+     "roi_banca_100": 0.84
+    },
+    "cuota_media": 1.84,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "datos insuficientes"
+  },
+  "Jugadores NBA · Pts+Ast": {
+   "todos": {
+    "n": 254,
+    "aciertos": 124,
+    "fallos": 130,
+    "acierto": 48.8,
+    "ic95": [
+     42.7,
+     54.9
+    ],
+    "prob_media": 56.0,
+    "brier": 0.2634,
+    "logloss": 0.7212,
+    "roi": {
+     "n": 254,
+     "unidades": -28.55,
+     "yield": -11.2,
+     "roi_banca_100": -28.55
+    },
+    "cuota_media": 1.82,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 5,
+    "aciertos": 2,
+    "fallos": 3,
+    "acierto": 40.0,
+    "ic95": [
+     11.8,
+     76.9
+    ],
+    "prob_media": 72.9,
+    "brier": 0.3355,
+    "logloss": 0.8779,
+    "roi": {
+     "n": 5,
+     "unidades": -1.4,
+     "yield": -28.0,
+     "roi_banca_100": -1.4
+    },
+    "cuota_media": 1.81,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 1,
+    "aciertos": 1,
+    "fallos": 0,
+    "acierto": 100.0,
+    "ic95": [
+     20.7,
+     100.0
+    ],
+    "prob_media": 76.5,
+    "brier": 0.0551,
+    "logloss": 0.2675,
+    "roi": {
+     "n": 1,
+     "unidades": 0.81,
+     "yield": 81.0,
+     "roi_banca_100": 0.81
+    },
+    "cuota_media": 1.81,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "datos insuficientes"
+  },
+  "Jugadores NBA · Ast+Reb": {
+   "todos": {
+    "n": 246,
+    "aciertos": 119,
+    "fallos": 127,
+    "acierto": 48.4,
+    "ic95": [
+     42.2,
+     54.6
+    ],
+    "prob_media": 56.3,
+    "brier": 0.2561,
+    "logloss": 0.7053,
+    "roi": {
+     "n": 246,
+     "unidades": -36.48,
+     "yield": -14.8,
+     "roi_banca_100": -36.48
+    },
+    "cuota_media": 1.77,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 2,
+    "aciertos": 2,
+    "fallos": 0,
+    "acierto": 100.0,
+    "ic95": [
+     34.2,
+     100.0
+    ],
+    "prob_media": 80.3,
+    "brier": 0.0433,
+    "logloss": 0.2224,
+    "roi": {
+     "n": 2,
+     "unidades": 1.42,
+     "yield": 71.0,
+     "roi_banca_100": 1.42
+    },
+    "cuota_media": 1.71,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 1,
+    "aciertos": 1,
+    "fallos": 0,
+    "acierto": 100.0,
+    "ic95": [
+     20.7,
+     100.0
+    ],
+    "prob_media": 87.2,
+    "brier": 0.0164,
+    "logloss": 0.1369,
+    "roi": {
+     "n": 1,
+     "unidades": 0.7,
+     "yield": 70.0,
+     "roi_banca_100": 0.7
+    },
+    "cuota_media": 1.7,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "datos insuficientes"
+  },
+  "Jugadores NBA · Asistencias": {
+   "todos": {
+    "n": 229,
+    "aciertos": 135,
+    "fallos": 94,
+    "acierto": 59.0,
+    "ic95": [
+     52.5,
+     65.1
+    ],
+    "prob_media": 58.5,
+    "brier": 0.2432,
+    "logloss": 0.6787,
+    "roi": {
+     "n": 229,
+     "unidades": 0.89,
+     "yield": 0.4,
+     "roi_banca_100": 0.89
+    },
+    "cuota_media": 1.7,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 5,
+    "aciertos": 5,
+    "fallos": 0,
+    "acierto": 100.0,
+    "ic95": [
+     56.6,
+     100.0
+    ],
+    "prob_media": 76.7,
+    "brier": 0.0594,
+    "logloss": 0.2698,
+    "roi": {
+     "n": 5,
+     "unidades": 3.31,
+     "yield": 66.2,
+     "roi_banca_100": 3.31
+    },
+    "cuota_media": 1.66,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 2,
+    "aciertos": 2,
+    "fallos": 0,
+    "acierto": 100.0,
+    "ic95": [
+     34.2,
+     100.0
+    ],
+    "prob_media": 85.3,
+    "brier": 0.0216,
+    "logloss": 0.1585,
+    "roi": {
+     "n": 2,
+     "unidades": 1.33,
+     "yield": 66.5,
+     "roi_banca_100": 1.33
+    },
+    "cuota_media": 1.67,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "datos insuficientes"
+  },
+  "Córners (equipo)": {
+   "todos": {
+    "n": 178,
+    "aciertos": 129,
+    "fallos": 49,
+    "acierto": 72.5,
+    "ic95": [
+     65.5,
+     78.5
+    ],
+    "prob_media": 68.6,
+    "brier": 0.1952,
+    "logloss": 0.579,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 113,
+    "aciertos": 88,
+    "fallos": 25,
+    "acierto": 77.9,
+    "ic95": [
+     69.4,
+     84.5
+    ],
+    "prob_media": 72.1,
+    "brier": 0.1771,
+    "logloss": 0.5408,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 25,
+    "aciertos": 18,
+    "fallos": 7,
+    "acierto": 72.0,
+    "ic95": [
+     52.4,
+     85.7
+    ],
+    "prob_media": 75.2,
+    "brier": 0.2049,
+    "logloss": 0.6017,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "en camino (acierto 70 %+ sin prueba suficiente)"
+  },
+  "Tiros (equipo)": {
+   "todos": {
+    "n": 143,
+    "aciertos": 98,
+    "fallos": 45,
+    "acierto": 68.5,
+    "ic95": [
+     60.5,
+     75.6
+    ],
+    "prob_media": 68.2,
+    "brier": 0.2146,
+    "logloss": 0.6208,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 80,
+    "aciertos": 56,
+    "fallos": 24,
+    "acierto": 70.0,
+    "ic95": [
+     59.2,
+     78.9
+    ],
+    "prob_media": 72.0,
+    "brier": 0.2093,
+    "logloss": 0.609,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 14,
+    "aciertos": 10,
+    "fallos": 4,
+    "acierto": 71.4,
+    "ic95": [
+     45.4,
+     88.3
+    ],
+    "prob_media": 75.4,
+    "brier": 0.2045,
+    "logloss": 0.5992,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "en camino (acierto 70 %+ sin prueba suficiente)"
+  },
+  "Tiros a puerta (equipo)": {
+   "todos": {
+    "n": 142,
+    "aciertos": 94,
+    "fallos": 48,
+    "acierto": 66.2,
+    "ic95": [
+     58.1,
+     73.5
+    ],
+    "prob_media": 67.9,
+    "brier": 0.2294,
+    "logloss": 0.6519,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 79,
+    "aciertos": 52,
+    "fallos": 27,
+    "acierto": 65.8,
+    "ic95": [
+     54.8,
+     75.3
+    ],
+    "prob_media": 71.9,
+    "brier": 0.2284,
+    "logloss": 0.6506,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 13,
+    "aciertos": 9,
+    "fallos": 4,
+    "acierto": 69.2,
+    "ic95": [
+     42.4,
+     87.3
+    ],
+    "prob_media": 75.5,
+    "brier": 0.2199,
+    "logloss": 0.6355,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "no alcanza el 70 %"
+  },
+  "Tarjetas (equipo)": {
+   "todos": {
+    "n": 126,
+    "aciertos": 70,
+    "fallos": 56,
+    "acierto": 55.6,
+    "ic95": [
+     46.8,
+     63.9
+    ],
+    "prob_media": 65.5,
+    "brier": 0.2509,
+    "logloss": 0.6965,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 58,
+    "aciertos": 35,
+    "fallos": 23,
+    "acierto": 60.3,
+    "ic95": [
+     47.5,
+     71.9
+    ],
+    "prob_media": 71.8,
+    "brier": 0.2515,
+    "logloss": 0.6995,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 9,
+    "aciertos": 6,
+    "fallos": 3,
+    "acierto": 66.7,
+    "ic95": [
+     35.4,
+     87.9
+    ],
+    "prob_media": 75.2,
+    "brier": 0.2273,
+    "logloss": 0.6488,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "no alcanza el 70 %"
+  },
+  "Faltas (equipo)": {
+   "todos": {
+    "n": 121,
+    "aciertos": 77,
+    "fallos": 44,
+    "acierto": 63.6,
+    "ic95": [
+     54.8,
+     71.7
+    ],
+    "prob_media": 66.7,
+    "brier": 0.2256,
+    "logloss": 0.6431,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 65,
+    "aciertos": 46,
+    "fallos": 19,
+    "acierto": 70.8,
+    "ic95": [
+     58.8,
+     80.4
+    ],
+    "prob_media": 72.3,
+    "brier": 0.207,
+    "logloss": 0.6043,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 15,
+    "aciertos": 11,
+    "fallos": 4,
+    "acierto": 73.3,
+    "ic95": [
+     48.0,
+     89.1
+    ],
+    "prob_media": 75.6,
+    "brier": 0.1936,
+    "logloss": 0.5747,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "en camino (acierto 70 %+ sin prueba suficiente)"
+  },
+  "Córners (partido)": {
+   "todos": {
+    "n": 101,
+    "aciertos": 72,
+    "fallos": 29,
+    "acierto": 71.3,
+    "ic95": [
+     61.8,
+     79.2
+    ],
+    "prob_media": 69.2,
+    "brier": 0.2084,
+    "logloss": 0.6076,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 70,
+    "aciertos": 49,
+    "fallos": 21,
+    "acierto": 70.0,
+    "ic95": [
+     58.5,
+     79.5
+    ],
+    "prob_media": 71.6,
+    "brier": 0.2095,
+    "logloss": 0.6096,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 9,
+    "aciertos": 6,
+    "fallos": 3,
+    "acierto": 66.7,
+    "ic95": [
+     35.4,
+     87.9
+    ],
+    "prob_media": 75.1,
+    "brier": 0.2271,
+    "logloss": 0.6483,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "en camino (acierto 70 %+ sin prueba suficiente)",
+   "prueba_historica": 76.4,
+   "sobreajuste": false
+  },
+  "Tarjetas (partido)": {
+   "todos": {
+    "n": 96,
+    "aciertos": 68,
+    "fallos": 28,
+    "acierto": 70.8,
+    "ic95": [
+     61.1,
+     79.0
+    ],
+    "prob_media": 68.3,
+    "brier": 0.1994,
+    "logloss": 0.5876,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 64,
+    "aciertos": 48,
+    "fallos": 16,
+    "acierto": 75.0,
+    "ic95": [
+     63.2,
+     84.0
+    ],
+    "prob_media": 71.6,
+    "brier": 0.1885,
+    "logloss": 0.5647,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 10,
+    "aciertos": 8,
+    "fallos": 2,
+    "acierto": 80.0,
+    "ic95": [
+     49.0,
+     94.3
+    ],
+    "prob_media": 75.7,
+    "brier": 0.1625,
+    "logloss": 0.5074,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "en camino (acierto 70 %+ sin prueba suficiente)",
+   "prueba_historica": 81.0,
+   "sobreajuste": true
+  },
+  "Tiros a puerta (partido)": {
+   "todos": {
+    "n": 87,
+    "aciertos": 65,
+    "fallos": 22,
+    "acierto": 74.7,
+    "ic95": [
+     64.7,
+     82.7
+    ],
+    "prob_media": 69.7,
+    "brier": 0.1889,
+    "logloss": 0.5658,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 60,
+    "aciertos": 48,
+    "fallos": 12,
+    "acierto": 80.0,
+    "ic95": [
+     68.2,
+     88.2
+    ],
+    "prob_media": 72.1,
+    "brier": 0.1693,
+    "logloss": 0.5246,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 14,
+    "aciertos": 9,
+    "fallos": 5,
+    "acierto": 64.3,
+    "ic95": [
+     38.8,
+     83.7
+    ],
+    "prob_media": 75.6,
+    "brier": 0.2419,
+    "logloss": 0.6823,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "en camino (acierto 70 %+ sin prueba suficiente)",
+   "prueba_historica": 82.7,
+   "sobreajuste": true
+  },
+  "Tiros (partido)": {
+   "todos": {
+    "n": 74,
+    "aciertos": 53,
+    "fallos": 21,
+    "acierto": 71.6,
+    "ic95": [
+     60.5,
+     80.6
+    ],
+    "prob_media": 67.9,
+    "brier": 0.194,
+    "logloss": 0.5746,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 42,
+    "aciertos": 35,
+    "fallos": 7,
+    "acierto": 83.3,
+    "ic95": [
+     69.4,
+     91.7
+    ],
+    "prob_media": 71.8,
+    "brier": 0.1485,
+    "logloss": 0.4776,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 7,
+    "aciertos": 7,
+    "fallos": 0,
+    "acierto": 100.0,
+    "ic95": [
+     64.6,
+     100.0
+    ],
+    "prob_media": 75.0,
+    "brier": 0.0627,
+    "logloss": 0.2881,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "en camino (acierto 70 %+ sin prueba suficiente)",
+   "prueba_historica": 81.3,
+   "sobreajuste": true
+  },
+  "Faltas (partido)": {
+   "todos": {
+    "n": 73,
+    "aciertos": 51,
+    "fallos": 22,
+    "acierto": 69.9,
+    "ic95": [
+     58.6,
+     79.2
+    ],
+    "prob_media": 68.2,
+    "brier": 0.1997,
+    "logloss": 0.5884,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 42,
+    "aciertos": 34,
+    "fallos": 8,
+    "acierto": 81.0,
+    "ic95": [
+     66.7,
+     90.0
+    ],
+    "prob_media": 72.3,
+    "brier": 0.1655,
+    "logloss": 0.5168,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 11,
+    "aciertos": 7,
+    "fallos": 4,
+    "acierto": 63.6,
+    "ic95": [
+     35.4,
+     84.8
+    ],
+    "prob_media": 75.1,
+    "brier": 0.2465,
+    "logloss": 0.6932,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "en camino (acierto 70 %+ sin prueba suficiente)",
+   "prueba_historica": 80.7,
+   "sobreajuste": true
+  },
+  "Faltas (jugador) · liga nueva": {
+   "todos": {
+    "n": 65,
+    "aciertos": 45,
+    "fallos": 20,
+    "acierto": 69.2,
+    "ic95": [
+     57.2,
+     79.1
+    ],
+    "prob_media": 70.7,
+    "brier": 0.2136,
+    "logloss": 0.6187,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 65,
+    "aciertos": 45,
+    "fallos": 20,
+    "acierto": 69.2,
+    "ic95": [
+     57.2,
+     79.1
+    ],
+    "prob_media": 70.7,
+    "brier": 0.2136,
+    "logloss": 0.6187,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "no alcanza el 70 %",
+   "prueba_historica": 77.0,
+   "sobreajuste": false
+  },
+  "Resultado": {
+   "todos": {
+    "n": 62,
+    "aciertos": 42,
+    "fallos": 20,
+    "acierto": 67.7,
+    "ic95": [
+     55.4,
+     78.0
+    ],
+    "prob_media": 68.3,
+    "brier": 0.2103,
+    "logloss": 0.6106,
+    "roi": {
+     "n": 4,
+     "unidades": -0.58,
+     "yield": -14.5,
+     "roi_banca_100": -0.58
+    },
+    "cuota_media": 1.96,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 46,
+    "aciertos": 34,
+    "fallos": 12,
+    "acierto": 73.9,
+    "ic95": [
+     59.7,
+     84.4
+    ],
+    "prob_media": 71.1,
+    "brier": 0.1935,
+    "logloss": 0.5757,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 3,
+    "aciertos": 2,
+    "fallos": 1,
+    "acierto": 66.7,
+    "ic95": [
+     20.8,
+     93.9
+    ],
+    "prob_media": 74.4,
+    "brier": 0.2294,
+    "logloss": 0.6545,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "en camino (acierto 70 %+ sin prueba suficiente)"
+  },
+  "Tiros (jugador) · liga nueva": {
+   "todos": {
+    "n": 61,
+    "aciertos": 41,
+    "fallos": 20,
+    "acierto": 67.2,
+    "ic95": [
+     54.7,
+     77.7
+    ],
+    "prob_media": 70.8,
+    "brier": 0.2218,
+    "logloss": 0.6362,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 61,
+    "aciertos": 41,
+    "fallos": 20,
+    "acierto": 67.2,
+    "ic95": [
+     54.7,
+     77.7
+    ],
+    "prob_media": 70.8,
+    "brier": 0.2218,
+    "logloss": 0.6362,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "no alcanza el 70 %",
+   "prueba_historica": 76.9,
+   "sobreajuste": true
+  },
+  "Goles": {
+   "todos": {
+    "n": 37,
+    "aciertos": 27,
+    "fallos": 10,
+    "acierto": 73.0,
+    "ic95": [
+     57.0,
+     84.6
+    ],
+    "prob_media": 68.2,
+    "brier": 0.1943,
+    "logloss": 0.5774,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 27,
+    "aciertos": 20,
+    "fallos": 7,
+    "acierto": 74.1,
+    "ic95": [
+     55.3,
+     86.8
+    ],
+    "prob_media": 70.8,
+    "brier": 0.1925,
+    "logloss": 0.5733,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 1,
+    "aciertos": 1,
+    "fallos": 0,
+    "acierto": 100.0,
+    "ic95": [
+     20.7,
+     100.0
+    ],
+    "prob_media": 74.3,
+    "brier": 0.0663,
+    "logloss": 0.2976,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "datos insuficientes"
+  },
+  "pts (equipo)": {
+   "todos": {
+    "n": 28,
+    "aciertos": 17,
+    "fallos": 11,
+    "acierto": 60.7,
+    "ic95": [
+     42.4,
+     76.4
+    ],
+    "prob_media": 65.6,
+    "brier": 0.243,
+    "logloss": 0.6799,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 0
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "Tiros a puerta (equipo) · liga nueva": {
+   "todos": {
+    "n": 26,
+    "aciertos": 12,
+    "fallos": 14,
+    "acierto": 46.2,
+    "ic95": [
+     28.8,
+     64.5
+    ],
+    "prob_media": 70.8,
+    "brier": 0.3108,
+    "logloss": 0.826,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 26,
+    "aciertos": 12,
+    "fallos": 14,
+    "acierto": 46.2,
+    "ic95": [
+     28.8,
+     64.5
+    ],
+    "prob_media": 70.8,
+    "brier": 0.3108,
+    "logloss": 0.826,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "Córners (equipo) · liga nueva": {
+   "todos": {
+    "n": 24,
+    "aciertos": 15,
+    "fallos": 9,
+    "acierto": 62.5,
+    "ic95": [
+     42.7,
+     78.8
+    ],
+    "prob_media": 70.8,
+    "brier": 0.2423,
+    "logloss": 0.68,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 24,
+    "aciertos": 15,
+    "fallos": 9,
+    "acierto": 62.5,
+    "ic95": [
+     42.7,
+     78.8
+    ],
+    "prob_media": 70.8,
+    "brier": 0.2423,
+    "logloss": 0.68,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "Tiros a puerta (jugador) · liga nueva": {
+   "todos": {
+    "n": 24,
+    "aciertos": 17,
+    "fallos": 7,
+    "acierto": 70.8,
+    "ic95": [
+     50.8,
+     85.1
+    ],
+    "prob_media": 70.7,
+    "brier": 0.2054,
+    "logloss": 0.6008,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 24,
+    "aciertos": 17,
+    "fallos": 7,
+    "acierto": 70.8,
+    "ic95": [
+     50.8,
+     85.1
+    ],
+    "prob_media": 70.7,
+    "brier": 0.2054,
+    "logloss": 0.6008,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "Faltas (equipo) · liga nueva": {
+   "todos": {
+    "n": 17,
+    "aciertos": 13,
+    "fallos": 4,
+    "acierto": 76.5,
+    "ic95": [
+     52.7,
+     90.4
+    ],
+    "prob_media": 70.9,
+    "brier": 0.1837,
+    "logloss": 0.555,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 17,
+    "aciertos": 13,
+    "fallos": 4,
+    "acierto": 76.5,
+    "ic95": [
+     52.7,
+     90.4
+    ],
+    "prob_media": 70.9,
+    "brier": 0.1837,
+    "logloss": 0.555,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "Córners (partido) · liga nueva": {
+   "todos": {
+    "n": 16,
+    "aciertos": 10,
+    "fallos": 6,
+    "acierto": 62.5,
+    "ic95": [
+     38.6,
+     81.5
+    ],
+    "prob_media": 70.6,
+    "brier": 0.2421,
+    "logloss": 0.6794,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 16,
+    "aciertos": 10,
+    "fallos": 6,
+    "acierto": 62.5,
+    "ic95": [
+     38.6,
+     81.5
+    ],
+    "prob_media": 70.6,
+    "brier": 0.2421,
+    "logloss": 0.6794,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "Tiros a puerta (partido) · liga nueva": {
+   "todos": {
+    "n": 16,
+    "aciertos": 12,
+    "fallos": 4,
+    "acierto": 75.0,
+    "ic95": [
+     50.5,
+     89.8
+    ],
+    "prob_media": 70.8,
+    "brier": 0.1881,
+    "logloss": 0.5638,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 16,
+    "aciertos": 12,
+    "fallos": 4,
+    "acierto": 75.0,
+    "ic95": [
+     50.5,
+     89.8
+    ],
+    "prob_media": 70.8,
+    "brier": 0.1881,
+    "logloss": 0.5638,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "Tiros (partido) · liga nueva": {
+   "todos": {
+    "n": 15,
+    "aciertos": 9,
+    "fallos": 6,
+    "acierto": 60.0,
+    "ic95": [
+     35.7,
+     80.2
+    ],
+    "prob_media": 70.6,
+    "brier": 0.25,
+    "logloss": 0.6956,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 15,
+    "aciertos": 9,
+    "fallos": 6,
+    "acierto": 60.0,
+    "ic95": [
+     35.7,
+     80.2
+    ],
+    "prob_media": 70.6,
+    "brier": 0.25,
+    "logloss": 0.6956,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "Faltas (partido) · liga nueva": {
+   "todos": {
+    "n": 13,
+    "aciertos": 10,
+    "fallos": 3,
+    "acierto": 76.9,
+    "ic95": [
+     49.7,
+     91.8
+    ],
+    "prob_media": 70.7,
+    "brier": 0.1809,
+    "logloss": 0.5489,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 13,
+    "aciertos": 10,
+    "fallos": 3,
+    "acierto": 76.9,
+    "ic95": [
+     49.7,
+     91.8
+    ],
+    "prob_media": 70.7,
+    "brier": 0.1809,
+    "logloss": 0.5489,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "Tiros (equipo) · liga nueva": {
+   "todos": {
+    "n": 11,
+    "aciertos": 5,
+    "fallos": 6,
+    "acierto": 45.5,
+    "ic95": [
+     21.3,
+     72.0
+    ],
+    "prob_media": 70.9,
+    "brier": 0.3119,
+    "logloss": 0.8279,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 11,
+    "aciertos": 5,
+    "fallos": 6,
+    "acierto": 45.5,
+    "ic95": [
+     21.3,
+     72.0
+    ],
+    "prob_media": 70.9,
+    "brier": 0.3119,
+    "logloss": 0.8279,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "Tarjetas (equipo) · liga nueva": {
+   "todos": {
+    "n": 9,
+    "aciertos": 7,
+    "fallos": 2,
+    "acierto": 77.8,
+    "ic95": [
+     45.3,
+     93.7
+    ],
+    "prob_media": 70.7,
+    "brier": 0.1799,
+    "logloss": 0.5475,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 9,
+    "aciertos": 7,
+    "fallos": 2,
+    "acierto": 77.8,
+    "ic95": [
+     45.3,
+     93.7
+    ],
+    "prob_media": 70.7,
+    "brier": 0.1799,
+    "logloss": 0.5475,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "Tarjetas (partido) · liga nueva": {
+   "todos": {
+    "n": 9,
+    "aciertos": 7,
+    "fallos": 2,
+    "acierto": 77.8,
+    "ic95": [
+     45.3,
+     93.7
+    ],
+    "prob_media": 70.5,
+    "brier": 0.1789,
+    "logloss": 0.545,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 9,
+    "aciertos": 7,
+    "fallos": 2,
+    "acierto": 77.8,
+    "ic95": [
+     45.3,
+     93.7
+    ],
+    "prob_media": 70.5,
+    "brier": 0.1789,
+    "logloss": 0.545,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "NBA · Total de puntos": {
+   "todos": {
+    "n": 8,
+    "aciertos": 3,
+    "fallos": 5,
+    "acierto": 37.5,
+    "ic95": [
+     13.7,
+     69.4
+    ],
+    "prob_media": 58.2,
+    "brier": 0.278,
+    "logloss": 0.75,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 0
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "Goles · liga nueva": {
+   "todos": {
+    "n": 8,
+    "aciertos": 7,
+    "fallos": 1,
+    "acierto": 87.5,
+    "ic95": [
+     52.9,
+     97.8
+    ],
+    "prob_media": 70.9,
+    "brier": 0.1375,
+    "logloss": 0.4565,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 8,
+    "aciertos": 7,
+    "fallos": 1,
+    "acierto": 87.5,
+    "ic95": [
+     52.9,
+     97.8
+    ],
+    "prob_media": 70.9,
+    "brier": 0.1375,
+    "logloss": 0.4565,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "NBA · Hándicap": {
+   "todos": {
+    "n": 7,
+    "aciertos": 5,
+    "fallos": 2,
+    "acierto": 71.4,
+    "ic95": [
+     35.9,
+     91.8
+    ],
+    "prob_media": 60.2,
+    "brier": 0.2178,
+    "logloss": 0.627,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 0
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "Resultado · liga nueva": {
+   "todos": {
+    "n": 6,
+    "aciertos": 6,
+    "fallos": 0,
+    "acierto": 100.0,
+    "ic95": [
+     61.0,
+     100.0
+    ],
+    "prob_media": 70.6,
+    "brier": 0.0863,
+    "logloss": 0.3479,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 6,
+    "aciertos": 6,
+    "fallos": 0,
+    "acierto": 100.0,
+    "ic95": [
+     61.0,
+     100.0
+    ],
+    "prob_media": 70.6,
+    "brier": 0.0863,
+    "logloss": 0.3479,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "NBA · Ganador": {
+   "todos": {
+    "n": 3,
+    "aciertos": 1,
+    "fallos": 2,
+    "acierto": 33.3,
+    "ic95": [
+     6.1,
+     79.2
+    ],
+    "prob_media": 48.4,
+    "brier": 0.1908,
+    "logloss": 0.574,
+    "roi": {
+     "n": 3,
+     "unidades": -1.54,
+     "yield": -51.3,
+     "roi_banca_100": -1.54
+    },
+    "cuota_media": 2.22,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 0
+   },
+   "p74": {
+    "n": 0
+   },
+   "estado": "datos insuficientes"
+  },
+  "Tarjetas (jugador)": {
+   "todos": {
+    "n": 3,
+    "aciertos": 3,
+    "fallos": 0,
+    "acierto": 100.0,
+    "ic95": [
+     43.8,
+     100.0
+    ],
+    "prob_media": 74.5,
+    "brier": 0.0651,
+    "logloss": 0.2942,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p70": {
+    "n": 3,
+    "aciertos": 3,
+    "fallos": 0,
+    "acierto": 100.0,
+    "ic95": [
+     43.8,
+     100.0
+    ],
+    "prob_media": 74.5,
+    "brier": 0.0651,
+    "logloss": 0.2942,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "p74": {
+    "n": 1,
+    "aciertos": 1,
+    "fallos": 0,
+    "acierto": 100.0,
+    "ic95": [
+     20.7,
+     100.0
+    ],
+    "prob_media": 76.5,
+    "brier": 0.0551,
+    "logloss": 0.2675,
+    "clv": {
+     "n": 0,
+     "medio": null
+    }
+   },
+   "estado": "datos insuficientes"
+  }
+ },
+ "calibracion": [
+  {
+   "rango": "50-60 %",
+   "n": 2140,
+   "dijo": 55.0,
+   "paso": 51.6
+  },
+  {
+   "rango": "60-70 %",
+   "n": 1414,
+   "dijo": 64.6,
+   "paso": 58.4
+  },
+  {
+   "rango": "70-74 %",
+   "n": 1714,
+   "dijo": 71.1,
+   "paso": 70.6
+  },
+  {
+   "rango": "74-80 %",
+   "n": 331,
+   "dijo": 75.4,
+   "paso": 77.0
+  },
+  {
+   "rango": "80-100 %",
+   "n": 3,
+   "dijo": 86.0,
+   "paso": 100.0
+  }
+ ],
+ "validados": []
+}
