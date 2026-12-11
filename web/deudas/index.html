@@ -140,6 +140,24 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .sugs button{background:#0f1626;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;color:#c2cbdb}
 .escribiendo{color:var(--mut);font-size:13px;align-self:flex-start}
 .pasos{margin:8px 0;padding-left:20px}.pasos li{margin:6px 0}
+.barra{display:flex;height:18px;border-radius:99px;overflow:hidden;background:#1c2639;margin:10px 0 6px}
+.barra i{display:block;height:100%;min-width:3px}
+.sobres{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.sobre{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.sobre .q{flex:1;min-width:0}.sobre .q b{display:block}.sobre .q span{color:var(--mut);font-size:12.5px;display:block}
+.sobre .w{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}.sobre .w span{display:block;color:var(--mut);font-size:12px;font-weight:400}
+.sobre .punto{margin-top:6px}
+.regla{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;font-size:13.5px;margin:6px 0}
+.regla .medidor{margin:0}.regla em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.quin{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.quin>div{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.quin h5{margin:0 0 6px;font-size:14px}.quin ul{list-style:none;padding:0;margin:0}.quin li{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:3px 0}
+.quin li b{font-variant-numeric:tabular-nums;white-space:nowrap}.quin .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-weight:600}
+.opi{background:linear-gradient(135deg,#1a2240,#22194a);border-color:#3b3470}
+.opi .cuerpo p{margin:0 0 8px}.opi .cuerpo ul,.opi .cuerpo ol{margin:4px 0 8px;padding-left:20px}
+.motor{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut)}
+.motor i{width:8px;height:8px;border-radius:50%;display:inline-block}
+@media (max-width:640px){.quin{grid-template-columns:1fr}.regla{grid-template-columns:92px 1fr 62px}}
 a{color:#7fb0ff}
 @media (max-width:640px){
   .acc2{grid-template-columns:1fr;gap:8px}
@@ -181,7 +199,7 @@ a{color:#7fb0ff}
   <div class="resumen" id="resumen"></div>
   <div class="acc2">
     <button class="grande" onclick="abrirPlata()"><div class="ico" style="background:#133524;color:#2fbf71"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></div><div><b>Mi sueldo y gastos</b><span id="subPlata">Anota lo que ganas y lo que gastas</span></div></button>
-    <button class="grande ia" onclick="abrirAsesor()"><div class="ico" style="background:#2f1b45;color:#c46cff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8z"/></svg></div><div><b>Asesor experto</b><span>Tu plan para salir de deudas y chat con IA</span></div></button>
+    <button class="grande ia" onclick="abrirAsesor()"><div class="ico" style="background:#2f1b45;color:#c46cff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8z"/></svg></div><div><b>Asesor experto</b><span>Tu plan, cómo repartir tu sueldo y chat con IA</span></div></button>
   </div>
   <div class="alertas" id="alertas"></div>
   <h2>Tus deudas</h2>
@@ -199,6 +217,7 @@ a{color:#7fb0ff}
 <div class="fondo" id="mPlata"><div class="modal ancho">
   <h3>Mi sueldo y gastos<button class="x" onclick="cerrar('mPlata')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h3>
   <div class="totales" id="platTot"></div>
+  <button class="btn chico" style="width:100%;justify-content:center;margin:-4px 0 14px" onclick="aseTab='rep';abrirAsesor()">Ver cómo repartir mi sueldo</button>
   <div class="tabs" id="platTabs"><button data-t="ing" onclick="tabPlata('ing')">Lo que gano</button><button data-t="gas" onclick="tabPlata('gas')">Lo que gasto</button></div>
   <div class="items" id="platLista"></div>
   <div class="agregar">
@@ -221,7 +240,7 @@ a{color:#7fb0ff}
 <!-- Modal: asesor -->
 <div class="fondo" id="mAsesor"><div class="modal ancho">
   <h3><div class="ico" style="background:#2f1b45;color:#c46cff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/></svg></div>Asesor experto<button class="x" onclick="cerrar('mAsesor')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h3>
-  <div class="tabs" id="aseTabs"><button data-t="plan" onclick="tabAsesor('plan')">Mi plan</button><button data-t="chat" onclick="tabAsesor('chat')">Preguntarle a la IA</button></div>
+  <div class="tabs" id="aseTabs"><button data-t="plan" onclick="tabAsesor('plan')">Mi plan</button><button data-t="rep" onclick="tabAsesor('rep')">Repartir sueldo</button><button data-t="chat" onclick="tabAsesor('chat')">Chat con IA</button></div>
   <div id="aseBox"></div>
 </div></div>
 
@@ -279,7 +298,7 @@ const difDias=(a,b)=>Math.round((toD(b)-toD(a))/864e5);
 function sumarMeses(s,k,dia){const d=toD(s);let y=d.getUTCFullYear(),m=d.getUTCMonth()+k;y+=Math.floor(m/12);m=((m%12)+12)%12;const ult=new Date(Date.UTC(y,m+1,0)).getUTCDate();return y+'-'+pad(m+1)+'-'+pad(Math.min(dia,ult))}
 const MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const fFecha=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return d+' '+MESES[m-1]+' '+y};
-const $m=v=>(v<0?'-':'')+'$ '+Math.round(Math.abs(v)).toLocaleString('es-CO');
+const $m=v=>(v<0?'-':'')+'$ '+Math.round(Math.abs(v)).toLocaleString('es-CO');
 const num=s=>Number(String(s||'').replace(/[^\d]/g,''))||0;
 const dec=s=>{const v=parseFloat(String(s||'').replace(/\s/g,'').replace(',','.'));return isNaN(v)?0:v};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -697,37 +716,261 @@ function planHTML(){
   tips.push('Ten un pequeño fondo para emergencias (aunque sea '+$m(Math.max(100000,Math.round((t.gas||500000)*0.25/10000)*10000))+'), así un imprevisto no te obliga a usar la tarjeta.');
   tips.push('Programa los pagos el mismo día que te llega el sueldo y anota cada abono aquí para que la app te lleve la cuenta.');
   o+=`<div class="sec"><h4>${P('#c46cff')}Consejos de experto para ti</h4><ul>${tips.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
-  o+=`<p class="nota">Este plan lo calcula la app con tus datos. Para preguntas más específicas usa <b>Preguntarle a la IA</b>.</p>`;
+  o+=`<p class="nota">Este plan lo calcula la app con tus datos. Mira cómo repartir tu sueldo en <b>Repartir sueldo</b> y haz preguntas en <b>Chat con IA</b>.</p>`;
   return o;
 }
 
-/* ================== asesor: chat con IA (Gemini, gratis) ================== */
-const CLAVE_IA='misdeudas_iakey',CLAVE_CHAT='misdeudas_chat';
+/* ================== repartir el sueldo ================== */
+// La app hace las cuentas exactas; la IA solo opina sobre ellas (los modelos pequeños se equivocan sumando).
+const NECES=/Arriendo|Servicios|Comida|Transporte|Celular|Salud|Estudio|Hijos/;
+const redondear=v=>Math.round(v/1000)*1000;
+function periodoPago(){
+  const f=datos.ingresos.map(x=>x.frec);
+  if(f.includes('quincenal'))return {n:2,t:'cada quincena',u:'Quincena'};
+  if(f.includes('semanal'))return {n:52/12,t:'cada semana',u:'Semana'};
+  return {n:1,t:'cada mes',u:'Mes'};
+}
+function reparto(){
+  const A=analisis(),{act,t,ord}=A;
+  const porCat={};datos.gastos.forEach(g=>{const c=g.cat||'Otros';porCat[c]=(porCat[c]||0)+alMes(g)});
+  const cats=Object.entries(porCat).sort((a,b)=>b[1]-a[1]);
+  const nec=cats.filter(([c])=>NECES.test(c)),gus=cats.filter(([c])=>!NECES.test(c));
+  const vNec=nec.reduce((s,[,v])=>s+v,0),vGus=gus.reduce((s,[,v])=>s+v,0);
+  const mora=act.reduce((s,x)=>s+x.c.venc,0);
+  const conCuota=act.filter(x=>(x.d.cuota||0)>0);
+  const S=[];
+  S.push({k:'deu',n:'Cuotas de tus deudas',c:'#4f8cff',v:t.cuotas,
+    det:conCuota.length?conCuota.map(x=>esc(x.d.nombre)+' '+$m(Math.min(x.d.cuota,Math.max(0,x.c.saldo)))).join(' · '):'Sin cuotas fijas'});
+  if(vNec>0)S.push({k:'nec',n:'Necesidades',c:'#f2b33d',v:vNec,det:nec.map(([c,v])=>esc(c)+' '+$m(v)).join(' · ')});
+  if(vGus>0)S.push({k:'gus',n:'Gustos y otros',c:'#ff7a8a',v:vGus,det:gus.map(([c,v])=>esc(c)+' '+$m(v)).join(' · ')});
+  let libre=t.libre,extra=0,fondo=0,ahorro=0;
+  if(libre>0){
+    if(act.length){extra=A.extra;fondo=Math.max(0,libre-extra)}
+    else{fondo=redondear(libre*0.5);ahorro=Math.max(0,libre-fondo)}
+  }
+  if(extra>0)S.push({k:'ext',n:'Abono extra a '+esc(ord[0].d.nombre),c:'#2fbf71',v:extra,
+    det:ord[0].c.venc>0?'Primero sácala de mora ('+$m(ord[0].c.venc)+' atrasados)':(ord[0].d.tasa>0?'Es la que más interés te cobra':'Es la primera en la lista de prioridad')});
+  if(fondo>0)S.push({k:'fon',n:'Fondo para emergencias',c:'#c46cff',v:fondo,det:'Guárdalo aparte (por ejemplo en un bolsillo de Nequi) y no lo toques salvo imprevistos'});
+  if(ahorro>0)S.push({k:'aho',n:'Ahorro',c:'#3fc9c9',v:ahorro,det:'Ya no tienes deudas: esto es para tus metas'});
+  // recorte sugerido si falta plata: primero gustos (hasta 50 %), luego necesidades (hasta 15 %)
+  let recorte=null;
+  if(libre<0){
+    const falta=-libre,deGus=Math.min(falta,redondear(vGus*0.5)),deNec=Math.min(falta-deGus,redondear(vNec*0.15));
+    recorte={falta,deGus,deNec,queda:falta-deGus-deNec};
+  }
+  const ing=t.ing,pct=v=>ing>0?v/ing*100:0;
+  const regla={nec:pct(vNec),gus:pct(vGus),deu:pct(t.cuotas+extra+fondo+ahorro)};
+  return {A,t,S,ing,mora,extra,fondo,ahorro,libre,recorte,regla,vNec,vGus,cats,p:periodoPago()};
+}
+// reparto quincena por quincena: cada cuota se paga con el sueldo que llega antes de su fecha
+function porQuincena(R){
+  const Q=[{n:'Sueldo del 15',it:[],tot:0},{n:'Sueldo del 30',it:[],tot:0}];
+  const ingQ=datos.ingresos.reduce((s,x)=>s+alMes(x),0)/2;
+  const add=(q,n,v)=>{if(v>0.5){Q[q].it.push([n,v]);Q[q].tot+=v}};
+  R.A.act.filter(x=>(x.d.cuota||0)>0).forEach(x=>{
+    const dia=x.d.proximoPago?Number(x.d.proximoPago.slice(8,10)):(x.c.prox?Number(x.c.prox.slice(8,10)):30);
+    add(dia>=15?0:1,'Cuota '+esc(x.d.nombre)+' (vence el '+dia+')',Math.min(x.d.cuota,Math.max(0,x.c.saldo)));
+  });
+  datos.gastos.forEach(g=>{const m=alMes(g);add(0,esc(g.nombre),m/2);add(1,esc(g.nombre),m/2)});
+  if(R.extra>0){add(0,'Abono extra',R.extra/2);add(1,'Abono extra',R.extra/2)}
+  if(R.fondo>0){add(0,'Fondo emergencias',R.fondo/2);add(1,'Fondo emergencias',R.fondo/2)}
+  if(R.ahorro>0){add(0,'Ahorro',R.ahorro/2);add(1,'Ahorro',R.ahorro/2)}
+  Q.forEach(q=>{q.ing=ingQ;q.queda=ingQ-q.tot});
+  return Q;
+}
+function repartoHTML(){
+  if(!datos.ingresos.length)return `<div class="sec"><h4>${P('var(--ambar)')}Primero anota tu sueldo</h4><p>Para repartir tu plata necesito saber cuánto ganas y cada cuánto te pagan (cada mes, cada quincena...). Agrega también tus gastos fijos: arriendo, servicios, mercado, transporte.</p><button class="btn pri" onclick="abrirPlata()">Anotar mi sueldo y gastos</button></div>`;
+  const R=reparto(),{S,ing,p,libre,regla}=R;
+  const tot=Math.max(ing,S.reduce((s,x)=>s+x.v,0));
+  let o='';
+  const enMora=R.A.act.filter(x=>x.c.venc>0);
+  if(enMora.length)o+=`<div class="sec"><h4>${P('var(--rojo)')}Antes de repartir: paga lo atrasado</h4><p>Tienes <b>${$m(R.mora)}</b> en mora (${enMora.map(x=>esc(x.d.nombre)+' '+$m(x.c.venc)).join(', ')}). Págalo con el <b>próximo sueldo</b>, aunque tengas que bajar gustos ese mes: cada día suma interés de mora y te pueden reportar en Datacrédito. Si no te alcanza, llama y pide un acuerdo de pago por escrito.</p></div>`;
+  o+=`<div class="sec"><h4>${P('var(--verde)')}Así se reparte tu sueldo</h4>
+    <p>Ganas <b>${$m(ing)}</b> al mes${p.n!==1?' (<b>'+$m(ing/p.n)+'</b> '+p.t+')':''}. Cada peso tiene un destino:</p>
+    <div class="barra">${S.map(x=>`<i title="${x.n}" style="width:${x.v/tot*100}%;background:${x.c}"></i>`).join('')}</div>
+    <div class="sobres">${S.map(x=>`<div class="sobre"><span class="punto" style="background:${x.c}"></span><div class="q"><b>${x.n}</b><span>${x.det}</span></div><div class="w">${$m(x.v)}<span>${p.n!==1?$m(x.v/p.n)+' '+p.t.replace('cada ','por '):'al mes'} · ${ing>0?(x.v/ing*100).toFixed(0):0} %</span></div></div>`).join('')}</div>`;
+  if(libre<0){
+    const r=R.recorte;
+    o+=`<p style="color:var(--rojo);margin-top:12px"><b>Te faltan ${$m(r.falta)} cada mes.</b> Lo que gastas más tus cuotas es mayor a lo que ganas.</p><ul>`;
+    if(r.deGus>0)o+=`<li>Baja <b>${$m(r.deGus)}</b> en gustos (salidas, suscripciones, ropa, otros).</li>`;
+    if(r.deNec>0)o+=`<li>Busca <b>${$m(r.deNec)}</b> en necesidades: plan de celular más barato, mercado en tiendas de descuento, transporte.</li>`;
+    if(r.queda>0)o+=`<li>Aun así faltarían <b>${$m(r.queda)}</b>: necesitas un ingreso extra o llamar a tus bancos y pedir una <b>refinanciación</b> (cuota más baja a más plazo).</li>`;
+    o+=`</ul>`;
+  }else o+=`<p class="nota">Los ${$m(libre)} que te quedan libres se reparten así: ${R.extra>0?'80 % a abonar deuda y 20 % al fondo de emergencias':'mitad fondo de emergencias y mitad ahorro'}.</p>`;
+  o+=`</div>`;
+  // regla 50/30/20
+  const fila=(n,v,meta,menos)=>{const ok=menos?v<=meta:v>=meta;const c=ok?'var(--verde)':(menos?(v<=meta+10?'var(--ambar)':'var(--rojo)'):'var(--ambar)');
+    return `<div class="regla"><span>${n}</span><div class="medidor"><i style="width:${Math.min(100,v)}%;background:${c}"></i></div><em style="color:${c}">${v.toFixed(0)} %</em></div>`};
+  o+=`<div class="sec"><h4>${P('var(--azul)')}Cómo vas con la regla 50 / 30 / 20</h4>
+    ${fila('Necesidades',regla.nec,50,true)}${fila('Gustos',regla.gus,30,true)}${fila('Deudas y ahorro',regla.deu,20,false)}
+    <p class="nota">Lo sano: máximo 50 % en necesidades, máximo 30 % en gustos y al menos 20 % para deudas y ahorro.</p></div>`;
+  // calendario por quincena
+  if(p.n===2){
+    const Q=porQuincena(R);
+    o+=`<div class="sec"><h4>${P('var(--ambar)')}Qué pagar con cada quincena</h4><div class="quin">${Q.map(q=>`<div><h5>${q.n}: ${$m(q.ing)}</h5><ul>${q.it.map(([n,v])=>`<li><span>${n}</span><b>${$m(v)}</b></li>`).join('')}</ul>
+      <ul><li class="tot"><span>${q.queda>=0?'Te queda':'Te falta'}</span><b style="color:${q.queda>=0?'var(--verde)':'var(--rojo)'}">${$m(Math.abs(q.queda))}</b></li></ul></div>`).join('')}</div>`;
+    const [a,b]=Q;
+    if(a.queda<0&&b.queda>0)o+=`<p>La quincena del 15 no alcanza: <b>guarda ${$m(Math.min(-a.queda,b.queda))} del sueldo del 30</b> para cubrirla.</p>`;
+    else if(b.queda<0&&a.queda>0)o+=`<p>La quincena del 30 no alcanza: <b>guarda ${$m(Math.min(-b.queda,a.queda))} del sueldo del 15</b> para cubrirla.</p>`;
+    o+=`<p class="nota">Cada cuota va en la quincena que llega antes de su fecha de pago. Los gastos del mes se parten por mitad. Programa los pagos el mismo día que te pagan.</p></div>`;
+  }
+  // opinión de la IA
+  o+=`<div class="sec opi" id="opiBox">${opinionHTML()}</div>`;
+  return o;
+}
+const unesc=s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value};
+function textoReparto(){
+  const R=reparto();
+  let s='REPARTO CALCULADO POR LA APP (cifras exactas, no las cambies):\nIngreso al mes '+$m(R.ing)+(R.p.n!==1?' ('+$m(R.ing/R.p.n)+' '+R.p.t+')':'')+'.\n';
+  R.S.forEach(x=>{s+='- '+unesc(x.n)+': '+$m(x.v)+' al mes ('+(R.ing>0?(x.v/R.ing*100).toFixed(0):0)+' %). '+unesc(x.det)+'\n'});
+  s+=R.libre>=0?'Libre al mes después de gastos y cuotas: '+$m(R.libre)+'.\n':'FALTAN '+$m(-R.libre)+' cada mes (gasta más de lo que gana). Recorte sugerido: gustos '+$m(R.recorte.deGus)+', necesidades '+$m(R.recorte.deNec)+(R.recorte.queda>0?', y aun así faltan '+$m(R.recorte.queda):'')+'.\n';
+  s+='Regla 50/30/20: necesidades '+R.regla.nec.toFixed(0)+' %, gustos '+R.regla.gus.toFixed(0)+' %, deudas y ahorro '+R.regla.deu.toFixed(0)+' %.\n';
+  if(R.p.n===2)porQuincena(R).forEach(q=>{s+=q.n+': entra '+$m(q.ing)+', sale '+$m(q.tot)+', '+(q.queda>=0?'sobran ':'faltan ')+$m(Math.abs(q.queda))+'.\n'});
+  return s;
+}
+
+/* ================== motores de IA: local (Ollama en el PC) o Gemini ================== */
+const OLLAMA='http://127.0.0.1:11434';
+const CLAVE_IA='misdeudas_iakey',CLAVE_CHAT='misdeudas_chat',CLAVE_MOTOR='misdeudas_motor',CLAVE_OPI='misdeudas_opinion';
+const PREFERIDOS=['qwen2.5:7b','qwen2.5:3b','qwen3:4b','gemma3:4b','llama3.2:3b','qwen2.5:1.5b'];
+let LOCAL={estado:'?',modelo:null,prom:null}; // estado: ? | buscando | si | no | sinmodelo | archivo
+function revisarLocal(forzar){
+  if(!ES_WEB){LOCAL.estado='archivo';return Promise.resolve(LOCAL)}
+  if(LOCAL.prom&&!forzar)return LOCAL.prom;
+  LOCAL.estado='buscando';
+  LOCAL.prom=(async()=>{
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+    try{
+      const r=await fetch(OLLAMA+'/api/tags',{signal:ctl.signal});
+      const ms=((await r.json()).models||[]).map(m=>m.name).filter(n=>!/embed/i.test(n));
+      const normal=ms.filter(n=>!/coder/i.test(n));
+      LOCAL.modelo=PREFERIDOS.find(p=>ms.includes(p))||normal[0]||ms[0]||null;
+      LOCAL.estado=LOCAL.modelo?'si':'sinmodelo';
+    }catch(e){LOCAL.estado='no'}
+    finally{clearTimeout(tm)}
+    return LOCAL;
+  })();
+  return LOCAL.prom;
+}
+// qué IA usar: la local si está prendida (y no eligió Gemini), si no Gemini si tiene clave
+function motor(){
+  const pref=localStorage.getItem(CLAVE_MOTOR),key=localStorage.getItem(CLAVE_IA);
+  if(LOCAL.estado==='si'&&(pref!=='gemini'||!key))return 'local';
+  if(key)return 'gemini';
+  return null;
+}
+function usarMotor(m){localStorage.setItem(CLAVE_MOTOR,m);pintarAsesor()}
+async function reintentarLocal(){await revisarLocal(true);pintarAsesor()}
+function motorTxt(){
+  const m=motor();
+  if(m==='local')return `<span class="motor"><i style="background:var(--verde)"></i>IA local en tu PC (${esc(LOCAL.modelo)}) · gratis y privada</span>`;
+  if(m==='gemini')return `<span class="motor"><i style="background:var(--azul)"></i>Gemini de Google (por internet)</span>`;
+  return '';
+}
+// habla con Ollama; si se pasa onTexto, va mostrando la respuesta mientras se escribe
+async function llamarLocal(sistema,mensajes,onTexto,maxTok){
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),240000);
+  let r;
+  try{r=await fetch(OLLAMA+'/api/chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:LOCAL.modelo,stream:true,keep_alive:'15m',messages:[{role:'system',content:sistema},...mensajes],
+      options:{num_ctx:4096,temperature:0.4,num_predict:maxTok||700}})})}
+  catch(e){clearTimeout(tm);LOCAL.estado='no';LOCAL.prom=null;throw new Error('No pude hablar con la IA local. Revisa que Ollama esté abierto en el PC.')}
+  if(!r.ok){clearTimeout(tm);let t='';try{t=(await r.json()).error||''}catch(e){}
+    if(r.status===404)throw new Error('No encontré el modelo '+LOCAL.modelo+' en Ollama.');
+    throw new Error('La IA local tuvo un error'+(t?': '+t:'')+'.');}
+  const lector=r.body.getReader(),dec=new TextDecoder();let buf='',txt='';
+  try{
+    for(;;){
+      const {done,value}=await lector.read();if(done)break;
+      buf+=dec.decode(value,{stream:true});let i;
+      while((i=buf.indexOf('\n'))>=0){
+        const l=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!l)continue;
+        let j;try{j=JSON.parse(l)}catch(e){continue}
+        if(j.error)throw new Error('La IA local tuvo un error: '+j.error);
+        if(j.message&&j.message.content){txt+=j.message.content;if(onTexto)onTexto(txt)}
+      }
+    }
+  }catch(e){if(e.name==='AbortError')throw new Error('La IA local se demoró demasiado. Intenta otra vez.');throw e}
+  finally{clearTimeout(tm)}
+  txt=txt.replace(/<think>[\s\S]*?<\/think>/g,'').trim();
+  if(!txt)throw new Error('La IA local no respondió. Intenta otra vez.');
+  return txt;
+}
+const MODELOS=['gemini-3.5-flash','gemini-2.5-flash','gemini-flash-latest'];
+async function llamarGemini(sistema,mensajes,maxTok){
+  const key=localStorage.getItem(CLAVE_IA);
+  const cuerpo={systemInstruction:{parts:[{text:sistema}]},
+    contents:mensajes.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]})),generationConfig:{temperature:0.5,maxOutputTokens:maxTok||2000}};
+  let ultimo='';
+  for(const mod of MODELOS){
+    let r;
+    try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+mod+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(cuerpo)})}
+    catch(e){throw new Error('No hay conexión a internet. Gemini necesita internet (el resto de la app funciona sin él).')}
+    if(r.ok){const j=await r.json();const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();if(t)return t;ultimo='La IA no respondió. Intenta preguntar de otra forma.';continue}
+    let txt='';try{txt=JSON.stringify(await r.json())}catch(e){}
+    if(r.status===404){ultimo='No encontré el modelo de IA.';continue}
+    if(r.status===400&&/API_KEY|api key/i.test(txt))throw new Error('La clave no es válida. Toca "Cambiar clave" y pégala de nuevo.');
+    if(r.status===403)throw new Error('Google rechazó la clave. Revisa que la copiaste completa (toca "Cambiar clave").');
+    if(r.status===429){ultimo='Se llenó el límite gratis por ahora. Espera un minuto e intenta otra vez.';continue}
+    if(r.status>=500){ultimo='Google está ocupado. Intenta en un momento.';continue}
+    throw new Error('Error de la IA ('+r.status+'). Intenta otra vez.');
+  }
+  throw new Error(ultimo||'No se pudo hablar con la IA.');
+}
+async function llamarIA(sistema,mensajes,onTexto,maxTok){
+  if(motor()==='local')return llamarLocal(sistema,mensajes,onTexto,maxTok);
+  if(motor()==='gemini')return llamarGemini(sistema,mensajes,maxTok);
+  throw new Error('Activa una IA primero.');
+}
+
+/* ================== asesor: pestañas ================== */
 let chat=[];try{chat=JSON.parse(localStorage.getItem(CLAVE_CHAT))||[]}catch(e){}
 const guardarChat=()=>localStorage.setItem(CLAVE_CHAT,JSON.stringify(chat.slice(-40)));
-let aseTab='plan',pensando=false;
-function abrirAsesor(){tabAsesor(aseTab);abrir('mAsesor')}
+let aseTab='plan',pensando=false,enVivo='';
+function abrirAsesor(){tabAsesor(aseTab);abrir('mAsesor');revisarLocal().then(()=>{if(document.getElementById('mAsesor').classList.contains('on'))pintarAsesor()})}
 function tabAsesor(t){aseTab=t;document.querySelectorAll('#aseTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));pintarAsesor()}
-function pintarAsesor(){
-  const B=document.getElementById('aseBox');
-  if(aseTab==='plan'){B.innerHTML=planHTML();return}
-  const key=localStorage.getItem(CLAVE_IA);
-  if(!key){B.innerHTML=`<div class="sec"><h4>${P('#c46cff')}Activa la IA (gratis, una sola vez)</h4>
-    <p>El chat usa la inteligencia artificial de Google (Gemini). Es gratis; solo necesitas una clave:</p>
+const ES_CEL=matchMedia('(pointer:coarse)').matches;
+// pantalla para activar una IA (local o Gemini)
+function activarHTML(){
+  let o=`<div class="sec"><h4>${P('var(--verde)')}IA local en tu PC (gratis, sin internet, privada)</h4>`;
+  if(LOCAL.estado==='buscando'||LOCAL.estado==='?')o+=`<p>Buscando la IA local de tu PC...</p>`;
+  else if(LOCAL.estado==='archivo')o+=`<p>La IA local funciona en la <b>versión web</b> abierta en este PC (el archivo del escritorio no puede hablar con ella).</p><button class="btn pri" onclick="irWeb()">Abrir la versión web con mis datos</button>`;
+  else if(LOCAL.estado==='sinmodelo')o+=`<p>Ollama está abierto pero no tiene ningún modelo. Abre la terminal y escribe <b>ollama pull qwen2.5:3b</b>, espera que descargue y toca Reintentar.</p><button class="btn" onclick="reintentarLocal()">Reintentar</button>`;
+  else o+=`<p>${ES_CEL?'En el celular no hay IA local: funciona en tu PC, donde está instalado Ollama. Aquí puedes usar Gemini (abajo).':'No encuentro la IA local. Haz esto:'}</p>
+    ${ES_CEL?'':`<ol class="pasos"><li>Abre <b>Ollama</b> (menú Inicio → escribe Ollama → ábrelo). Queda como un icono junto al reloj.</li><li>Si Chrome pregunta si esta página puede <b>acceder a dispositivos de tu red local</b>, toca <b>Permitir</b>.</li><li>Toca <b>Reintentar</b>.</li></ol>`}
+    <button class="btn" onclick="reintentarLocal()">Reintentar</button>`;
+  o+=`</div>`;
+  if(!localStorage.getItem(CLAVE_IA))o+=`<div class="sec"><h4>${P('#c46cff')}O usa Gemini de Google (gratis, necesita internet)</h4>
+    <p>Sirve también en el celular. Solo necesitas una clave:</p>
     <ol class="pasos"><li>Abre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></li><li>Entra con tu cuenta de Gmail.</li><li>Toca <b>Create API key</b> (Crear clave) y cópiala.</li><li>Pégala aquí abajo y toca <b>Guardar</b>.</li></ol>
     <div class="campo"><input id="iaKey" placeholder="Pega aquí tu clave (empieza por AIza...)" autocomplete="off"></div>
     <div class="pie" style="position:static;margin:12px 0 0;padding:0;border:0;background:none"><button class="btn pri" onclick="guardarKey()">Guardar</button></div>
-    <p class="nota">La clave se guarda solo en este aparato y no va en los respaldos. Cuando uses el chat, tus números se envían a Google para que la IA responda; en el plan gratis Google puede usarlos para mejorar su servicio. No escribas números de tarjeta, de cuenta ni tu cédula.</p></div>`;return}
-  const sugs=['Analiza mi situación y dame un plan','¿A cuál deuda le abono primero?','¿Cómo salgo de la mora?','¿Me conviene una compra de cartera?','¿En qué puedo recortar gastos?'];
-  B.innerHTML=`${chat.length?'':`<p class="nota" style="margin-top:0">Pregúntale lo que quieras sobre tus deudas. La IA ya conoce tus deudas, tu sueldo y tus gastos.</p>`}
-    <div class="chat" id="chatBox">${chat.map(m=>`<div class="msg ${m.r==='user'?'yo':'ia'}">${m.r==='user'?esc(m.t).replace(/\n/g,'<br>'):md(m.t)}</div>`).join('')}${pensando?'<div class="escribiendo">El asesor está escribiendo...</div>':''}</div>
+    <p class="nota">La clave se guarda solo en este aparato y no va en los respaldos. Con Gemini tus números se envían a Google; en el plan gratis Google puede usarlos para mejorar su servicio. No escribas números de tarjeta, de cuenta ni tu cédula.</p></div>`;
+  return o;
+}
+function cambiarMotorHTML(){
+  const m=motor(),key=localStorage.getItem(CLAVE_IA);let o=motorTxt();
+  if(m==='local'&&key)o+=` · <a href="#" onclick="usarMotor('gemini');return false">Usar Gemini</a>`;
+  if(m==='gemini'&&LOCAL.estado==='si')o+=` · <a href="#" onclick="usarMotor('local');return false">Usar la IA local</a>`;
+  if(m==='gemini'&&LOCAL.estado!=='si'&&!ES_CEL&&LOCAL.estado!=='buscando')o+=` · <a href="#" onclick="reintentarLocal();return false">Buscar IA local</a>`;
+  if(key)o+=` · <a href="#" onclick="borrarKey();return false">Cambiar clave de Gemini</a>`;
+  return o;
+}
+function pintarAsesor(){
+  const B=document.getElementById('aseBox');
+  if(aseTab==='plan'){B.innerHTML=planHTML();return}
+  if(aseTab==='rep'){B.innerHTML=repartoHTML();autoOpinion();return}
+  if(!motor()){B.innerHTML=activarHTML();return}
+  const sugs=['¿Cómo reparto mi sueldo este mes?','¿A cuál deuda le abono primero?','¿Cómo salgo de la mora?','¿Me conviene una compra de cartera?','¿En qué puedo recortar gastos?'];
+  B.innerHTML=`${chat.length?'':`<p class="nota" style="margin-top:0">Pregúntale lo que quieras sobre tu plata. La IA ya conoce tus deudas, tu sueldo, tus gastos y cómo se reparte tu sueldo.</p>`}
+    <div class="chat" id="chatBox">${chat.map(m=>`<div class="msg ${m.r==='user'?'yo':'ia'}">${m.r==='user'?esc(m.t).replace(/\n/g,'<br>'):md(m.t)}</div>`).join('')}${pensando?`<div class="msg ia" id="enVivo">${enVivo?md(enVivo):'<span class="escribiendo">El asesor está pensando...'+(motor()==='local'?' (la IA local tarda unos segundos)':'')+'</span>'}</div>`:''}</div>
     ${pensando?'':`<div class="sugs">${sugs.map(s=>`<button onclick="preguntar(this.textContent)">${s}</button>`).join('')}</div>`}
     <div class="escribir"><textarea id="iaTxt" placeholder="Escribe tu pregunta..." onkeydown="if(event.key==='Enter'&&!event.shiftKey&&matchMedia('(pointer:fine)').matches){event.preventDefault();preguntar()}"></textarea><button class="btn pri" onclick="preguntar()" ${pensando?'disabled':''}>Enviar</button></div>
-    <p class="nota">${chat.length?'<a href="#" onclick="nuevaCharla();return false">Nueva conversación</a> · ':''}<a href="#" onclick="borrarKey();return false">Cambiar clave</a> · La IA puede equivocarse: revisa las cifras importantes.</p>`;
+    <p class="nota">${chat.length?'<a href="#" onclick="nuevaCharla();return false">Nueva conversación</a> · ':''}${cambiarMotorHTML()}<br>La IA puede equivocarse: revisa las cifras importantes.</p>`;
   const cb=document.getElementById('chatBox');if(cb&&cb.lastElementChild)cb.lastElementChild.scrollIntoView({block:'start'});
 }
-function guardarKey(){const k=val('iaKey').trim();if(k.length<20)return alert('Esa clave no parece completa. Cópiala otra vez.');localStorage.setItem(CLAVE_IA,k);pintarAsesor()}
-function borrarKey(){if(confirm('¿Quitar la clave guardada?')){localStorage.removeItem(CLAVE_IA);pintarAsesor()}}
+function guardarKey(){const k=val('iaKey').trim();if(k.length<20)return alert('Esa clave no parece completa. Cópiala otra vez.');localStorage.setItem(CLAVE_IA,k);if(LOCAL.estado!=='si')localStorage.setItem(CLAVE_MOTOR,'gemini');pintarAsesor()}
+function borrarKey(){if(confirm('¿Quitar la clave de Gemini guardada?')){localStorage.removeItem(CLAVE_IA);pintarAsesor()}}
 function nuevaCharla(){if(confirm('¿Borrar esta conversación?')){chat=[];guardarChat();pintarAsesor()}}
 function md(s){
   const L=esc(s).split('\n');let o='',lista=null;
@@ -756,11 +999,13 @@ function contextoIA(){
   if(act.length){s+='\nCÁLCULO DE LA APP (método avalancha, mora primero y luego mayor interés): orden sugerido '+ord.map(x=>x.d.nombre).join(' > ')+'. Abono extra sugerido '+$m(extra)+' al mes. ';
     s+=plan.nunca?'Con lo que paga hoy NO termina nunca.':'Con el plan termina en '+enMeses(plan.meses)+' pagando '+$m(plan.int)+' de intereses.';
     if(!base.nunca)s+=' Solo con mínimos: '+enMeses(base.meses)+' y '+$m(base.int)+' de intereses.';}
+  if(datos.ingresos.length)s+='\n\n'+textoReparto();
   return s;
 }
 const SISTEMA=`Eres un asesor financiero profesional colombiano experto en manejo de deudas personales, presupuesto y finanzas del hogar. Hablas con una persona que no es experta: usa español sencillo y cercano, de tú, pero con la seriedad de un profesional.
 Reglas:
 - Basa todo en los DATOS REALES del usuario que vienen abajo. Usa cifras concretas en pesos colombianos ($ 1.234.567). No inventes deudas, tasas ni ingresos que no estén.
+- Las cuentas ya las hizo la app y son exactas: copia las cifras de los datos en vez de calcular de nuevo. Si necesitas una cifra que no está, dilo en vez de inventarla.
 - Si falta un dato importante (por ejemplo el sueldo), dilo y pídelo.
 - Prioriza así: 1) salir de la mora, 2) no dejar de pagar ninguna cuota mínima, 3) abonar extra a la deuda con mayor interés (avalancha), 4) fondo de emergencia, 5) ahorro.
 - Conoces el contexto colombiano: tasa de usura, centrales de riesgo (Datacrédito, TransUnion), derecho a abonar a capital y pagar anticipado sin multa, compra de cartera, refinanciación, acuerdos de pago, cuota de manejo, avances con tarjeta, Nequi, gota a gota (desaconséjalo siempre).
@@ -768,34 +1013,65 @@ Reglas:
 - Si la situación es grave (gasta más de lo que gana, o cuotas mayores al 50 % del ingreso), dilo con claridad y sin juzgar, y propón un plan realista.
 - No prometas resultados, no recomiendes inversiones riesgosas ni apuestas como forma de pagar deudas. No pidas datos personales sensibles.
 - Escribe en texto simple: puedes usar **negritas** y listas con guiones o números, sin tablas.`;
-const MODELOS=['gemini-3.5-flash','gemini-2.5-flash','gemini-flash-latest'];
-async function llamarIA(){
-  const key=localStorage.getItem(CLAVE_IA);
-  const cuerpo={systemInstruction:{parts:[{text:SISTEMA+'\n\nDATOS DEL USUARIO (actualizados ahora):\n'+contextoIA()}]},
-    contents:chat.slice(-16).map(m=>({role:m.r,parts:[{text:m.t}]})),generationConfig:{temperature:0.5,maxOutputTokens:2000}};
-  let ultimo='';
-  for(const mod of MODELOS){
-    let r;
-    try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+mod+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(cuerpo)})}
-    catch(e){throw new Error('No hay conexión a internet. La IA necesita internet (el resto de la app funciona sin él).')}
-    if(r.ok){const j=await r.json();const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();if(t)return t;ultimo='La IA no respondió. Intenta preguntar de otra forma.';continue}
-    let txt='';try{txt=JSON.stringify(await r.json())}catch(e){}
-    if(r.status===404){ultimo='No encontré el modelo de IA.';continue}
-    if(r.status===400&&/API_KEY|api key/i.test(txt))throw new Error('La clave no es válida. Toca "Cambiar clave" y pégala de nuevo.');
-    if(r.status===403)throw new Error('Google rechazó la clave. Revisa que la copiaste completa (toca "Cambiar clave").');
-    if(r.status===429){ultimo='Se llenó el límite gratis por ahora. Espera un minuto e intenta otra vez.';continue}
-    if(r.status>=500){ultimo='Google está ocupado. Intenta en un momento.';continue}
-    throw new Error('Error de la IA ('+r.status+'). Intenta otra vez.');
-  }
-  throw new Error(ultimo||'No se pudo hablar con la IA.');
-}
 async function preguntar(t){
   if(pensando)return;
   const q=(t||val('iaTxt')||'').trim();if(!q)return;
-  chat.push({r:'user',t:q});guardarChat();pensando=true;pintarAsesor();
-  try{const a=await llamarIA();chat.push({r:'model',t:a})}
-  catch(e){chat.pop();pensando=false;pintarAsesor();val('iaTxt',q);alert(e.message);return}
-  pensando=false;guardarChat();pintarAsesor();
+  chat.push({r:'user',t:q});guardarChat();pensando=true;enVivo='';pintarAsesor();
+  const sis=SISTEMA+'\n\nDATOS DEL USUARIO (actualizados ahora):\n'+contextoIA();
+  const msgs=chat.slice(motor()==='local'?-8:-16).map(m=>({role:m.r==='user'?'user':'assistant',content:m.t}));
+  try{
+    const a=await llamarIA(sis,msgs,txt=>{enVivo=txt;const el=document.getElementById('enVivo');if(el)el.innerHTML=md(txt)});
+    chat.push({r:'model',t:a});
+  }catch(e){chat.pop();pensando=false;enVivo='';pintarAsesor();if(aseTab==='chat')val('iaTxt',q);alert(e.message);return}
+  pensando=false;enVivo='';guardarChat();if(aseTab==='chat')pintarAsesor();
+}
+
+/* ================== opinión del administrador (IA) sobre el reparto ================== */
+// Se guarda con una "firma" de los datos: si cambias deudas, sueldo o gastos, la IA vuelve a opinar sola.
+let opinando=false,opiVivo='',opiError='';
+function firmaDatos(){const s=JSON.stringify([datos.deudas,datos.ingresos,datos.gastos,hoy().slice(0,7)]);let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)}
+function leerOpi(){try{return JSON.parse(localStorage.getItem(CLAVE_OPI))||null}catch(e){return null}}
+const SISTEMA_OPI=`Eres el administrador de dinero personal de un colombiano: un asesor financiero experto, cercano y directo. La app ya calculó cómo repartir su sueldo con cifras EXACTAS. Tu trabajo es opinar sobre ese reparto y decirle qué hacer.
+Reglas:
+- NO recalcules ni cambies las cifras: copia las que vienen en los datos. No inventes ingresos, deudas ni tasas.
+- Responde en español de Colombia, de tú, con 4 a 6 puntos cortos con guion y **negritas** en lo importante. Máximo 170 palabras. Sin tablas ni títulos, y sin poner etiquetas al inicio de cada punto: escribe frases naturales.
+- El sobre más alto se mide contra la regla 50/30/20 que viene en los datos (necesidades máximo 50 %, gustos máximo 30 %).
+- Cubre: 1) cómo ves su situación en una frase, 2) el sobre o gasto que está más alto y cuánto bajarlo, 3) a qué deuda va el abono extra y por qué, 4) qué hacer el próximo día de pago (quincena o mes), 5) un consejo práctico colombiano (abono a capital, no usar avances, no gota a gota, fondo de emergencias en un bolsillo aparte).
+- Si gasta más de lo que gana, dilo claro y sin juzgar, y prioriza cómo cerrar ese hueco.`;
+function opinionHTML(){
+  const o=leerOpi(),vieja=o&&o.firma!==firmaDatos();
+  let h=`<h4>${P('#c46cff')}Opinión de tu administrador (IA)</h4>`;
+  if(opinando)return h+`<div class="cuerpo">${opiVivo?md(opiVivo):'<p class="escribiendo">Revisando tu reparto...'+(motor()==='local'?' La IA local de tu PC tarda entre 20 y 60 segundos.':'')+'</p>'}</div><p class="nota">${motorTxt()}</p>`;
+  if(!motor()){
+    if(LOCAL.estado==='buscando'||LOCAL.estado==='?')return h+`<p class="nota">Buscando la IA local de tu PC...</p>`;
+    return h+`<p>Activa una IA y te dará su opinión sobre este reparto cada vez que cambien tus datos.</p><button class="btn" onclick="tabAsesor('chat')">Activar la IA</button>`;
+  }
+  if(opiError)h+=`<p style="color:var(--rojo)">${esc(opiError)}</p>`;
+  if(o){
+    h+=`<div class="cuerpo">${md(o.texto)}</div>`;
+    h+=`<p class="nota">${vieja?'<b style="color:var(--ambar)">Tus datos cambiaron desde esta opinión.</b> ':''}Opinión del ${esc(o.fecha)}${o.modelo?' · '+esc(o.modelo):''}. La IA puede equivocarse: las cifras exactas son las de arriba.</p>`;
+  }else if(!opiError)h+=`<p>Pídele a la IA que revise tu reparto y te diga qué mejorar.</p>`;
+  h+=`<button class="btn chico" onclick="pedirOpinion()">${o?'Pedir una opinión nueva':'Pedir opinión'}</button> <p class="nota">${cambiarMotorHTML()}</p>`;
+  return h;
+}
+function pintarOpi(){const b=document.getElementById('opiBox');if(b)b.innerHTML=opinionHTML()}
+// la IA va organizando sola: al abrir el reparto, si los datos cambiaron, pide una opinión nueva
+function autoOpinion(){
+  if(opinando||opiError||!datos.ingresos.length||!motor())return;
+  const o=leerOpi();
+  if(o&&o.firma===firmaDatos())return;
+  if(motor()==='gemini'&&o)return; // con Gemini (límite gratis) solo cuando la pidan, salvo la primera vez
+  pedirOpinion();
+}
+async function pedirOpinion(){
+  if(opinando||!motor())return;
+  opinando=true;opiVivo='';opiError='';pintarOpi();
+  const firma=firmaDatos(),quien=motor()==='local'?LOCAL.modelo:'Gemini';
+  try{
+    const t=await llamarIA(SISTEMA_OPI,[{role:'user',content:'DATOS DEL USUARIO:\n'+contextoIA()+'\n\nDame tu opinión sobre cómo repartir mi sueldo.'}],x=>{opiVivo=x;const b=document.querySelector('#opiBox .cuerpo');if(b)b.innerHTML=md(x)},500);
+    localStorage.setItem(CLAVE_OPI,JSON.stringify({firma,texto:t,fecha:fFecha(hoy()),modelo:quien}));
+  }catch(e){opiError=e.message}
+  opinando=false;opiVivo='';pintarOpi();
 }
 
 /* ================== cuenta: guardar en la nube (Firebase, gratis) ================== */
