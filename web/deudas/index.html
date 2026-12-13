@@ -157,6 +157,26 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .opi .cuerpo p{margin:0 0 8px}.opi .cuerpo ul,.opi .cuerpo ol{margin:4px 0 8px;padding-left:20px}
 .motor{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut)}
 .motor i{width:8px;height:8px;border-radius:50%;display:inline-block}
+/* kakeibo */
+.acc2{grid-template-columns:repeat(3,1fr)}
+.grande.kk{background:linear-gradient(135deg,#2a1a16,#1d1a2c);border-color:#5a3a2c}
+.mesnav{display:flex;align-items:center;justify-content:center;gap:10px;margin:-4px 0 12px}
+.mesnav b{min-width:150px;text-align:center;font-size:16px;text-transform:capitalize}
+.mesnav .btn{padding:6px 10px}
+.pilares{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 4px}
+.pilar{border:1px solid var(--line);background:#0f1626;border-radius:11px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--mut)}
+.pilar svg{width:22px;height:22px}
+.pilar.on{color:var(--txt);font-weight:600}
+.semana{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.semana .cab{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;background:var(--panel2);font-size:13.5px}
+.semana .cab span{color:var(--mut)}
+.kpil{display:grid;grid-template-columns:120px 1fr 110px;gap:8px;align-items:center;font-size:13.5px;margin:8px 0}
+.kpil .medidor{margin:0}.kpil em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.preg{margin-bottom:12px}.preg label{font-weight:600;display:block;margin-bottom:4px}
+.preg .resp{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.preg textarea{width:100%;min-height:70px;background:#0f1626;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+@media (max-width:900px){.acc2{grid-template-columns:1fr 1fr}.acc2 .kk{grid-column:1/-1}}
+@media (max-width:640px){.pilares{grid-template-columns:1fr 1fr}.kpil{grid-template-columns:96px 1fr 92px}.preg textarea{font-size:16px}}
 @media (max-width:640px){.quin{grid-template-columns:1fr}.regla{grid-template-columns:92px 1fr 62px}}
 a{color:#7fb0ff}
 @media (max-width:640px){
@@ -200,6 +220,7 @@ a{color:#7fb0ff}
   <div class="acc2">
     <button class="grande" onclick="abrirPlata()"><div class="ico" style="background:#133524;color:#2fbf71"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></div><div><b>Mi sueldo y gastos</b><span id="subPlata">Anota lo que ganas y lo que gastas</span></div></button>
     <button class="grande ia" onclick="abrirAsesor()"><div class="ico" style="background:#2f1b45;color:#c46cff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8z"/></svg></div><div><b>Asesor experto</b><span>Tu plan, cómo repartir tu sueldo y chat con IA</span></div></button>
+    <button class="grande kk" onclick="abrirKakeibo()"><div class="ico" style="background:#3d2218;color:#ff9b6b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M9 7h7M9 11h5"/></svg></div><div><b>Mi Kakeibo</b><span id="subKk">El cuaderno japonés para controlar tus gastos</span></div></button>
   </div>
   <div class="alertas" id="alertas"></div>
   <h2>Tus deudas</h2>
@@ -229,6 +250,14 @@ a{color:#7fb0ff}
     </div>
     <div class="pie"><button class="btn pri" onclick="agregarPlata()" id="bpAgregar">Agregar</button></div>
   </div>
+</div></div>
+
+<!-- Modal: kakeibo -->
+<div class="fondo" id="mKakeibo"><div class="modal ancho">
+  <h3><div class="ico" style="background:#3d2218;color:#ff9b6b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M9 7h7M9 11h5"/></svg></div>Mi Kakeibo<button class="x" onclick="cerrar('mKakeibo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></h3>
+  <div class="mesnav"><button class="btn" onclick="kkMover(-1)" title="Mes anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><b id="kkMes"></b><button class="btn" onclick="kkMover(1)" title="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  <div class="tabs" id="kkTabs"><button data-t="mes" onclick="tabKk('mes')">Mi mes</button><button data-t="anotar" onclick="tabKk('anotar')">Anotar gastos</button><button data-t="cierre" onclick="tabKk('cierre')">Cierre del mes</button></div>
+  <div id="kkBox"></div>
 </div></div>
 
 <!-- Modal: cuenta -->
@@ -309,7 +338,8 @@ const tasaMensual=(t,tipo)=>tipo==='MV'?t/100:Math.pow(1+t/100,1/12)-1;
 /* ================== datos ================== */
 let datos={deudas:[]};
 try{const g=JSON.parse(localStorage.getItem(CLAVE));if(g&&Array.isArray(g.deudas))datos=g}catch(e){}
-function normalizar(){datos.ingresos=Array.isArray(datos.ingresos)?datos.ingresos:[];datos.gastos=Array.isArray(datos.gastos)?datos.gastos:[]}
+function normalizar(){datos.ingresos=Array.isArray(datos.ingresos)?datos.ingresos:[];datos.gastos=Array.isArray(datos.gastos)?datos.gastos:[];
+  const k=datos.kakeibo&&typeof datos.kakeibo==='object'?datos.kakeibo:{};datos.kakeibo={gastos:Array.isArray(k.gastos)?k.gastos:[],borrados:Array.isArray(k.borrados)?k.borrados:[],meses:k.meses&&typeof k.meses==='object'?k.meses:{}}}
 normalizar();
 const guardar=()=>{datos.mod=Date.now();localStorage.setItem(CLAVE,JSON.stringify(datos));programarSubida()};
 
@@ -415,7 +445,7 @@ function proyeccion(d,c){
 function pintar(){
   const HOY=hoy();
   const cs=datos.deudas.map(d=>({d,c:calcular(d,HOY)}));
-  subPlata(cs);
+  subPlata(cs);subKk(cs);
   const activas=cs.filter(x=>!x.c.pagada);
   const total=activas.reduce((s,x)=>s+x.c.saldo,0);
   const vencido=activas.reduce((s,x)=>s+x.c.venc,0);
@@ -636,6 +666,163 @@ function agregarPlata(){
 function quitarPlata(id){
   if(!confirm('¿Quitar este '+(platTab==='ing'?'ingreso':'gasto')+'?'))return;
   datos.ingresos=datos.ingresos.filter(x=>x.id!==id);datos.gastos=datos.gastos.filter(x=>x.id!==id);guardar();pintarPlata();pintar();
+}
+
+/* ================== kakeibo ==================
+   El método japonés: al empezar el mes miras lo que recibes, restas lo fijo y
+   lo que quieres ahorrar; lo que queda es lo que puedes gastar. Cada gasto se
+   anota en uno de 4 pilares, se mira semana por semana y al final del mes se
+   responden las 4 preguntas. */
+const PILARES={
+  nec:{n:'Necesidades',d:'Mercado, transporte, droguería, aseo',c:'#2fbf71',svg:'<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>'},
+  gus:{n:'Gustos',d:'Salidas, domicilios, ropa, caprichos',c:'#f2b33d',svg:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'},
+  cul:{n:'Cultura',d:'Libros, cursos, cine, música',c:'#4f8cff',svg:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>'},
+  ext:{n:'Imprevistos',d:'Arreglos, regalos, lo que no esperabas',c:'#ff6b7a',svg:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'}
+};
+const pilIco=(k,t)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${t?` style="width:${t}px;height:${t}px;color:${PILARES[k].c};flex:none"`:''}>${PILARES[k].svg}</svg>`;
+const FIJOS=/Arriendo|Servicios|Celular|Suscripciones|Estudio/;
+const NOMMES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const diasDelMes=ym=>new Date(Date.UTC(+ym.slice(0,4),+ym.slice(5,7),0)).getUTCDate();
+let kkMes=hoy().slice(0,7),kkTab='mes',kkPil='nec';
+const kkM=ym=>datos.kakeibo.meses[ym]||{};
+function kkCalc(ym,cs){
+  ym=ym||kkMes;const t=totalesPlata(cs),m=kkM(ym);
+  const fijosL=datos.gastos.filter(x=>FIJOS.test(x.cat||''));
+  const fijos=fijosL.reduce((s,x)=>s+alMes(x),0);
+  const ing=m.ing!=null?m.ing:t.ing, meta=m.meta||0, cuotas=t.cuotas;
+  const disp=ing-fijos-cuotas-meta;
+  const gs=datos.kakeibo.gastos.filter(g=>g.fecha.slice(0,7)===ym).sort((a,b)=>a.fecha<b.fecha?1:a.fecha>b.fecha?-1:0);
+  const por={nec:0,gus:0,cul:0,ext:0};gs.forEach(g=>por[g.pilar]=(por[g.pilar]||0)+g.valor);
+  const gastado=gs.reduce((s,g)=>s+g.valor,0);
+  const dm=diasDelMes(ym),H=hoy(),actual=H.slice(0,7)===ym;
+  const diasRest=actual?dm-Number(H.slice(8))+1:(ym>H.slice(0,7)?dm:0);
+  return {m,ing,meta,fijos,fijosL,cuotas,disp,gs,por,gastado,queda:disp-gastado,dm,diasRest,actual,ingAuto:t.ing,tieneIng:datos.ingresos.length>0||m.ing!=null};
+}
+function semanasDe(ym){const dm=diasDelMes(ym),r=[];for(let a=1;a<=dm;a+=7)r.push([a,Math.min(a+6,dm)]);return r}
+function subKk(cs){
+  const el=document.getElementById('subKk');if(!el)return;
+  const K=kkCalc(hoy().slice(0,7),cs);
+  if(!K.gs.length&&!K.m.meta){el.textContent='El cuaderno japonés para controlar tus gastos';el.style.color='';return}
+  if(!K.tieneIng){el.textContent='Llevas '+$m(K.gastado)+' gastados este mes';el.style.color='';return}
+  el.textContent=K.queda>=0?'Te quedan '+$m(K.queda)+' para gastar este mes':'Te pasaste '+$m(-K.queda)+' este mes';
+  el.style.color=K.queda>=0?'var(--verde)':'var(--rojo)';
+}
+function abrirKakeibo(){kkMes=hoy().slice(0,7);tabKk(kkTab);abrir('mKakeibo')}
+function kkMover(n){kkMes=sumarMeses(kkMes+'-01',n,1).slice(0,7);pintarKk()}
+function tabKk(t){kkTab=t;document.querySelectorAll('#kkTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));pintarKk()}
+function pintarKk(){
+  document.getElementById('kkMes').textContent=NOMMES[+kkMes.slice(5)-1]+' '+kkMes.slice(0,4);
+  const K=kkCalc(kkMes);
+  document.getElementById('kkBox').innerHTML=kkTab==='mes'?kkMesHTML(K):kkTab==='anotar'?kkAnotarHTML(K):kkCierreHTML(K);
+  if(kkTab==='anotar'){const f=document.getElementById('kFecha');if(f&&!f.value)f.value=K.actual?hoy():kkMes+'-01'}
+}
+function kkPilaresHTML(K){
+  return Object.keys(PILARES).map(k=>{const p=PILARES[k],v=K.por[k]||0,pct=K.gastado>0?v/K.gastado*100:0;
+    return `<div class="kpil"><span style="display:flex;gap:6px;align-items:center">${pilIco(k,16)}${p.n}</span><div class="medidor"><i style="width:${pct.toFixed(1)}%;background:${p.c}"></i></div><em>${$m(v)}</em></div>`}).join('');
+}
+function kkMesHTML(K){
+  let o='';
+  o+=`<div class="sec"><h4>${P('#ff9b6b')}1. Antes de empezar el mes</h4>
+    <div class="campos">
+      <div class="campo"><label>¿Cuánto recibes este mes?</label><input id="kIng" inputmode="numeric" placeholder="$ 0" value="${pesos(Math.round(K.ing))}" oninput="fmtInput(this)" onchange="kkGuardarMes()"><span class="ay">${K.m.ing!=null?'Lo cambiaste para este mes. <a href="#" onclick="kkIngAuto();return false">Usar mi sueldo anotado ('+$m(K.ingAuto)+')</a>':datos.ingresos.length?'Sale de tu sueldo anotado. Si este mes recibes distinto, cámbialo':'Anota tu sueldo aquí o en "Mi sueldo y gastos"'}</span></div>
+      <div class="campo"><label>¿Cuánto quieres ahorrar?</label><input id="kMeta" inputmode="numeric" placeholder="$ 0" value="${pesos(K.meta)}" oninput="fmtInput(this)" onchange="kkGuardarMes()"><span class="ay">Sepáralo apenas te paguen, antes de gastar. Con deudas, aunque sea poco: es tu colchón para no volver a endeudarte</span></div>
+    </div></div>`;
+  o+=`<div class="sec"><h4>${P('var(--azul)')}2. Lo que ya está comprometido</h4>
+    <div class="item" style="padding:6px 0"><div class="q"><b>Gastos fijos</b><span>${K.fijosL.length?K.fijosL.map(x=>esc(x.nombre)).join(', '):'Arriendo, servicios, celular... agrégalos en "Mi sueldo y gastos"'}</span></div><div class="w">${$m(K.fijos)}</div></div>
+    <div class="item" style="padding:6px 0;border:0"><div class="q"><b>Cuotas de tus deudas</b><span>Lo mínimo que pagas al mes</span></div><div class="w">${$m(K.cuotas)}</div></div>
+    <button class="btn chico" onclick="abrirPlata()">Editar sueldo y gastos fijos</button></div>`;
+  if(!K.tieneIng)return o+`<div class="sec"><h4>${P('var(--ambar)')}Falta tu sueldo</h4><p>Escribe arriba cuánto recibes este mes para saber cuánto puedes gastar.</p></div>`;
+  const sem=K.disp*7/K.dm, pct=K.disp>0?Math.min(100,K.gastado/K.disp*100):100;
+  o+=`<div class="totales">
+    <div class="tile"><div class="et">Puedes gastar este mes</div><div class="v" style="color:${K.disp>=0?'var(--verde)':'var(--rojo)'}">${$m(K.disp)}</div></div>
+    <div class="tile"><div class="et">Por semana</div><div class="v">${$m(Math.max(0,sem))}</div></div>
+    <div class="tile"><div class="et">Ya gastaste</div><div class="v">${$m(K.gastado)}</div></div>
+    <div class="tile"><div class="et">${K.queda>=0?'Te queda':'Te pasaste'}</div><div class="v" style="color:${K.queda>=0?'var(--verde)':'var(--rojo)'}">${$m(Math.abs(K.queda))}</div></div></div>`;
+  if(K.disp<0)o+=`<div class="alerta r" style="margin-bottom:12px"><div>Lo fijo, las cuotas y el ahorro suman más de lo que recibes. Baja la meta de ahorro o revisa tus gastos fijos con el <b>Asesor experto</b>.</div></div>`;
+  o+=`<div class="sec"><h4>${P('#ff9b6b')}3. Cómo vas</h4>
+    <div class="medidor"><i style="width:${pct.toFixed(1)}%;background:${pct>=100?'var(--rojo)':pct>=80?'var(--ambar)':'var(--verde)'}"></i></div>
+    <p class="nota" style="margin-top:2px">Has usado el ${Math.round(K.disp>0?K.gastado/K.disp*100:0)} % de lo que puedes gastar${K.actual&&K.diasRest>0&&K.queda>0?'. Para llegar a fin de mes: máximo <b style="color:var(--txt)">'+$m(K.queda/K.diasRest)+' al día</b> ('+K.diasRest+' días)':''}.</p>
+    ${kkPilaresHTML(K)}
+    <button class="btn pri" style="margin-top:8px" onclick="tabKk('anotar')">Anotar un gasto</button></div>`;
+  return o;
+}
+function kkIngAuto(){const m=datos.kakeibo.meses[kkMes]||{};delete m.ing;datos.kakeibo.meses[kkMes]=m;guardar();pintarKk();pintar()}
+function kkGuardarMes(){
+  const m=datos.kakeibo.meses[kkMes]||{};
+  const i=num(val('kIng'));if(i!==Math.round(totalesPlata().ing))m.ing=i;else delete m.ing;
+  m.meta=num(val('kMeta'));
+  datos.kakeibo.meses[kkMes]=m;guardar();pintarKk();pintar();
+}
+function kkAnotarHTML(K){
+  let o=`<div class="agregar" style="margin-bottom:14px">
+    <div class="campo" style="margin-bottom:10px"><label>¿En qué pilar va?</label><div class="pilares">${Object.keys(PILARES).map(k=>`<button class="pilar ${kkPil===k?'on':''}" style="${kkPil===k?'border-color:'+PILARES[k].c+';background:'+PILARES[k].c+'22':''}" data-p="${k}" onclick="kkElegir('${k}')"><span style="color:${PILARES[k].c}">${pilIco(k)}</span>${PILARES[k].n}</button>`).join('')}</div><span class="ay" id="kPilAy">${PILARES[kkPil].d}</span></div>
+    <div class="campos">
+      <div class="campo"><label>¿En qué?</label><input id="kNota" placeholder="Ej: mercado D1, bus, almuerzo"></div>
+      <div class="campo"><label>Valor</label><input id="kVal" inputmode="numeric" placeholder="$ 0" oninput="fmtInput(this)"></div>
+      <div class="campo"><label>Fecha</label><input id="kFecha" type="date"></div>
+    </div>
+    <div class="pie"><button class="btn pri" onclick="kkAnotar()">Anotar gasto</button></div>
+  </div>
+  <p class="nota" style="margin:-4px 0 14px">Antes de comprar algo que no es necesidad, pregúntate: ¿lo necesito o solo lo quiero? ¿Lo voy a usar? ¿Me alcanza sin tocar el ahorro ni las cuotas? Si dudas, espera un día.</p>`;
+  const sem=semanasDe(kkMes).reverse();
+  const tope=K.tieneIng?K.disp/K.dm:null;
+  o+=sem.map(([a,b],n)=>{
+    const gs=K.gs.filter(g=>{const d=+g.fecha.slice(8);return d>=a&&d<=b});
+    if(!gs.length&&K.actual&&a>+hoy().slice(8))return '';
+    const tot=gs.reduce((s,g)=>s+g.valor,0),lim=tope!=null?tope*(b-a+1):null;
+    return `<div class="semana"><div class="cab"><b>Semana ${sem.length-n} <span style="font-weight:400">· ${a} al ${b} de ${NOMMES[+kkMes.slice(5)-1]}</span></b><b style="color:${lim!=null&&tot>lim?'var(--rojo)':'inherit'}">${$m(tot)}${lim!=null&&lim>0?' <span style="font-weight:400">de '+$m(lim)+'</span>':''}</b></div>
+      ${gs.length?gs.map(g=>`<div class="item">${pilIco(g.pilar,20)}<div class="q"><b>${esc(g.nota||PILARES[g.pilar]?.n||'Gasto')}</b><span>${fFecha(g.fecha)} · ${PILARES[g.pilar]?.n||''}</span></div><div class="w">${$m(g.valor)}</div><button class="borrar" title="Borrar" onclick="kkBorrar('${g.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join(''):'<div class="item"><div class="q" style="color:var(--mut)">Sin gastos anotados</div></div>'}
+    </div>`}).join('');
+  return o;
+}
+function kkElegir(k){kkPil=k;document.querySelectorAll('.pilar').forEach(b=>{const on=b.dataset.p===k;b.classList.toggle('on',on);b.style.borderColor=on?PILARES[k].c:'';b.style.background=on?PILARES[k].c+'22':''});document.getElementById('kPilAy').textContent=PILARES[k].d}
+function kkAnotar(){
+  const v=num(val('kVal')),f=val('kFecha'),nota=val('kNota').trim();
+  if(!v)return alert('Escribe el valor.');if(!f)return alert('Escoge la fecha.');
+  datos.kakeibo.gastos.push({id:uid(),fecha:f,valor:v,pilar:kkPil,nota});guardar();
+  kkMes=f.slice(0,7);pintarKk();pintar();
+  const n=document.getElementById('kNota');if(n)n.focus();
+}
+function kkBorrar(id){
+  if(!confirm('¿Borrar este gasto?'))return;
+  datos.kakeibo.gastos=datos.kakeibo.gastos.filter(g=>g.id!==id);datos.kakeibo.borrados.push(id);guardar();pintarKk();pintar();
+}
+function kkCierreHTML(K){
+  if(!K.tieneIng)return `<div class="sec"><h4>${P('var(--ambar)')}Primero planea el mes</h4><p>En <b>Mi mes</b> escribe cuánto recibes y cuánto quieres ahorrar.</p><button class="btn pri" onclick="tabKk('mes')">Ir a Mi mes</button></div>`;
+  const gastoTotal=K.fijos+K.cuotas+K.gastado, ahorro=K.ing-gastoTotal;
+  const tips=[];
+  if(K.gastado>0){
+    if(K.por.gus/K.gastado>0.3)tips.push('Los <b>gustos</b> se llevaron el '+Math.round(K.por.gus/K.gastado*100)+' % de lo que gastaste. Ponte un tope por semana para gustos.');
+    if(K.por.ext/K.gastado>0.2)tips.push('Tuviste muchos <b>imprevistos</b> ('+$m(K.por.ext)+'). Guarda un poco cada mes para ellos y ya no te tomarán por sorpresa.');
+    if(K.por.cul===0)tips.push('No anotaste nada en <b>cultura</b>. Aprender algo (aunque sea gratis) es lo que más ayuda a ganar más a futuro.');
+  }
+  if(K.queda<0)tips.push('Te pasaste '+$m(-K.queda)+' de lo que podías gastar. Mira en <b>Anotar gastos</b> qué semana se disparó.');
+  if(K.meta>0&&ahorro>=K.meta)tips.push('Cumpliste tu meta de ahorro. Si tienes deudas con interés alto, abona lo que te sobró a la primera de la lista.');
+  if(K.meta===0)tips.push('El próximo mes ponte una meta de ahorro, aunque sea pequeña.');
+  const R=(t,v,s,c)=>`<div class="preg"><label>${t}</label><div class="resp" style="${c?'color:'+c:''}">${v}</div>${s?`<div class="nota" style="margin:2px 0 0">${s}</div>`:''}</div>`;
+  let o=`<div class="sec">
+    ${R('1. ¿Cuánto dinero tenías?',$m(K.ing),'')}
+    ${R('2. ¿Cuánto querías ahorrar?',$m(K.meta),'')}
+    ${R('3. ¿Cuánto gastaste?',$m(gastoTotal),'Fijos '+$m(K.fijos)+' · cuotas '+$m(K.cuotas)+' · día a día '+$m(K.gastado))}
+    ${kkPilaresHTML(K)}
+    ${R('¿Cuánto ahorraste de verdad?',$m(ahorro),K.meta?(ahorro>=K.meta?'Cumpliste tu meta':'Te faltaron '+$m(K.meta-ahorro)+' para la meta'):'',ahorro>=K.meta&&ahorro>=0?'var(--verde)':'var(--rojo)')}
+  </div>`;
+  if(tips.length)o+=`<div class="sec"><h4>${P('#c46cff')}Lo que dicen tus números</h4><ul>${tips.map(t=>'<li>'+t+'</li>').join('')}</ul></div>`;
+  o+=`<div class="sec">
+    <div class="preg"><label>4. ¿Cómo puedes mejorar el próximo mes?</label><textarea id="kMej" placeholder="Ej: llevar almuerzo 3 días, cancelar una suscripción...">${esc(K.m.mejorar||'')}</textarea></div>
+    <div class="preg"><label>¿Qué compra no valió la pena?</label><textarea id="kVal2" placeholder="Ej: el domicilio del viernes">${esc(K.m.valio||'')}</textarea></div>
+    <button class="btn pri" onclick="kkGuardarCierre()">Guardar mi cierre</button></div>`;
+  return o;
+}
+function kkGuardarCierre(){
+  const m=datos.kakeibo.meses[kkMes]||{};m.mejorar=val('kMej').trim();m.valio=val('kVal2').trim();
+  datos.kakeibo.meses[kkMes]=m;guardar();alert('Cierre guardado.');
+}
+function textoKk(){
+  const K=kkCalc(hoy().slice(0,7));
+  if(!K.gs.length&&!K.m.meta)return 'KAKEIBO (registro de gastos del día a día): todavía no ha anotado gastos este mes.';
+  const prev=kkM(sumarMeses(hoy().slice(0,7)+'-01',-1,1).slice(0,7));
+  return 'KAKEIBO DE ESTE MES (método japonés): recibe '+$m(K.ing)+'; gastos fijos '+$m(K.fijos)+'; cuotas '+$m(K.cuotas)+'; meta de ahorro '+$m(K.meta)+'; puede gastar '+$m(K.disp)+' en el mes. Lleva gastado '+$m(K.gastado)+' (necesidades '+$m(K.por.nec)+', gustos '+$m(K.por.gus)+', cultura '+$m(K.por.cul)+', imprevistos '+$m(K.por.ext)+'); '+(K.queda>=0?'le quedan '+$m(K.queda):'se pasó '+$m(-K.queda))+(K.actual?' con '+K.diasRest+' días por delante':'')+'.'+(prev.mejorar?' Lo que se propuso mejorar el mes pasado: "'+prev.mejorar+'".':'');
 }
 
 /* ================== asesor: plan calculado ================== */
@@ -1000,6 +1187,7 @@ function contextoIA(){
     s+=plan.nunca?'Con lo que paga hoy NO termina nunca.':'Con el plan termina en '+enMeses(plan.meses)+' pagando '+$m(plan.int)+' de intereses.';
     if(!base.nunca)s+=' Solo con mínimos: '+enMeses(base.meses)+' y '+$m(base.int)+' de intereses.';}
   if(datos.ingresos.length)s+='\n\n'+textoReparto();
+  s+='\n\n'+textoKk();
   return s;
 }
 const SISTEMA=`Eres un asesor financiero profesional colombiano experto en manejo de deudas personales, presupuesto y finanzas del hogar. Hablas con una persona que no es experta: usa español sencillo y cercano, de tú, pero con la seriedad de un profesional.
@@ -1096,7 +1284,7 @@ function fbCargar(){
   })().catch(e=>{fbProm=null;throw e});
   return fbProm;
 }
-const vacio=x=>!x.deudas.length&&!(x.ingresos||[]).length&&!(x.gastos||[]).length;
+const vacio=x=>!x.deudas.length&&!(x.ingresos||[]).length&&!(x.gastos||[]).length&&!((x.kakeibo||{}).gastos||[]).length;
 // junta dos copias sin perder nada: deudas, ingresos, gastos y abonos se unen por su id
 function unir(a,b){
   const r=JSON.parse(JSON.stringify(a));
@@ -1108,6 +1296,12 @@ function unir(a,b){
       if(k==='deudas')for(const m of (x.movs||[]))if(!y.movs.some(n=>n.id===m.id))y.movs.push(m);
     }
   }
+  // kakeibo: gastos por id (respetando los borrados) y planes de cada mes
+  const ka=r.kakeibo||{},kb=b.kakeibo||{};
+  const borr=[...new Set([...(ka.borrados||[]),...(kb.borrados||[])])];
+  const gs=[...(ka.gastos||[])];for(const g of (kb.gastos||[]))if(!gs.some(z=>z.id===g.id))gs.push(g);
+  const ms=Object.assign({},kb.meses||{});for(const m in (ka.meses||{}))ms[m]=Object.assign({},ms[m]||{},ka.meses[m]);
+  r.kakeibo={gastos:gs.filter(g=>!borr.includes(g.id)),borrados:borr,meses:ms};
   return r;
 }
 const docNube=()=>FB.db.collection('deudas').doc(USUARIO.uid);
@@ -1155,6 +1349,7 @@ function refrescarTodo(){
   if(document.getElementById('mDet').classList.contains('on')&&datos.deudas.some(x=>x.id===detId))verDetalle(detId);
   else if(document.getElementById('mDet').classList.contains('on'))cerrar('mDet');
   if(document.getElementById('mPlata').classList.contains('on'))pintarPlata();
+  if(document.getElementById('mKakeibo').classList.contains('on')&&kkTab!=='cierre')pintarKk();
   if(document.getElementById('mAsesor').classList.contains('on')&&aseTab==='plan')pintarAsesor();
 }
 async function entrarGoogle(){
