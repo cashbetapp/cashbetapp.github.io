@@ -2719,7 +2719,10 @@ function importar(inp){
 }
 
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-if(location.protocol.startsWith('http')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(location.protocol.startsWith('http')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+// cuando llega una versión nueva de la app, recarga una sola vez para mostrarla
+if(location.protocol.startsWith('http')&&'serviceWorker' in navigator){const habia=!!navigator.serviceWorker.controller;let recargo=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!habia||recargo)return;recargo=true;location.reload()})}
 pintar();pintarCuenta();irVista(localStorage.getItem('misdeudas_vista')||'mov');
 try{if(localStorage.getItem(CLAVE_DIAG)||(!datos.perfil?.hecho&&vacio(datos)))abrirDiag()}catch(e){console.error(e)}
 if(ES_WEB){recibirImportacion();
