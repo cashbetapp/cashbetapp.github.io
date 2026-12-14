@@ -73,6 +73,10 @@ const PAL=[[/mercad|d1|ara|exito|éxito|olimpica|olímpica|jumbo|carulla|tienda|
 let T='gasto',cat='Comida y mercado',catMano=false,ing='Sueldo',deudas=[],deuda='',ultimo=null;
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=s=>+String(s).replace(/\D/g,'')||0,pesos=n=>'$ '+Math.round(n).toLocaleString('es-CO');
+let _ac=null;function nota(f,ini,dur,vol,tipo){try{if(!_ac)_ac=new (window.AudioContext||window.webkitAudioContext)();if(_ac.state==='suspended')_ac.resume();const t=_ac.currentTime+ini,o=_ac.createOscillator(),g=_ac.createGain();o.type=tipo;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(_ac.destination);o.start(t);o.stop(t+dur+.03)}catch(e){}}
+const sonOn=()=>localStorage.getItem('misdeudas_sonido')!=='0';
+const tic=()=>sonOn()&&nota(880,0,.05,.05,'sine'),guardado=()=>{if(!sonOn())return;nota(660,0,.09,.07,'triangle');nota(990,.08,.16,.07,'triangle')};
+document.addEventListener('click',e=>{if(e.target.closest('button')&&e.target.closest('button').id!=='bg')tic()},true);
 function hoyCO(){const d=new Date(Date.now()-5*3600e3);return d.toISOString().slice(0,10)}
 function pintar(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===T));
@@ -126,7 +130,7 @@ $('bg').onclick=async()=>{
   }
   $('bg').disabled=false;$('msg').textContent='';
   const nom={gasto:'Gasto',ingreso:'Ingreso',pago:'Pago',deuda:'Deuda'}[T];
-  $('okT').textContent=nom+' de '+pesos(v)+' guardado';$('okP').textContent=txt;$('ok').classList.add('on');
+  guardado();$('okT').textContent=nom+' de '+pesos(v)+' guardado';$('okP').textContent=txt;$('ok').classList.add('on');
 };
 function otro(){$('ok').classList.remove('on');$('v').value='';const n=$('n');if(n)n.value='';catMano=false;$('v').focus()}
 async function cargar(){

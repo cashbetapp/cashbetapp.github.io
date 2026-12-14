@@ -342,7 +342,9 @@ button.tx:hover{background:#ffffff08}
 .prow{cursor:pointer}
 .prow .anotar{color:var(--verde);font-weight:600}
 .lapiz{background:none;border:1px solid var(--line);border-radius:10px;color:var(--mut);width:36px;height:36px;display:grid;place-items:center;cursor:pointer;flex:none}
-.lapiz svg{width:17px;height:17px}.lapiz:hover{color:var(--txt)}
+.lapiz svg{width:17px;height:17px}
+.item.editando{outline:2px solid #c46cff;outline-offset:-2px;border-radius:12px}
+#platLista .item .lapiz{width:32px;height:32px;margin-left:4px}.lapiz:hover{color:var(--txt)}
 #diag{position:fixed;inset:0;z-index:40;display:none;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;background:radial-gradient(700px 420px at 90% -5%,#4a1890aa,transparent 60%),radial-gradient(600px 420px at -10% 105%,#6a0f6a88,transparent 60%),#0b0716;overscroll-behavior:contain}
 #diag.on{display:block}
 .dg{max-width:480px;width:100%;box-sizing:border-box;overflow-x:hidden;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
@@ -656,7 +658,7 @@ a{color:#c9a6ff}
       <div class="campo" id="cpCat"><label>Tipo de gasto</label><select id="pCat"></select></div>
       <div class="campo"><label>Día de pago</label><input id="pDia" inputmode="numeric" placeholder="Ej: 15 (opcional)"></div>
     </div>
-    <div class="pie"><button class="btn pri" onclick="agregarPlata()" id="bpAgregar">Agregar</button></div>
+    <div class="pie"><button class="btn" onclick="limpiarPlata();pintarPlata()" id="bpCancelar" style="display:none">Cancelar</button><button class="btn pri" onclick="agregarPlata()" id="bpAgregar">Agregar</button></div>
   </div>
 </div></div>
 
@@ -1043,15 +1045,15 @@ function subPlata(cs){
   if(!datos.ingresos.length){el.textContent='Anota lo que ganas y lo que gastas';el.style.color=''}
   else{el.textContent=t.libre>=0?'Te quedan '+$m(t.libre)+' libres al mes':'Te faltan '+$m(-t.libre)+' cada mes';el.style.color=t.libre>=0?'var(--verde)':'var(--rojo)'}
 }
-let platTab='ing';
+let platTab='ing',platEdit=null;
 function abrirPlata(){document.getElementById('pCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');tabPlata(platTab);abrir('mPlata')}
 function tabPlata(t){
-  platTab=t;document.querySelectorAll('#platTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  platTab=t;platEdit=null;document.querySelectorAll('#platTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   document.getElementById('cpCat').style.display=t==='gas'?'':'none';
   document.getElementById('lpNom').textContent=t==='ing'?'¿De dónde sale?':'¿En qué gastas?';
   document.getElementById('pNom').placeholder=t==='ing'?'Ej: Sueldo, ventas, arriendo que recibo':'Ej: Arriendo, mercado, bus';
   document.getElementById('bpAgregar').textContent=t==='ing'?'Agregar ingreso':'Agregar gasto';
-  val('pFrec','mensual');pintarPlata();
+  limpiarPlata();pintarPlata();
 }
 function pintarPlata(){
   const t=totalesPlata();
@@ -1061,18 +1063,30 @@ function pintarPlata(){
     <div class="tile"><div class="et">Cuotas de deudas</div><div class="v">${$m(t.cuotas)}</div></div>
     <div class="tile"><div class="et">${t.libre>=0?'Te queda libre':'Te falta'}</div><div class="v" style="color:${t.libre>=0?'var(--verde)':'var(--rojo)'}">${$m(Math.abs(t.libre))}</div></div>`;
   const arr=platTab==='ing'?datos.ingresos:datos.gastos;
-  document.getElementById('platLista').innerHTML=arr.length?arr.map(x=>`<div class="item">${icoPago(x.nombre,platTab==='ing'?'Sueldo':x.cat,34)}<div class="q"><b>${esc(x.nombre)}</b><span>${platTab==='gas'?esc(x.cat)+' · ':''}${$m(x.valor)} ${FREC[x.frec][1]}${x.dia?' · día '+x.dia:''}</span></div><div class="w">${$m(alMes(x))}<span>al mes</span></div><button class="borrar" title="Quitar" onclick="quitarPlata('${x.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join('')
+  document.getElementById('platLista').innerHTML=arr.length?arr.map(x=>`<div class="item${platEdit===x.id?' editando':''}" role="button" tabindex="0" style="cursor:pointer" onclick="editarPlata('${x.id}')">${icoPago(x.nombre,platTab==='ing'?'Sueldo':x.cat,34)}<div class="q"><b>${esc(x.nombre)}</b><span>${platTab==='gas'?esc(x.cat)+' · ':''}${$m(x.valor)} ${FREC[x.frec][1]}${x.dia?' · día '+x.dia:''}</span></div><div class="w">${$m(alMes(x))}<span>al mes</span></div><button class="lapiz" title="Editar" onclick="event.stopPropagation();editarPlata('${x.id}')">${SV(ICS.lapiz)}</button><button class="borrar" title="Quitar" onclick="event.stopPropagation();quitarPlata('${x.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join('')
    :`<div class="item"><div class="q" style="color:var(--mut)">${platTab==='ing'?'Agrega tu sueldo y cualquier otro ingreso.':'Agrega tus gastos: arriendo, servicios, mercado, transporte...'}</div></div>`;
 }
 function agregarPlata(){
   const nombre=val('pNom').trim(),v=num(val('pVal'));
   if(!nombre)return alert('Escribe el nombre.');if(!v)return alert('Escribe el valor.');
-  const x={id:uid(),nombre,valor:v,frec:val('pFrec')};if(platTab==='gas')x.cat=val('pCat');
+  const arr=platTab==='ing'?datos.ingresos:datos.gastos,viejo=platEdit?arr.find(z=>z.id===platEdit):null;
+  const x={id:viejo?viejo.id:uid(),nombre,valor:v,frec:val('pFrec')};if(platTab==='gas')x.cat=val('pCat');
   const dia=parseInt(val('pDia'));if(dia>=1&&dia<=31)x.dia=dia;
-  (platTab==='ing'?datos.ingresos:datos.gastos).push(x);guardar();val('pNom','');val('pVal','');val('pDia','');pintarPlata();pintar();
+  if(viejo)arr[arr.indexOf(viejo)]=x;else arr.push(x);
+  guardar();limpiarPlata();pintarPlata();pintar();
+}
+function editarPlata(id){
+  const x=(platTab==='ing'?datos.ingresos:datos.gastos).find(z=>z.id===id);if(!x)return;
+  platEdit=id;val('pNom',x.nombre);val('pVal',pesos(x.valor));val('pFrec',x.frec||'mensual');val('pDia',x.dia||'');if(platTab==='gas')val('pCat',x.cat||'Otros');
+  document.getElementById('bpAgregar').textContent='Guardar cambios';document.getElementById('bpCancelar').style.display='';
+  pintarPlata();const i=document.getElementById('pVal');i.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{i.focus();i.select()},250);
+}
+function limpiarPlata(){
+  platEdit=null;val('pNom','');val('pVal','');val('pDia','');val('pFrec','mensual');
+  document.getElementById('bpAgregar').textContent=platTab==='ing'?'Agregar ingreso':'Agregar gasto';document.getElementById('bpCancelar').style.display='none';
 }
 function quitarPlata(id){
-  if(!confirm('¿Quitar este '+(platTab==='ing'?'ingreso':'gasto')+'?'))return;
+  if(!confirm('¿Quitar este '+(platTab==='ing'?'ingreso':'gasto')+'?'))return;if(platEdit===id)limpiarPlata();
   datos.ingresos=datos.ingresos.filter(x=>x.id!==id);datos.gastos=datos.gastos.filter(x=>x.id!==id);guardar();pintarPlata();pintar();
 }
 
@@ -2137,11 +2151,14 @@ const SONIDOS={
   logro:()=>{[523,659,784,1047].forEach((f,i)=>_nota(f,i*.09,.22,.06,'triangle'))},
   aviso:()=>{_nota(988,0,.12,.06,'sine');_nota(1319,.13,.2,.06,'sine')}
 };
-function sonar(k){if(!sonOn())return;if(k==='tic'){if(performance.now()-_ultTic<90)return;_ultTic=performance.now()}try{SONIDOS[k]&&SONIDOS[k]()}catch(e){}}
+let _ultSon=0;
+function sonar(k){if(!sonOn())return;if(k!=='tic')_ultSon=performance.now();if(k==='tic'){if(performance.now()-_ultTic<90)return;_ultTic=performance.now()}try{SONIDOS[k]&&SONIDOS[k]()}catch(e){}}
 function sonarPend(){if(_pend){const k=_pend;_pend=null;sonar(k)}}
 // tic suave al cambiar de sección, pestaña u opción
-const TOQUES='#nav button, #metTabs button, #preTabs button, .seg button, .chips button, .dopc button, .ebtn button, .bur, .ddias button, .dmodo button, .sgrid button, .dchips button, .bgrid button, .mesnav button';
-document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest(TOQUES);if(el&&!el.disabled)sonar('tic')},{capture:true,passive:true});
+// tic suave en cada toque (botones, pestañas, filas, casillas); si ese toque guarda o borra, suena solo ese sonido
+const TOQUES='button, a, select, summary, label, input[type=checkbox], input[type=radio], input[type=date], [role=button], [onclick], .tx, .prow, .item, .bur';
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest(TOQUES);if(!el||el.disabled)return;
+  const t0=performance.now();setTimeout(()=>{if(_ultSon<t0)sonar('tic')},0)},{capture:true,passive:true});
 // sonido según lo que se guardó (suena solo si de verdad se guardó)
 function conSonido(nombre,k){const f=window[nombre];if(typeof f!=='function')return;window[nombre]=function(){_pend=typeof k==='function'?k():k;try{return f.apply(this,arguments)}finally{setTimeout(()=>{_pend=null},0)}}}
 conSonido('guardarTx',()=>txT==='ingreso'||txT==='meta'?'moneda':'guardar');
@@ -2149,6 +2166,7 @@ conSonido('guardarDeuda','guardar');conSonido('guardarMov','moneda');conSonido('
 conSonido('guardarMeta','guardar');conSonido('guardarCta','guardar');conSonido('guardarPresu','guardar');
 ['borrarTx','borrarDeuda','borrarCta','borrarMeta','borrarMov'].forEach(n=>conSonido(n,'borrar'));
 conSonido('dTerminar','logro');
+conSonido('agregarPlata','guardar');conSonido('quitarPlata','borrar');conSonido('atajoCrear','logro');
 function sonidoToggle(){localStorage.setItem(CLAVE_SON,sonOn()?'0':'1');if(sonOn())sonar('guardar');pintarVista();if(document.getElementById('mGen').classList.contains('on')&&document.getElementById('avBox'))pintarAvisos()}
 
 /* ================== RECORDATORIOS (notificaciones que llegan con la app cerrada) ==================
