@@ -1,6 +1,6 @@
 // CASH FINANZAS (antes Mis Deudas): guarda la app en el teléfono para que abra sin internet
-const V = "deudas-v15";
-const ARCH = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
+const V = "deudas-v16";
+const ARCH = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "rapido.html"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(ARCH))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("deudas-") && k !== V).map((k) => caches.delete(k)))));

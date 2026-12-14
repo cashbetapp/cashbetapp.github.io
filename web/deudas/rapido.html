@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0716">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Anotar">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Anotar · CASH FINANZAS</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#0b0716;color:#f3eeff;font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body{min-height:100vh;padding:calc(14px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  background:radial-gradient(120% 60% at 50% -10%,#3a1670 0%,#0b0716 60%)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top img{width:40px;height:40px;border-radius:10px}
+.top b{font-size:17px;letter-spacing:.5px}.top small{display:block;color:#a597c8;font-size:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#160f28;border:1px solid #2c2147;border-radius:14px;padding:4px}
+.tabs button{border:0;background:none;color:#a597c8;font-size:13px;font-weight:600;padding:10px 2px;border-radius:10px;font-family:inherit}
+.tabs button.on{background:linear-gradient(135deg,#7b2ff7,#c04bd9);color:#fff}
+.valor{display:flex;align-items:center;justify-content:center;gap:6px;margin:22px 0 6px}
+.valor span{font-size:30px;color:#a597c8;font-weight:600}
+.valor input{width:100%;max-width:300px;background:none;border:0;border-bottom:2px solid #3a2a63;color:#fff;font-size:44px;font-weight:700;font-family:inherit;text-align:center;outline:none;padding:4px 0}
+.valor input:focus{border-color:#c46cff}
+label{display:block;color:#a597c8;font-size:13px;margin:16px 0 6px}
+.campo{width:100%;background:#160f28;border:1px solid #2c2147;color:#fff;font-size:16px;font-family:inherit;border-radius:12px;padding:13px 14px;outline:none;-webkit-appearance:none;appearance:none}
+.campo:focus{border-color:#c46cff}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{border:1px solid #2c2147;background:#160f28;color:#d9cff5;font-size:13px;font-weight:500;font-family:inherit;padding:8px 11px;border-radius:999px;display:flex;align-items:center;gap:6px}
+.chips button i{width:8px;height:8px;border-radius:50%}
+.chips button.on{border-color:#c46cff;background:#2a1650;color:#fff}
+.guardar{width:100%;margin-top:22px;border:0;border-radius:16px;padding:17px;font-size:17px;font-weight:700;font-family:inherit;color:#fff;background:linear-gradient(135deg,#7b2ff7,#e04bb5);box-shadow:0 8px 30px #9b3cf055}
+.guardar:disabled{opacity:.5}
+.msg{text-align:center;margin-top:12px;font-size:14px;color:#a597c8;min-height:20px}
+.ok{position:fixed;inset:0;background:#0b0716f2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px;text-align:center}
+.ok.on{display:flex}
+.ok .ck{width:84px;height:84px;border-radius:50%;background:#2ee6a622;display:flex;align-items:center;justify-content:center}
+.ok svg{width:46px;height:46px;stroke:#2ee6a6;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ok b{font-size:22px}.ok p{color:#a597c8;margin:0}
+.ok button{margin-top:10px;border:1px solid #3a2a63;background:#160f28;color:#fff;border-radius:14px;padding:13px 22px;font-size:15px;font-weight:600;font-family:inherit}
+.err{color:#ff8a95}
+</style>
+</head>
+<body>
+<div class="top"><img src="icon-192.png" alt=""><div><b>CASH FINANZAS</b><small>Anotar rápido</small></div></div>
+<div class="tabs" id="tabs">
+  <button data-t="gasto" class="on">Gasto</button><button data-t="ingreso">Ingreso</button><button data-t="pago">Pagar deuda</button><button data-t="deuda">Deuda nueva</button>
+</div>
+<div class="valor"><span>$</span><input id="v" inputmode="numeric" placeholder="0" autocomplete="off" autofocus></div>
+<div id="cuerpo"></div>
+<button class="guardar" id="bg">Guardar</button>
+<div class="msg" id="msg"></div>
+<div class="ok" id="ok"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><b id="okT">Guardado</b><p id="okP">Ya aparece en tu app.</p><button onclick="otro()">Anotar otro</button></div>
+<script>
+const API='AIzaSyBWj1p_PeayqGXBM5UsEMjFHxVxlrOdOQ0',BASE='https://firestore.googleapis.com/v1/projects/mis-deudas-416cd/databases/(default)/documents/rapido/';
+const K=(new URLSearchParams(location.search).get('k')||'').replace(/[^a-z0-9]/g,'');
+const COLA='rapido_cola';
+const CATS=[['Comida y mercado','Mercado','#2ec27e'],['Salidas y diversión','Comida afuera','#f5a623'],['Transporte','Transporte','#4f8cff'],['Servicios (luz, agua, gas)','Servicios','#3ab7e8'],['Arriendo o vivienda','Vivienda','#d4a72c'],['Celular e internet','Celular','#a07cff'],['Salud','Salud','#ff6b8b'],['Ropa y personales','Ropa','#e86ad8'],['Hijos y familia','Familia','#ffb36b'],['Estudio','Estudio','#6bd4ff'],['Suscripciones','Suscripción','#ff4d5e'],['Otros','Otros','#a597c8']];
+const ING=[['Sueldo','Sueldo'],['Ventas o negocio','Ventas'],['Regalo o ayuda','Regalo'],['Otros ingresos','Otros']];
+const PAL=[[/mercad|d1|ara|exito|éxito|olimpica|olímpica|jumbo|carulla|tienda|fruver|super|pan\b|panader|verdura|carne|leche|huevo/i,'Comida y mercado'],
+  [/almuerz|desayun|cena|comida|restaur|rappi|domicil|hamburg|pizza|cafe|café|helad|pola|cerve|trago|cine|salida|rumba|bar\b|mcdon|kfc|frisby/i,'Salidas y diversión'],
+  [/bus|taxi|uber|didi|indriver|transmi|metro|gasolin|tanque|parque|peaje|moto|sitp|pasaje/i,'Transporte'],
+  [/luz|agua|gas\b|energ|acueduct|epm|codensa|enel|vanti/i,'Servicios (luz, agua, gas)'],
+  [/arriendo|administraci|hipotec/i,'Arriendo o vivienda'],
+  [/celular|recarga|plan\b|internet|claro|movistar|tigo|wom|etb/i,'Celular e internet'],
+  [/droguer|farmac|medic|doctor|eps|cita|pastill|dentist|odont/i,'Salud'],
+  [/ropa|zapat|tenis|camis|pantal|pelu|barber|uñas|cosmet|maquill/i,'Ropa y personales'],
+  [/netflix|spotify|disney|max\b|hbo|prime|youtube|icloud|apple|gym|gimnas|smart ?fit|bodytech/i,'Suscripciones'],
+  [/colegio|universi|curso|libro|matricul/i,'Estudio'],[/hijo|niñ|bebe|bebé|pañal|mama|mamá|papa|papá|familia/i,'Hijos y familia']];
+let T='gasto',cat='Comida y mercado',catMano=false,ing='Sueldo',deudas=[],deuda='',ultimo=null;
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=s=>+String(s).replace(/\D/g,'')||0,pesos=n=>'$ '+Math.round(n).toLocaleString('es-CO');
+function hoyCO(){const d=new Date(Date.now()-5*3600e3);return d.toISOString().slice(0,10)}
+function pintar(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===T));
+  let o='';
+  if(T==='gasto'){
+    o=`<label>¿En qué gastaste?</label><input class="campo" id="n" placeholder="Ej: almuerzo, bus, mercado D1" autocomplete="off" maxlength="80">
+      <label>Categoría</label><div class="chips">${CATS.map(([k,n,c])=>`<button data-c="${esc(k)}" class="${k===cat?'on':''}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>`;
+  }else if(T==='ingreso'){
+    o=`<label>¿De dónde salió?</label><input class="campo" id="n" placeholder="Ej: quincena, venta, me pagaron" autocomplete="off" maxlength="80">
+      <label>Tipo</label><div class="chips">${ING.map(([k,n])=>`<button data-i="${esc(k)}" class="${k===ing?'on':''}"><i style="background:#2ee6a6"></i>${n}</button>`).join('')}</div>`;
+  }else if(T==='pago'){
+    o=deudas.length?`<label>¿Qué deuda pagaste?</label><select class="campo" id="dd">${deudas.map(d=>`<option value="${esc(d.id)}" ${d.id===deuda?'selected':''}>${esc(d.n)}${d.q?' · cuota '+pesos(d.q):''}</option>`).join('')}</select>`
+      :`<p class="msg">${K?'No tienes deudas activas en la app (o aún está cargando).':''}</p>`;
+  }else{
+    o=`<label>¿A quién o a qué le debes?</label><input class="campo" id="n" placeholder="Ej: préstamo de mi hermano, Addi" autocomplete="off" maxlength="80">
+      <p class="msg" style="text-align:left">Se crea la deuda con ese saldo. Después en la app le puedes poner la cuota y la fecha de pago.</p>`;
+  }
+  $('cuerpo').innerHTML=o;
+  const n=$('n');if(n&&T==='gasto')n.oninput=()=>{if(catMano)return;const m=PAL.find(([r])=>r.test(n.value));if(m){cat=m[1];marcarCat()}};
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;catMano=true;marcarCat()});
+  document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ing=b.dataset.i;document.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('on',x===b))});
+  const dd=$('dd');if(dd){deuda=dd.value;dd.onchange=()=>{deuda=dd.value;const d=deudas.find(x=>x.id===deuda);if(d&&d.q&&!num($('v').value))$('v').value=d.q.toLocaleString('es-CO')}}
+  if(T==='pago'&&dd&&!num($('v').value)){const d=deudas.find(x=>x.id===deuda);if(d&&d.q)$('v').value=d.q.toLocaleString('es-CO')}
+}
+function marcarCat(){document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x.dataset.c===cat))}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{T=b.dataset.t;catMano=false;$('msg').textContent='';pintar()});
+$('v').oninput=e=>{const n=num(e.target.value);e.target.value=n?n.toLocaleString('es-CO'):''};
+const S=v=>({stringValue:String(v)});
+async function enviar(it){
+  const body={fields:{tipo:S(it.tipo),valor:{integerValue:String(it.valor)},nota:S(it.nota),cat:S(it.cat),deuda:S(it.deuda),fecha:S(it.fecha),t:{integerValue:String(it.t)}}};
+  const r=await fetch(BASE+K+'/items?key='+API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok){const e=new Error('http '+r.status);e.status=r.status;throw e}
+}
+function cola(){try{return JSON.parse(localStorage.getItem(COLA)||'[]')}catch(e){return[]}}
+async function vaciarCola(){const c=cola();if(!c.length)return;const quedan=[];
+  for(const it of c){try{await enviar(it)}catch(e){if(e.status!==403&&e.status!==400)quedan.push(it)}}
+  localStorage.setItem(COLA,JSON.stringify(quedan));}
+$('bg').onclick=async()=>{
+  const v=num($('v').value),n=($('n')?.value||'').trim();
+  if(!K){$('msg').innerHTML='<span class="err">Este enlace está incompleto. Cópialo otra vez desde la app (Mi cuenta → Atajo rápido).</span>';return}
+  if(!v){$('msg').innerHTML='<span class="err">Escribe cuánto.</span>';$('v').focus();return}
+  if(T==='pago'&&!deuda){$('msg').innerHTML='<span class="err">Escoge la deuda.</span>';return}
+  if(T==='deuda'&&!n){$('msg').innerHTML='<span class="err">Escribe a quién le debes.</span>';$('n').focus();return}
+  const it={tipo:T,valor:v,nota:n,cat:T==='gasto'?cat:T==='ingreso'?ing:'',deuda:T==='pago'?deuda:'',fecha:hoyCO(),t:Date.now()};
+  $('bg').disabled=true;$('msg').textContent='Guardando...';
+  let txt='Ya aparece en tu app.';
+  try{await enviar(it)}
+  catch(e){
+    if(e.status===403||e.status===404){$('bg').disabled=false;$('msg').innerHTML='<span class="err">Este enlace ya no funciona. Cópialo otra vez desde la app (Mi cuenta → Atajo rápido).</span>';return}
+    const c=cola();c.push(it);localStorage.setItem(COLA,JSON.stringify(c));txt='Sin internet: se envía solo la próxima vez que abras el atajo.';
+  }
+  $('bg').disabled=false;$('msg').textContent='';
+  const nom={gasto:'Gasto',ingreso:'Ingreso',pago:'Pago',deuda:'Deuda'}[T];
+  $('okT').textContent=nom+' de '+pesos(v)+' guardado';$('okP').textContent=txt;$('ok').classList.add('on');
+};
+function otro(){$('ok').classList.remove('on');$('v').value='';const n=$('n');if(n)n.value='';catMano=false;$('v').focus()}
+async function cargar(){
+  if(!K){$('msg').innerHTML='<span class="err">Este enlace está incompleto. Cópialo otra vez desde la app (Mi cuenta → Atajo rápido).</span>';return}
+  try{const r=await fetch(BASE+K+'?key='+API);if(r.ok){const j=await r.json();
+      deudas=(j.fields?.deudas?.arrayValue?.values||[]).map(x=>{const f=x.mapValue.fields;return{id:f.id.stringValue,n:f.n.stringValue,q:+(f.q?.integerValue||f.q?.doubleValue||0)}});
+      if(!deuda&&deudas[0])deuda=deudas[0].id;if(T==='pago')pintar()}
+    else if(r.status===404||r.status===403)$('msg').innerHTML='<span class="err">Este enlace ya no funciona. Cópialo otra vez desde la app (Mi cuenta → Atajo rápido).</span>';
+  }catch(e){}
+  vaciarCola();
+}
+pintar();cargar();
+</script>
+</body>
+</html>
