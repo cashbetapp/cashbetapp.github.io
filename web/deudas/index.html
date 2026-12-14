@@ -2683,7 +2683,7 @@ function pintarCuenta(){
   const ok=/Guardado/.test(syncEstado),mal=/Falta|No se pudo/.test(syncEstado);
   B.innerHTML=`<div class="sec"><h4>${P(ok?'var(--verde)':mal?'var(--rojo)':'var(--ambar)')}${esc(syncEstado||'Conectado')}</h4>
     <p>Cuenta: <b>${esc(USUARIO.email||'')}</b></p>
-    <p class="nota" style="margin:0">Entra con esta misma cuenta en el celular y en el PC (${WEB}) para ver lo mismo en los dos.</p></div>
+    <p class="nota" style="margin:0">Entra con esta misma cuenta en el celular y en el PC (${WEB}) para ver lo mismo en los dos.<br>Se guarda en: <b>${FB_CFG.projectId}</b></p></div>
     <div class="pie" style="position:static;margin:14px 0 0;padding:0;border:0;background:none"><button class="btn" onclick="subirAhora()">Guardar ahora</button><button class="btn peligro" onclick="salir()">Cerrar sesión</button></div>`;
   const ps=document.getElementById('pieSync');if(ps)ps.textContent='';
 }
