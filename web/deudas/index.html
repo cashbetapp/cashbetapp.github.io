@@ -490,6 +490,27 @@ button.tx:hover{background:#ffffff08}
 .huella.ok{background:linear-gradient(135deg,#9d4dff,#ff4fd8);color:#fff;box-shadow:0 0 30px #b26bff}
 .huella.ok .hp{stroke-dashoffset:0}
 .dresumen{display:flex;align-items:center;gap:12px;width:100%;background:linear-gradient(135deg,#24114a,#3a0f45);border:1px solid #8d4dff;border-radius:18px;padding:12px 14px;margin-bottom:12px;color:var(--txt);cursor:pointer;box-shadow:0 0 18px #9d4dff44}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px}
+.car::-webkit-scrollbar{display:none}
+.carp{flex:0 0 100%;scroll-snap-align:center;padding:20px 24px 0;box-sizing:border-box}
+.carv{height:250px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a1a6e,#150e26 70%);border:1px solid #33245a;border-radius:24px;padding:16px;box-shadow:0 0 30px #9d4dff33}
+.cdots{display:flex;justify-content:center;gap:7px;margin:14px 0 4px}
+.cdots i{width:7px;height:7px;border-radius:99px;background:#3a2b66;transition:all .25s}
+.cdots i.on{width:22px;background:linear-gradient(90deg,#9d4dff,#ff4fd8)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.mgrid.uno{grid-template-columns:1fr;gap:10px}
+.mt{border-radius:12px;padding:10px;color:#fff;display:flex;flex-direction:column;gap:6px;min-height:70px;box-shadow:0 6px 14px #0007;position:relative;overflow:hidden}
+.mt b{font-size:13px}.mt i{width:18px;height:13px;border-radius:3px;background:linear-gradient(135deg,#e8e8e8,#9a9a9a)}.mt span{font-weight:800;font-size:14px;margin-top:auto}
+.mcal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:100%}
+.mcal span{aspect-ratio:1;border-radius:8px;background:#1f1636;display:grid;place-items:center;font-size:11px;color:var(--mut)}
+.mdona svg{width:170px;height:170px}
+.mbar{height:10px;border-radius:99px;background:#2c2147;overflow:hidden;width:100%}
+.mbar i{display:block;height:100%;background:linear-gradient(90deg,#9d4dff,#ff4fd8);border-radius:99px;box-shadow:0 0 10px #b26bff}
+.mmeta{width:100%;text-align:center}.mmeta b{font-size:30px;display:block;margin-bottom:12px}
+.rutina{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#24114a,#3a0f45);border:1px solid #8d4dff;border-radius:16px;padding:10px 12px;margin-bottom:14px;box-shadow:0 0 16px #9d4dff33}
+.rutina>svg{width:24px;height:24px;color:#d29bff;flex:none}
+.rutina>div{flex:1}.rutina b{display:block;font-size:14px}.rutina small{color:#cfc3ee;font-size:12.5px}
+.rutina button{background:linear-gradient(135deg,#9d4dff,#ff4fd8);border:0;color:#fff;font-weight:700;border-radius:99px;padding:8px 14px;cursor:pointer}
 .dresumen b{display:block}.dresumen small{color:#cfc3ee;font-size:12.5px}
 .dresumen>svg{width:20px;height:20px;color:#d29bff}
 /* ===== morado neón ===== */
@@ -651,6 +672,7 @@ a{color:#c9a6ff}
     <div class="campo"><label>Interés de mora (si pagas tarde)</label><input id="fMora" inputmode="decimal" placeholder="Vacío = 1,5 veces el normal"><span class="ay">En la misma unidad del interés normal. Si no sabes, déjalo vacío</span></div>
     <div class="campo"><label>Cobro fijo por pagar tarde</label><input id="fCargoMora" inputmode="numeric" placeholder="$ 0" oninput="fmtInput(this)"><span class="ay">Gastos de cobranza, si te los cobran</span></div>
     <div class="campo" id="cManejo"><label>Cuota de manejo mensual</label><input id="fManejo" inputmode="numeric" placeholder="$ 0" oninput="fmtInput(this)"><span class="ay">Lo que cobra la tarjeta cada mes</span></div>
+    <div class="campo" id="cRedD"><label>Red de la tarjeta</label><select id="fRed"><option value="">Automática (según el banco)</option><option value="visa">VISA</option><option value="mc">Mastercard</option><option value="no">Ninguna</option></select><span class="ay">El logo que sale en la tarjeta en Movimientos</span></div>
     <div class="campo full"><label>Nota (opcional)</label><input id="fNota" placeholder="Ej: últimos 4 números, a quién le debo..."></div>
   </div>
   <div class="pie"><button class="btn" onclick="cerrar('mDeuda')">Cancelar</button><button class="btn pri" onclick="guardarDeuda()">Guardar</button></div>
@@ -911,6 +933,7 @@ const tasaTxt=v=>v===''||v==null?'':String(v).replace('.',',');
 function ayudaTipo(){
   const t=val('fTipo');
   document.getElementById('cManejo').style.display=t==='tarjeta'?'':'none';
+  document.getElementById('cRedD').style.display=t==='tarjeta'?'':'none';
   document.getElementById('lCuota').textContent=t==='tarjeta'?'Pago mínimo mensual':'Cuota mensual';
   document.getElementById('aCuota').textContent=t==='tarjeta'?'El pago mínimo del extracto (o lo que pagas cada mes)':'Lo que te toca pagar cada mes. Si no hay cuota fija, deja 0';
 }
@@ -921,7 +944,7 @@ function abrirDeuda(id){
   val('fNombre',d?.nombre||'');val('fTipo',d?.tipo||'tarjeta');val('fSaldo',pesos(d?.saldoInicial));
   val('fInicio',d?.fechaInicio||hoy());val('fProx',d?.proximoPago||'');val('fCuota',pesos(d?.cuota));
   val('fTasa',tasaTxt(d?.tasa||''));val('fTasaTipo',d?.tasaTipo||'EA');val('fMora',tasaTxt(d?.tasaMora));
-  val('fCargoMora',pesos(d?.cargoMora));val('fManejo',pesos(d?.manejo));val('fNota',d?.nota||'');
+  val('fCargoMora',pesos(d?.cargoMora));val('fManejo',pesos(d?.manejo));val('fNota',d?.nota||'');val('fRed',d?.red||'');
   ayudaTipo();abrir('mDeuda');if(!id)setTimeout(()=>document.getElementById('fNombre').focus(),50);
 }
 function guardarDeuda(){
@@ -935,7 +958,7 @@ function guardarDeuda(){
   const moraTxt=val('fMora').trim();
   const obj={nombre,tipo:val('fTipo'),saldoInicial:saldo,fechaInicio:ini,proximoPago:prox,cuota,
     tasa:dec(val('fTasa')),tasaTipo:val('fTasaTipo'),tasaMora:moraTxt===''?'':dec(moraTxt),
-    cargoMora:num(val('fCargoMora')),manejo:val('fTipo')==='tarjeta'?num(val('fManejo')):0,nota:val('fNota').trim()};
+    cargoMora:num(val('fCargoMora')),manejo:val('fTipo')==='tarjeta'?num(val('fManejo')):0,nota:val('fNota').trim(),red:val('fTipo')==='tarjeta'?val('fRed'):''};
   if(editId){const d=datos.deudas.find(x=>x.id===editId);Object.assign(d,obj)}
   else datos.deudas.push({id:uid(),movs:[],...obj});
   guardar();cerrar('mDeuda');pintar();if(editId)verDetalle(editId);
@@ -1110,7 +1133,7 @@ const MARCAS=[
  [['photoshop'],null,'#001e36','Ps','#31a8ff',SUS],[['lightroom'],null,'#001e36','Lr','#31a8ff',SUS],[['adobe'],null,'#fa0f00','A','#fff',SUS],
  [['linkedin'],null,'#0a66c2','in','#fff',SUS],[['slack'],null,'#4a154b','S','#fff',SUS],[['capcut'],null,'#000','CC','#fff',SUS],
  [['vix'],null,'#ff6a00','ViX','#fff',SUS],[['directv','dgo'],null,'#00a6d6','D','#fff',SUS],[['espn'],null,'#c8102e','ESPN','#fff',SUS],[['win sports','win+'],null,'#e4002b','WIN','#fff',SUS],
- [['smart fit','smartfit'],null,'#ffc20e','smart','#111',SUS],[['bodytech'],null,'#e30613','BT','#fff',SUS],
+ [['smart fit','smartfit'],null,'#ffc20e','smart','#111',SUS],[['basic fit','basic-fit','basicfit'],null,'#ff7900','BF','#fff',SUS],[['fitness park'],null,'#111','FP','#e4002b',SUS],[['bodytech'],null,'#e30613','BT','#fff',SUS],
  [['mercado libre','mercadolibre','meli'],null,'#ffe600','ML','#2d3277',null],
  [['claro'],null,'#da291c','claro','#fff',CEL],[['tigo'],null,'#00377b','tigo','#fff',CEL],[['wom'],null,'#5b2c83','WOM','#fff',CEL],[['etb'],null,'#0067b1','etb','#fff',CEL]
 ].map(([ks,lg,bg,tx,fg,cat])=>({re:new RegExp('(^|[^a-z0-9])('+ks.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![a-z0-9])'),lg,bg,tx,fg,cat}));
@@ -1182,17 +1205,18 @@ const TARJ={
 };
 function bancoKey(n){const t=sinTilde(n);const m=MARCAS.find(x=>x.re.test(t));return m&&m.banco||null}
 const RED={visa:'<b class="red visa">VISA</b>',mc:'<span class="red mc"><i></i><i></i></span>'};
-function tarjetaHTML(nombre,{saldo,etiqueta,onclick,color,icono,credito}){
+function tarjetaHTML(nombre,{saldo,etiqueta,onclick,color,icono,credito,red:redU}){
+  const redF=r=>redU==='no'?'':(redU==='visa'||redU==='mc')?RED[redU]:(r?RED[r]:'');
   const k=bancoKey(nombre),T=k&&TARJ[k];
   if(!T){const col=color||COLS[0];
-    return `<button class="cta" style="background:linear-gradient(135deg,${col},${oscuro(col)})" onclick="${onclick}"><span class="deco">${SV(ICS[icono]||ICS.billete,1.2)}</span><div class="ct"><span>${esc(nombre)}</span></div><i class="chipc"></i><div class="cs">${etiqueta?`<small>${etiqueta}</small>`:''}${saldo}</div></button>`}
+    return `<button class="cta" style="background:linear-gradient(135deg,${col},${oscuro(col)})" onclick="${onclick}"><span class="deco">${SV(ICS[icono]||ICS.billete,1.2)}</span><div class="ct"><span>${esc(nombre)}</span></div><i class="chipc"></i><div class="cs"${redF('')?' style="padding-right:38px"':''}>${etiqueta?`<small>${etiqueta}</small>`:''}${saldo}</div>${redF('')}</button>`}
   const [c1,c2,gl,txt,est,mk,red]=T,claro=lum(c1)>.45,fg=claro?'#111':'#fff';
   const resto=esc(nombre).replace(new RegExp('^\\s*(tarjeta|cuenta|ahorros?)?\\s*'+txt.replace(/[.*+?^${}()|[\]\\!]/g,'\\$&')+'\\s*','i'),'').trim();
   const sub=credito?'Crédito':(resto&&sinTilde(resto)!==sinTilde(txt)?resto:'');
   return `<button class="cta banco${claro?' claro':''}" style="--c1:${c1};--c2:${c2};--gl:${gl};color:${fg}" onclick="${onclick}">
     <span class="marca">${mk?`<svg viewBox="0 0 24 24">${MK[mk]}</svg>`:`<b>${esc(txt.replace(/[^A-Za-zÁÉÍÓÚáéíóú]/g,'').slice(0,1).toUpperCase())}</b>`}</span>
     <div class="ct" style="${est}">${mk?`<svg viewBox="0 0 24 24">${MK[mk]}</svg>`:''}<span>${txt}</span></div>${sub?`<small class="csub">${sub}</small>`:''}
-    <i class="chipc"></i><div class="cs">${etiqueta?`<small>${etiqueta}</small>`:''}${saldo}</div>${red?RED[credito&&red===''?'visa':red]:''}</button>`;
+    <i class="chipc"></i><div class="cs">${etiqueta?`<small>${etiqueta}</small>`:''}${saldo}</div>${redF(red)}</button>`;
 }
 const logoCta=n=>{const m=marcaDe(n);return m&&(m.img||m.cat==null)?logoHTML(m,24):''};
 const bancoDe=n=>{const m=marcaDe(n);return m&&m.cat==null?m:null};
@@ -1236,10 +1260,11 @@ function pintarMov(){
   const ctas=datos.cuentas,tot=totalCtas();
   const tcs=datos.deudas.filter(d=>d.tipo==='tarjeta').map(d=>({d,c:calcular(d)})).filter(x=>!x.c.pagada);
   let o=`<div class="hero"><div class="et">Saldo en tus cuentas</div><div class="v"><small>$</small>${Math.round(tot).toLocaleString('es-CO')}</div></div>`;
-  o+='<div class="ctas">'+ctas.map(c=>tarjetaHTML(c.nombre,{saldo:$m(saldoCta(c)),onclick:`abrirCta('${c.id}')`,color:c.color,icono:TCTA[c.tipo]?.[1]||'billete'})).join('')
-   +tcs.map(x=>bancoKey(x.d.nombre)?tarjetaHTML(x.d.nombre,{saldo:$m(Math.max(0,x.c.saldo)),etiqueta:'Debes',onclick:`verDetalle('${x.d.id}')`,credito:true}):`<button class="cta tc" onclick="verDetalle('${x.d.id}')"><span class="deco">${SV(ICS.tarjeta,1.2)}</span><div class="ct"><span>${esc(x.d.nombre)}</span></div><i class="chipc"></i><div class="cs"><small>Debes</small>${$m(Math.max(0,x.c.saldo))}</div></button>`).join('')
+  o+='<div class="ctas">'+ctas.map(c=>tarjetaHTML(c.nombre,{saldo:$m(saldoCta(c)),onclick:`abrirCta('${c.id}')`,color:c.color,icono:TCTA[c.tipo]?.[1]||'billete',red:c.red})).join('')
+   +tcs.map(x=>bancoKey(x.d.nombre)?tarjetaHTML(x.d.nombre,{saldo:$m(Math.max(0,x.c.saldo)),etiqueta:'Debes',onclick:`verDetalle('${x.d.id}')`,credito:true,red:x.d.red}):`<button class="cta tc" onclick="verDetalle('${x.d.id}')"><span class="deco">${SV(ICS.tarjeta,1.2)}</span><div class="ct"><span>${esc(x.d.nombre)}</span></div><i class="chipc"></i><div class="cs"${x.d.red==='visa'||x.d.red==='mc'?' style="padding-right:38px"':''}><small>Debes</small>${$m(Math.max(0,x.c.saldo))}</div>${x.d.red==='visa'||x.d.red==='mc'?RED[x.d.red]:''}</button>`).join('')
    +`<button class="cta nueva" onclick="abrirCta()">${SV(ICS.mas)}<span>Agregar cuenta</span></button></div>`;
   if(!ctas.length)o+=`<p class="nota" style="margin:-4px 0 12px">Agrega tus cuentas (efectivo, Nequi, banco) con lo que tienes hoy. Así cada gasto e ingreso que anotes mueve su saldo.</p>`;
+  o+=rutinaHTML();
   o+=`<div class="acciones">
     <button onclick="abrirTx('gasto')"><span style="background:#41161f;color:#ff7b88">${SV(ICS.flechaA,2.4)}</span>Gasto</button>
     <button onclick="abrirTx('ingreso')"><span style="background:#143524;color:#5fe39a">${SV(ICS.flechaB,2.4)}</span>Ingreso</button>
@@ -1373,6 +1398,7 @@ function abrirCta(id){
       <div class="campo full"><label>Nombre</label><input id="cNom" placeholder="Ej: Efectivo, Nequi, Bancolombia" value="${esc(c?.nombre||'')}" oninput="document.querySelectorAll('.bgrid button').forEach(b=>b.classList.remove('on'))"></div>
       <div class="campo"><label>Tipo</label><select id="cTipo">${Object.entries(TCTA).map(([k,[nn]])=>`<option value="${k}" ${c?.tipo===k?'selected':''}>${nn}</option>`).join('')}</select></div>
       <div class="campo"><label>${c?'Saldo de hoy':'¿Cuánto tiene hoy?'}</label><input id="cSaldo" inputmode="numeric" placeholder="$ 0" value="${c?pesos(Math.round(saldoCta(c))):''}" oninput="fmtInput(this)"><span class="ay">${c?'Si no cuadra con tu banco, escribe el saldo real':'Lo que ves hoy en la app del banco o en tu billetera'}</span></div>
+      <div class="campo"><label>Red de la tarjeta</label><select id="cRed">${[['','Automática (según el banco)'],['visa','VISA'],['mc','Mastercard'],['no','Ninguna']].map(([k,n])=>`<option value="${k}" ${(c?.red||'')===k?'selected':''}>${n}</option>`).join('')}</select><span class="ay">El logo que sale en la esquina de la tarjeta</span></div>
       <div class="campo full"><label>Color</label><div class="colores">${COLS.map(k=>`<button style="background:linear-gradient(135deg,${k},${oscuro(k)})" class="${k===ctaCol?'on':''}" onclick="ctaCol='${k}';document.querySelectorAll('.colores button').forEach(b=>b.classList.toggle('on',b===this))"></button>`).join('')}</div></div>
     </div>
     ${c?`<button class="btn chico" style="margin-top:12px" onclick="txFiltro='cta:${c.id}';cerrar('mGen');irVista('mov')">Ver sus ${n} movimientos</button>`:''}
@@ -1389,8 +1415,8 @@ function elegirBanco(k){
 }
 function guardarCta(){
   const nombre=val('cNom').trim(),s=num(val('cSaldo'));if(!nombre)return alert('Escribe el nombre.');
-  if(ctaEdit){const c=datos.cuentas.find(x=>x.id===ctaEdit);c.nombre=nombre;c.tipo=val('cTipo');c.color=ctaCol;c.saldoIni=(c.saldoIni||0)+(s-saldoCta(c))}
-  else datos.cuentas.push({id:uid(),nombre,tipo:val('cTipo'),color:ctaCol,saldoIni:s,fecha:hoy()});
+  if(ctaEdit){const c=datos.cuentas.find(x=>x.id===ctaEdit);c.nombre=nombre;c.tipo=val('cTipo');c.color=ctaCol;c.red=val('cRed');c.saldoIni=(c.saldoIni||0)+(s-saldoCta(c))}
+  else datos.cuentas.push({id:uid(),nombre,tipo:val('cTipo'),color:ctaCol,red:val('cRed'),saldoIni:s,fecha:hoy()});
   guardar();cerrar('mGen');pintar();
 }
 function borrarCta(id){
@@ -1727,7 +1753,7 @@ function pintarSta(){
    Preguntas + salario + gastos fijos paso a paso + análisis + potencial + pacto.
    Lo que se responde queda guardado en la app (sueldo, pagos con su día, topes, meta). */
 const CLAVE_DIAG='misdeudas_diag';
-const SUSC_CAT=[['Netflix',26900],['Disney+',38900],['Spotify',16900],['HBO Max',32900],['YouTube Premium',26900],['Prime Video',21900],['Paramount+',19900],['Apple Music',16900],['Deezer',16900],['Crunchyroll',18900],['ChatGPT Plus',85000],['iCloud+',11900],['Google One',8500],['Microsoft 365',32900],['PlayStation Plus',39900],['Xbox Game Pass',49900],['Duolingo',27900],['Strava',22900],['Smart Fit',99900],['Bodytech',189000],['Rappi Pro',24900],['Snapchat+',16900]];
+const SUSC_CAT=[['Netflix',26900],['Disney+',38900],['Spotify',16900],['HBO Max',32900],['YouTube Premium',26900],['Prime Video',21900],['Paramount+',19900],['Apple Music',16900],['Deezer',16900],['Crunchyroll',18900],['ChatGPT Plus',85000],['iCloud+',11900],['Google One',8500],['Microsoft 365',32900],['PlayStation Plus',39900],['Xbox Game Pass',49900],['Duolingo',27900],['Strava',22900],['Smart Fit',99900],['Bodytech',189000],['Rappi Pro',24900],['Snapchat+',16900],['Amazon Prime',14900],['Basic Fit',99000],['Fitness Park',89000]];
 const FIJ_PASOS=[
   {k:'viv',n:'Arriendo',sub:'Monto mensual',cat:'Arriendo o vivienda',dia:true},
   {k:'subs',n:'Suscripciones',sub:'Toca las que pagas',cat:'Suscripciones'},
@@ -1804,6 +1830,7 @@ const PASOS=[
  {id:'estudio',html:()=>estudioHTML(),btn:null,sinBarra:1},
  {id:'pot2',html:()=>pot2HTML(),btn:['Continuar']},
  {id:'asi',html:()=>asiHTML(),btn:['Continuar']},
+ {id:'carrusel',html:()=>carruselHTML(),btn:null,sinBarra:1},
  {id:'pacto',html:()=>pactoHTML(),btn:null,sinBarra:1},
  {id:'final',html:()=>finalHTML(),btn:['Empezar'],sinBarra:1}
 ];
@@ -1991,6 +2018,25 @@ function asiHTML(){
      <div class="dos2"><div><b>${$m(m)} / mes</b><small>invertidos con regularidad</small></div><div><b>8 %</b><small>al año</small></div></div></div>
    <p class="dleg">* Simulación con un rendimiento aproximado de 8 % anual. No es un consejo de inversión.</p>`;
 }
+
+/* ---- carrusel de bienvenida ---- */
+let carI=0;
+function carruselHTML(){
+  const N=dNums(),sal=N.ing||2000000;
+  const miniT=(n,c1,c2,v)=>`<div class="mt" style="background:linear-gradient(135deg,${c1},${c2})"><b>${n}</b><i></i><span>${v}</span></div>`;
+  const subsL=Object.keys(D.subs).slice(0,4);const subs=subsL.length?subsL:['Netflix','Spotify','Disney+','YouTube Premium'];
+  const S=[
+   ['Todo en un solo lugar','Cuentas, tarjetas, deudas y gastos: tu plata completa de un vistazo.',`<div class="mgrid">${miniT('nequi','#2a0030','#12001a','$ 420.000')}${miniT('Bancolombia','#2b2b2b','#0d0d0d','$ 1.100.000')}${miniT('nu','#8a19e0','#4a0582','$ 300.000')}${miniT('Efectivo','#1f7a5c','#0e3d2e','$ 150.000')}</div>`],
+   ['Nunca olvides una suscripción','El calendario te muestra qué se cobra y qué día, con el logo de cada app.',`<div class="mcal">${Array.from({length:21},(_,i)=>{const j=[2,6,11,17].indexOf(i);return `<span>${j>=0?icoPago(subs[j]||'Netflix','Suscripciones',22):i+1}</span>`}).join('')}</div>`],
+   ['Sigue tu presupuesto','Pon un tope a cada categoría y mira cuánto te queda en el mes.',`<div class="mdona">${dona([{c:catC('Comida y mercado'),v:35},{c:catC('Transporte'),v:20},{c:catC('Salidas y diversión'),v:15},{c:catC('Suscripciones'),v:10},{c:'#2f2350',v:20}],'80 %','usado')}</div>`],
+   ['Tus tarjetas bajo control','Cada compra con tarjeta suma a lo que debes y la app calcula los intereses.',`<div class="mgrid uno">${miniT('Bancolombia · Crédito','#2b2b2b','#0d0d0d','Debes $ 2.350.000')}<div class="mbar"><i style="width:62%"></i></div><small class="dnota">62 % del cupo usado</small></div>`],
+   ['Alcanza tus metas',(D.meta3?'Tu meta: '+$m(D.meta3)+' en 3 años. ':'')+'Aparta un poco cada mes y mira cómo crece.',`<div class="mmeta"><b>${D.meta3?$m(D.meta3):$m(10000000)}</b><div class="mbar"><i style="width:26%"></i></div><small class="dnota">26 % ahorrado · vas a tiempo</small></div>`]];
+  return `<div class="car" id="car" onscroll="carScroll(this)">${S.map(([t,x,v])=>`<div class="carp"><div class="carv">${v}</div><h2 class="dtit" style="text-align:center;margin:18px 0 8px">${t}</h2><p class="dnota" style="text-align:center;font-size:15px">${x}</p></div>`).join('')}</div>
+   <div class="cdots">${S.map((_,i)=>`<i class="${i===carI?'on':''}"></i>`).join('')}</div>
+   <div class="dpie dentro"><button class="dbtn" id="carBtn" onclick="carSig()">${carI===S.length-1?'Empezar':'Siguiente'}</button></div>`;
+}
+function carScroll(el){const i=Math.round(el.scrollLeft/el.clientWidth);if(i===carI)return;carI=i;document.querySelectorAll('.cdots i').forEach((d,j)=>d.classList.toggle('on',j===i));const b=document.getElementById('carBtn');if(b)b.textContent=i===4?'Empezar':'Siguiente'}
+function carSig(){const el=document.getElementById('car');if(carI>=4){carI=0;return dSig()}el.scrollTo({left:(carI+1)*el.clientWidth,behavior:'smooth'})}
 /* ---- pacto ---- */
 function pactoHTML(){
   return `<div class="dcentro" style="justify-content:flex-start;padding-top:20px"><h2 class="dtit" style="text-align:center">Comprométete contigo mismo.</h2>
@@ -2034,7 +2080,7 @@ function dTerminar(){
   if(D.tra)datos.presu['Transporte']=D.tra;if(D.mer.v)datos.presu['Comida y mercado']=D.mer.v;if(D.res)datos.presu['Salidas y diversión']=D.res;
   if(D.meta3>0){const f=sumarMeses(hoy(),36,+hoy().slice(8));let m=datos.metas.find(x=>x.diag);
     if(m)Object.assign(m,{objetivo:D.meta3,fecha:f});else datos.metas.push({id:uid(),nombre:'Mi ahorro a 3 años',tipo:'otro',objetivo:D.meta3,fecha:f,inicial:0,creada:hoy(),diag:true})}
-  datos.perfil={hecho:true,fecha:hoy(),puntaje:dPuntaje(),nombre:D.nombre.trim(),firmado:D.firmado,resp:D.r,tiempo:D.r.tiempo||'',prestamos:!!D.prest};
+  datos.perfil={hecho:true,fecha:hoy(),puntaje:dPuntaje(),meta3m:D.meta3>0?Math.round(D.meta3/36/1000)*1000:0,nombre:D.nombre.trim(),firmado:D.firmado,resp:D.r,tiempo:D.r.tiempo||'',prestamos:!!D.prest};
   guardar();cerrarDiag();preTab='cal';preMesV=hoy().slice(0,7);irVista(D.prest&&!datos.deudas.length?'met':'pre');
   if(D.prest&&!datos.deudas.length){metTab='prest';pintarMet();setTimeout(()=>alert('Me dijiste que tienes préstamos: agrégalos aquí con "Nueva deuda" para seguir sus intereses y cuotas.'),300)}
 }
@@ -2123,6 +2169,7 @@ function planHTML(){
   tips.push('No pidas un préstamo para pagar otro, y <b>nunca uses préstamos "gota a gota"</b>: cobran intereses ilegales y es peligroso.');
   tips.push('Ten un pequeño fondo para emergencias (aunque sea '+$m(Math.max(100000,Math.round((t.gas||500000)*0.25/10000)*10000))+'), así un imprevisto no te obliga a usar la tarjeta.');
   tips.push('Programa los pagos el mismo día que te llega el sueldo y anota cada abono aquí para que la app te lleve la cuenta.');
+  const dg=consejosDiag();if(dg.length)o+=`<div class="sec"><h4>${P('#ff4fd8')}Según tu diagnóstico</h4><ul>${dg.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
   o+=`<div class="sec"><h4>${P('#c46cff')}Consejos de experto para ti</h4><ul>${tips.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
   o+=`<p class="nota">Este plan lo calcula la app con tus datos. Mira cómo repartir tu sueldo en <b>Repartir sueldo</b> y haz preguntas en <b>Chat con IA</b>.</p>`;
   return o;
@@ -2394,10 +2441,37 @@ function md(s){
   }
   cerrarL();return o;
 }
+
+/* ---- lo que respondiste en el diagnóstico cambia los consejos ---- */
+const TXT_D={sueno:{estres:'no volver a estresarse por el dinero',libre:'ser libre financieramente',patrimonio:'construir un gran patrimonio',eleccion:'trabajar por elección, no por obligación'},
+ impide:{donde:'no sabe adónde va su dinero',gastos:'tiene demasiados gastos',ahorrar:'no consigue ahorrar',imprev:'a menudo tiene imprevistos'},
+ tiempo:{'2':'2 minutos al día','5':'5 minutos al día',sem:'unos minutos a la semana',min:'lo menos posible'},
+ fin:{rojos:'a menudo termina el mes en números rojos',monedas:'le quedan unas monedas a fin de mes',poco:'consigue ahorrar un poco',mucho:'ahorra o invierte buena parte'}};
+function consejosDiag(){
+  const p=datos.perfil;if(!p?.hecho)return [];const r=p.resp||{},o=[];
+  if(r.impide==='donde')o.push('Dijiste que <b>no sabes adónde va tu dinero</b>: anota cada gasto apenas lo hagas con el botón <b>+ Gasto</b>, aunque sea pequeño. En un mes verás exactamente dónde se va.');
+  if(r.impide==='gastos')o.push('Dijiste que tienes <b>demasiados gastos</b>: revisa en <b>Presupuesto</b> las 3 categorías más altas y ponles un tope un 10 % más bajo que lo que gastas hoy.');
+  if(r.impide==='ahorrar')o.push('Dijiste que <b>no consigues ahorrar</b>: ahorra <b>primero</b>, no lo que sobre. El día que te pagan, pasa '+(p.meta3m?$m(p.meta3m):'una parte fija')+' a tu meta antes de gastar.');
+  if(r.impide==='imprev')o.push('Dijiste que <b>a menudo tienes imprevistos</b>: tu primera meta debería ser un <b>fondo de emergencia</b> de al menos un mes de gastos. Créalo en <b>Metas</b>.');
+  if(r.sueno==='estres')o.push('Tu sueño es <b>no estresarte por el dinero</b>: lo que más ayuda es saber siempre cuánto te queda. Mira el <b>Pronóstico</b> en Presupuesto antes de hacer una compra grande.');
+  if(r.sueno==='libre'||r.sueno==='eleccion')o.push('Tu sueño es <b>'+TXT_D.sueno[r.sueno]+'</b>: eso se logra cuando tus inversiones cubren tus gastos. Primero salir de deudas caras, luego invertir cada mes sin falta.');
+  if(r.sueno==='patrimonio')o.push('Quieres <b>construir un gran patrimonio</b>: mira la pestaña <b>Patrimonio</b> cada mes. Lo importante es que la línea suba, aunque sea poco.');
+  if(+r.f1>=4)o.push('Dijiste que tiendes a <b>culparte</b> cuando gastas de más: un mal día no daña el plan. Anótalo, mira el total del mes y sigue.');
+  if(r.fin==='rojos')o.push('Terminas el mes en rojo: antes de abonar extra a deudas, asegúrate de cubrir las cuotas mínimas y los gastos básicos para no caer en mora.');
+  if(r.tiempo==='min')o.push('Prefieres dedicarle <b>lo menos posible</b>: deja tus pagos fijos anotados en <b>Sueldo y pagos fijos</b> y la app te los muestra solos en el calendario.');
+  return o;
+}
+function rutinaHTML(){
+  const p=datos.perfil,t=p?.resp?.tiempo;if(!p?.hecho||!t||t==='min')return '';
+  const h=hoy(),dias=t==='sem'?7:1,desde=sumarDias(h,-(dias-1));
+  if(datos.trans.some(x=>x.fecha>=desde&&x.fecha<=h))return '';
+  return `<div class="rutina">${SV(ICS.reloj)}<div><b>Tu rutina: ${TXT_D.tiempo[t]}</b><small>${dias===1?'Todavía no anotas nada hoy.':'Esta semana no has anotado nada.'} ¿Gastaste algo?</small></div><button onclick="abrirTx('gasto')">Anotar</button></div>`;
+}
 function contextoIA(){
   const A=analisis(),{act,t,ord,extra,plan,base}=A;
   const tasa=x=>x.d.tasa?(String(x.d.tasa)+(x.d.tasaTipo==='MV'?'% mensual':'% E.A.')+' (= '+(x.c.mC*100).toFixed(2)+'% mensual)'):'sin interés';
   let s='Fecha de hoy: '+fFecha(hoy())+'. País: Colombia, pesos colombianos (COP).\n\n';
+  const pf=datos.perfil;if(pf?.hecho){const r=pf.resp||{};s+='PERFIL (diagnóstico del '+fFecha(pf.fecha)+', puntuación financiera '+pf.puntaje+'/100): '+[r.sueno&&'su sueño es '+TXT_D.sueno[r.sueno],r.impide&&'lo que le impide lograrlo: '+TXT_D.impide[r.impide],r.fin&&'a fin de mes '+TXT_D.fin[r.fin],r.tiempo&&'quiere dedicarle '+TXT_D.tiempo[r.tiempo],r.f1&&'tiende a culparse cuando gasta sin control: '+r.f1+'/5',r.f2&&'persevera cuando es difícil: '+r.f2+'/5'].filter(Boolean).join('; ')+'. Adapta tus consejos a esto.\n\n'}
   s+='INGRESOS: '+(datos.ingresos.length?datos.ingresos.map(x=>x.nombre+' '+$m(x.valor)+' '+FREC[x.frec][1]).join('; ')+'. Total al mes: '+$m(t.ing):'el usuario NO ha registrado ingresos todavía')+'\n';
   s+='GASTOS: '+(datos.gastos.length?datos.gastos.map(x=>x.nombre+' ['+x.cat+'] '+$m(x.valor)+' '+FREC[x.frec][1]).join('; ')+'. Total al mes: '+$m(t.gas):'no ha registrado gastos')+'\n';
   s+='CUOTAS DE DEUDAS AL MES: '+$m(t.cuotas)+'. LIBRE AL MES (ingresos - gastos - cuotas): '+$m(t.libre)+'\n\nDEUDAS ACTIVAS:\n';
