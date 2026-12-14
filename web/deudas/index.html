@@ -2185,7 +2185,7 @@ function avisosSync(){
 async function avisosActivar(){
   const est=document.getElementById('avEst');const msg=t=>{if(est)est.innerHTML=t};
   try{
-    if(!USUARIO){msg('Primero inicia sesión con Google.');return}
+    if(!USUARIO){msg('Primero inicia sesión.');return}
     msg('Pidiendo permiso...');
     const p=await Notification.requestPermission();
     if(p!=='granted'){msg('No diste permiso. En el iPhone: Ajustes → Notificaciones → CASH FINANZAS → Permitir.');return}
@@ -2295,7 +2295,7 @@ function atajoNuevo(){if(!confirm('El enlace viejo dejará de funcionar y tendr�
 function pintarAtajo(){
   const B=document.getElementById('ataBox');if(!B)return;
   let o=`<h3>Atajo rápido${cerrarX('mGen')}</h3><p class="nota" style="margin:-6px 0 12px">Anota un gasto, ingreso o deuda en segundos sin entrar a la app: tocas el atajo, escribes cuánto y en qué, y Guardar. La app se pone al día sola.</p>`;
-  if(!ES_WEB||!USUARIO){o+=`<div class="sec"><h4>${P('var(--ambar)')}Inicia sesión primero</h4><p>El atajo guarda lo que anotas en tu cuenta, por eso necesitas haber iniciado sesión con Google.</p>
+  if(!ES_WEB||!USUARIO){o+=`<div class="sec"><h4>${P('var(--ambar)')}Inicia sesión primero</h4><p>El atajo guarda lo que anotas en tu cuenta, por eso necesitas haber iniciado sesión.</p>
     <div class="pie" style="position:static;margin:10px 0 0;padding:0;border:0;background:none"><button class="btn pri" onclick="cerrar('mGen');abrirCuenta()">Iniciar sesión</button></div></div>`;B.innerHTML=o;return}
   if(!datos.atajo){o+=`<div class="pie" style="position:static;margin:0;padding:0;border:0;background:none"><button class="btn pri" onclick="atajoCrear()">Crear mi enlace del atajo</button></div><p class="nota" id="ataEst"></p>`;B.innerHTML=o;return}
   o+=`<div class="sec"><h4>${P('var(--verde)')}Tu enlace personal</h4><p style="word-break:break-all;font-size:13px">${esc(rapUrl())}</p>
@@ -2882,6 +2882,38 @@ async function entrarGoogle(){
     }
   }catch(e){ponerEstado('');alert(e&&e.code==='auth/network-request-failed'?'No hay internet. Conéctate e intenta otra vez.':'No se pudo iniciar sesión ('+(e.code||e.message)+').')}
 }
+const errAuth=e=>({'auth/invalid-email':'Ese correo no es válido. Revisa que esté bien escrito.','auth/missing-password':'Escribe la contraseña.','auth/weak-password':'La contraseña debe tener al menos 6 letras o números.',
+  'auth/email-already-in-use':'Ese correo ya tiene cuenta. Toca Entrar en vez de Crear cuenta.','auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Contraseña incorrecta.',
+  'auth/user-not-found':'No hay cuenta con ese correo. Toca Crear cuenta.','auth/too-many-requests':'Muchos intentos seguidos. Espera unos minutos e intenta otra vez.',
+  'auth/network-request-failed':'No hay internet. Conéctate e intenta otra vez.','auth/credential-already-in-use':'Ese correo ya está usado en otra cuenta.','auth/email-already-exists':'Ese correo ya está usado en otra cuenta.',
+  'auth/provider-already-linked':'Ya tienes una contraseña creada.','auth/requires-recent-login':'Por seguridad: cierra sesión, entra otra vez con Google y repite.','auth/operation-not-allowed':'El inicio con correo no está activado en Firebase.'}[e&&e.code]||'No se pudo ('+((e&&(e.code||e.message))||'error')+').');
+async function entrarCorreo(crear){
+  const m=t=>{const x=document.getElementById('cuMsg');if(x)x.innerHTML=t},rojo=t=>m('<span style="color:#ff8a95">'+esc(t)+'</span>');
+  const em=val('cuEmail').trim().toLowerCase(),pw=val('cuPass');
+  if(!em||!em.includes('@'))return rojo('Escribe tu correo.');if(pw.length<6)return rojo('La contraseña debe tener al menos 6 letras o números.');
+  m('Un momento...');
+  try{await fbCargar();
+    if(crear)await FB.auth.createUserWithEmailAndPassword(em,pw);else await FB.auth.signInWithEmailAndPassword(em,pw)}
+  catch(e){let t=errAuth(e);
+    if(!crear&&(e.code==='auth/invalid-credential'||e.code==='auth/wrong-password'))t+=' Si antes entrabas con Google: toca "Olvidé mi contraseña" y crea una desde el correo que te llega. Si nunca has tenido cuenta, toca Crear cuenta.';
+    rojo(t)}
+}
+async function olvideClave(){
+  const m=t=>{const x=document.getElementById('cuMsg');if(x)x.innerHTML=t};const em=val('cuEmail').trim().toLowerCase();
+  if(!em||!em.includes('@'))return m('<span style="color:#ff8a95">Escribe arriba tu correo y vuelve a tocar "Olvidé mi contraseña".</span>');
+  m('Enviando...');
+  try{await fbCargar();FB.auth.languageCode='es';await FB.auth.sendPasswordResetEmail(em);
+    m('<span style="color:var(--verde)">Te mandé un correo a '+esc(em)+' para crear tu contraseña. Ábrelo (revisa también Spam), pon la contraseña nueva y vuelve aquí a Entrar.</span>')}
+  catch(e){m('<span style="color:#ff8a95">'+esc(errAuth(e))+'</span>')}
+}
+async function crearClave(){
+  const m=t=>{const x=document.getElementById('cuMsg2');if(x)x.innerHTML=t};const pw=val('cuPass2');
+  if(pw.length<6)return m('<span style="color:#ff8a95">La contraseña debe tener al menos 6 letras o números.</span>');
+  m('Guardando...');
+  try{await USUARIO.linkWithCredential(firebase.auth.EmailAuthProvider.credential(USUARIO.email,pw));await USUARIO.reload();USUARIO=FB.auth.currentUser||USUARIO;
+    pintarCuenta();alert('Listo. Desde ahora entras con '+USUARIO.email+' y tu contraseña.')}
+  catch(e){m('<span style="color:#ff8a95">'+esc(errAuth(e))+'</span>')}
+}
 async function salir(){
   if(!confirm('¿Cerrar sesión? Tus datos siguen guardados en tu cuenta.'))return;
   const borrar=confirm('¿Quieres también borrar los datos de ESTE aparato?\n\nAceptar = borrarlos de aquí (siguen en tu cuenta)\nCancelar = dejarlos aquí');
@@ -2901,14 +2933,24 @@ function pintarCuenta(){
     <p>Toca el botón y se abre con todas las deudas que ya tienes aquí. Allí toca <b>Iniciar sesión</b>.</p>
     <div class="pie" style="position:static;margin:14px 0 0;padding:0;border:0;background:none"><button class="btn pri" onclick="irWeb()">Abrir la versión web con mis datos</button></div>
     <p class="nota">Dirección: ${WEB} (en el PC la puedes instalar desde Chrome con el ícono de instalar de la barra de direcciones).</p>`;return}
-  if(!USUARIO){B.innerHTML=`<p>Inicia sesión con tu cuenta de Google y tus deudas, abonos, sueldo y gastos quedan guardados en tu cuenta. Así los ves igual en el <b>celular</b> y en el <b>PC</b>, y no se pierden si cambias de celular.</p>
-    <ul class="pasos"><li>Lo que cambies en un aparato aparece solo en el otro.</li><li>Solo tú puedes ver tus datos.</li><li>Sin internet la app sigue funcionando y se pone al día cuando vuelva la conexión.</li></ul>
-    <div class="pie" style="position:static;margin:14px 0 0;padding:0;border:0;background:none"><button class="btn pri" onclick="entrarGoogle()"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>Entrar con Google</button></div>
-    ${syncEstado?`<p class="nota">${esc(syncEstado)}</p>`:''}`;return}
+  if(!USUARIO){B.innerHTML=`<p>Entra con tu <b>correo y una contraseña</b> y tus deudas, gastos y sueldo quedan guardados en tu cuenta. Así los ves igual en el <b>celular</b> y en el <b>PC</b>, y no se pierden si cambias de celular.</p>
+    <div class="campos">
+      <div class="campo full"><label>Correo</label><input id="cuEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" placeholder="tucorreo@gmail.com"></div>
+      <div class="campo full"><label>Contraseña</label><input id="cuPass" type="password" autocomplete="current-password" placeholder="Mínimo 6 letras o números" onkeydown="if(event.key==='Enter')entrarCorreo(false)"></div>
+      <div class="campo full"><label class="chk"><input type="checkbox" onchange="document.getElementById('cuPass').type=this.checked?'text':'password'"> Mostrar contraseña</label></div></div>
+    <p class="nota" id="cuMsg">${syncEstado?esc(syncEstado):''}</p>
+    <div class="pie" style="position:static;margin:6px 0 0;padding:0;border:0;background:none"><button class="btn" onclick="entrarCorreo(true)">Crear cuenta</button><button class="btn pri" onclick="entrarCorreo(false)">Entrar</button></div>
+    <p class="nota" style="text-align:center"><a href="#" onclick="event.preventDefault();olvideClave()" style="color:#c46cff">Olvidé mi contraseña</a></p>
+    <p class="nota" style="text-align:center;margin-top:14px">o también</p>
+    <button class="btn" style="width:100%;justify-content:center" onclick="entrarGoogle()"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg> Entrar con Google</button>`;return}
   const ok=/Guardado/.test(syncEstado),mal=/Falta|No se pudo/.test(syncEstado);
   B.innerHTML=`<div class="sec"><h4>${P(ok?'var(--verde)':mal?'var(--rojo)':'var(--ambar)')}${esc(syncEstado||'Conectado')}</h4>
     <p>Cuenta: <b>${esc(USUARIO.email||'')}</b></p>
     <p class="nota" style="margin:0">Entra con esta misma cuenta en el celular y en el PC (${WEB}) para ver lo mismo en los dos.<br>Se guarda en: <b>${FB_CFG.projectId}</b></p></div>
+    ${USUARIO.email&&!(USUARIO.providerData||[]).some(x=>x.providerId==='password')?`<div class="sec" style="margin-top:12px"><h4>${P('#c46cff')}Entrar con correo y contraseña</h4><p>Crea una contraseña para <b>${esc(USUARIO.email)}</b>. Después entras con tu correo y esta contraseña, sin pasar por Google. Tus datos siguen siendo los mismos.</p>
+      <div class="campos"><div class="campo full"><label>Contraseña nueva</label><input id="cuPass2" type="password" autocomplete="new-password" placeholder="Mínimo 6 letras o números"></div>
+      <div class="campo full"><label class="chk"><input type="checkbox" onchange="document.getElementById('cuPass2').type=this.checked?'text':'password'"> Mostrar contraseña</label></div></div>
+      <p class="nota" id="cuMsg2"></p><button class="btn pri" style="width:100%;justify-content:center" onclick="crearClave()">Crear mi contraseña</button></div>`:''}
     <button class="btn" style="width:100%;justify-content:center;margin-top:12px" onclick="abrirAtajo()">${SV('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>')}Atajo rápido del iPhone</button>
     <div class="pie" style="position:static;margin:14px 0 0;padding:0;border:0;background:none"><button class="btn" onclick="subirAhora()">Guardar ahora</button><button class="btn peligro" onclick="salir()">Cerrar sesión</button></div>`;
   const ps=document.getElementById('pieSync');if(ps)ps.textContent='';
