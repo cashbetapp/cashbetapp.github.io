@@ -2560,11 +2560,11 @@ async function pedirOpinion(){
 }
 
 /* ================== cuenta: guardar en la nube (Firebase, gratis) ================== */
-// Con cuenta, los datos se guardan en Firestore (deudas/{uid}) y se ven en el celular y en el PC.
+// Con cuenta, los datos se guardan en Firestore del proyecto propio mis-deudas-416cd (deudas/{uid}) y se ven en el celular y en el PC.
 // Solo el dueño puede leer o escribir su documento (regla de seguridad en Firebase).
 const WEB='https://cashbetapp.github.io/deudas/';
 const ES_WEB=location.protocol.startsWith('http');
-const FB_CFG={apiKey:"AIzaSyBMfr10eraDEdxCtOWLkQrKS-70OqptRnU",authDomain:"cashbet-2562a.firebaseapp.com",projectId:"cashbet-2562a",storageBucket:"cashbet-2562a.firebasestorage.app",messagingSenderId:"797897281390",appId:"1:797897281390:web:080d3f747e9652185a7b7f"};
+const FB_CFG={apiKey:"AIzaSyBWj1p_PeayqGXBM5UsEMjFHxVxlrOdOQ0",authDomain:"mis-deudas-416cd.firebaseapp.com",projectId:"mis-deudas-416cd",storageBucket:"mis-deudas-416cd.firebasestorage.app",messagingSenderId:"180972133048",appId:"1:180972133048:web:5f071cff95d055063eb24d"};
 let FB=null,fbProm=null,USUARIO=null,escucha=null,subirT=null,syncEstado='';
 function cargarJS(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 function fbCargar(){
