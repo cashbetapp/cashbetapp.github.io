@@ -105,6 +105,13 @@ jobs:
           ROBOT_PASS: ${{ secrets.ROBOT_PASS }}
         run: python avisos.py || echo "avisos falló, se sigue"
 
+      - name: Recordatorios de CASH FINANZAS (cuotas, suscripciones, sueldo y rutina; app web/deudas)
+        working-directory: robot
+        env:
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          DEUDAS_ROBOT_PASS: ${{ secrets.DEUDAS_ROBOT_PASS }}
+        run: python avisos_deudas.py || echo "avisos_deudas falló, se sigue"
+
       - name: Sellar el registro (rama sellos, CON historial) y verificarlo contra todos los sellos anteriores
         run: |
           URL="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"

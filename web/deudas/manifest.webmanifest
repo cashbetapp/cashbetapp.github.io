@@ -1,14 +1,24 @@
 {
-  "name": "Mis Deudas",
-  "short_name": "Mis Deudas",
+  "name": "CASH FINANZAS",
+  "short_name": "CASH FINANZAS",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0d1320",
-  "theme_color": "#0d1320",
+  "background_color": "#0b0716",
+  "theme_color": "#0b0716",
   "orientation": "portrait",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
