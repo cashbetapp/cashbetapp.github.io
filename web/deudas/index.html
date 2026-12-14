@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0716">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -342,9 +342,9 @@ button.tx:hover{background:#ffffff08}
 .prow .anotar{color:var(--verde);font-weight:600}
 .lapiz{background:none;border:1px solid var(--line);border-radius:10px;color:var(--mut);width:36px;height:36px;display:grid;place-items:center;cursor:pointer;flex:none}
 .lapiz svg{width:17px;height:17px}.lapiz:hover{color:var(--txt)}
-#diag{position:fixed;inset:0;z-index:40;display:none;overflow:auto;background:radial-gradient(700px 420px at 90% -5%,#4a1890aa,transparent 60%),radial-gradient(600px 420px at -10% 105%,#6a0f6a88,transparent 60%),#0b0716;overscroll-behavior:contain}
+#diag{position:fixed;inset:0;z-index:40;display:none;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;background:radial-gradient(700px 420px at 90% -5%,#4a1890aa,transparent 60%),radial-gradient(600px 420px at -10% 105%,#6a0f6a88,transparent 60%),#0b0716;overscroll-behavior:contain}
 #diag.on{display:block}
-.dg{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
+.dg{max-width:480px;width:100%;box-sizing:border-box;overflow-x:hidden;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
 .dtop{display:flex;align-items:center;gap:12px;height:40px;margin-bottom:10px}
 .datras,.dsalir{background:none;border:0;color:var(--mut);cursor:pointer;width:34px;height:34px;display:grid;place-items:center;flex:none}
 .datras svg,.dsalir svg{width:22px;height:22px}
@@ -385,7 +385,7 @@ button.tx:hover{background:#ffffff08}
 .aBase{fill:none;stroke:#2c2147;stroke-width:14}
 .aval{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4px}
 .aval span{font-size:24px;color:#2ee6a6;font-weight:700}
-.aval input{width:150px;background:none;border:0;outline:0;color:#2ee6a6;font-size:28px;font-weight:800;text-align:center;text-shadow:0 0 14px #2ee6a666}
+.aval input{width:180px;max-width:72%;background:none;border:0;outline:0;color:#2ee6a6;font-size:28px;font-weight:800;text-align:center;text-shadow:0 0 14px #2ee6a666}
 .aval input::placeholder{color:#4a3a7a}
 .aval2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .aval2 b{font-size:19px}.aval2 small{color:var(--mut);font-size:12px}
@@ -403,7 +403,7 @@ button.tx:hover{background:#ffffff08}
 .domit{background:#241a4a;border:0;border-radius:99px;padding:5px 12px;color:var(--mut);cursor:pointer;font-size:12.5px}
 .dgrande{display:flex;align-items:center;justify-content:center;gap:4px;background:#1e1533;border-radius:16px;padding:6px 10px;margin:0 auto;width:fit-content}
 .dgrande span{font-size:26px;font-weight:800;color:#d29bff}
-.dgrande input{background:none;border:0;outline:0;font-size:34px;font-weight:800;width:210px;text-align:center;color:#fff}
+.dgrande input{background:none;border:0;outline:0;font-size:34px;font-weight:800;width:220px;max-width:62vw;text-align:center;color:#fff}
 .dgrande input::placeholder{color:#4a3a7a}
 .ddias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .ddias button{aspect-ratio:1;border-radius:50%;border:0;background:#241a4a;color:var(--txt);cursor:pointer;font-weight:600;font-size:13px}
@@ -420,10 +420,10 @@ button.tx:hover{background:#ffffff08}
 .srow{display:flex;align-items:center;gap:8px;background:#1e1533;border-radius:12px;padding:6px 8px}
 .srow b{flex:1;font-size:13.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .srow label{display:flex;align-items:center;gap:3px;color:var(--mut);font-size:12px}
-.srow input{width:76px;background:#100a1f;border:1px solid #33245a;border-radius:8px;padding:6px;color:var(--txt);text-align:right}
+.srow input{width:84px;font-size:16px;background:#100a1f;border:1px solid #33245a;border-radius:8px;padding:6px;color:var(--txt);text-align:right}
 .srow input.dd{width:38px;text-align:center}
 .dmini{display:flex;align-items:center;gap:6px;margin:8px 0 0 48px;color:var(--mut)}
-.dmini input{width:120px;background:#100a1f;border:1px solid #33245a;border-radius:9px;padding:8px;color:var(--txt);text-align:right}
+.dmini input{width:130px;font-size:16px;background:#100a1f;border:1px solid #33245a;border-radius:9px;padding:8px;color:var(--txt);text-align:right}
 .sankey{width:100%;display:block;overflow:visible}
 .sankey .sk1{fill:var(--txt);font-size:10px;font-weight:600}.sankey .sk2{fill:var(--mut);font-size:9.5px}
 .dsec{font-size:17px;margin:18px 0 10px;display:flex;align-items:center;gap:6px}
@@ -438,17 +438,23 @@ button.tx:hover{background:#ffffff08}
 .dpill2{display:inline-block;border:1.5px solid #c77dff;border-radius:99px;padding:5px 14px;font-weight:700;color:#e2d8ff;box-shadow:0 0 12px #b26bff55}
 .curva{width:100%;display:block;margin-top:8px}.curva text{fill:var(--mut);font-size:10px}
 .gauge{width:230px;display:block;margin:0 auto}.gauge .g1{fill:var(--mut);font-size:11px}.gauge .g2{fill:#fff;font-size:30px;font-weight:800}
-.escala{margin-top:36px}
+.escala{margin-top:36px;width:100%}
 .dchk{display:flex;flex-direction:column;gap:14px;text-align:left;margin-top:8px;width:100%;max-width:330px}
 .dchk>div{display:flex;align-items:center;gap:12px;font-size:15px;opacity:0;animation:aparece .4s forwards}
 .dchk span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#9d4dff,#ff4fd8);box-shadow:0 0 12px #b26bff;color:#fff}
 .dchk span svg{width:14px;height:14px}
 @keyframes aparece{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
-.eleg{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-bottom:6px}
-.ebtn{display:grid;grid-template-columns:repeat(5,1fr);border:1.5px solid #33245a;border-radius:16px;overflow:hidden}
-.ebtn button{background:#170f2c;border:0;border-right:1px solid #33245a;padding:14px 0;cursor:pointer;color:#d29bff;display:grid;place-items:center}
-.ebtn button:last-child{border-right:0}
-.ebtn button.on{background:linear-gradient(135deg,#9d4dff,#ff4fd8);color:#fff}
+.eleg{display:flex;justify-content:space-between;color:var(--mut);font-size:12.5px;margin-top:10px;padding:0 4px}
+.ebtn{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%}
+.ebtn button{flex:none;border-radius:50%;border:2px solid #3a2b66;background:#170f2c;cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .15s,box-shadow .15s}
+.ebtn button:nth-child(1),.ebtn button:nth-child(5){width:60px;height:60px}
+.ebtn button:nth-child(2),.ebtn button:nth-child(4){width:50px;height:50px}
+.ebtn button:nth-child(3){width:42px;height:42px}
+.ebtn button:nth-child(-n+2){color:#ff7b9c;border-color:#5a2343}
+.ebtn button:nth-child(3){color:#b9a8e0}
+.ebtn button:nth-child(n+4){color:#5fe3b0;border-color:#1f5a47}
+.ebtn button:active{transform:scale(.92)}
+.ebtn button.on{background:linear-gradient(135deg,#9d4dff,#ff4fd8);color:#fff;border-color:transparent;box-shadow:0 0 18px #b26bffaa;transform:scale(1.08)}
 .camino{width:100%;max-width:340px;margin-bottom:16px}.camino text{fill:#fff;font-size:10px;font-weight:700}
 .dbig{font-size:38px;font-weight:800;background:linear-gradient(90deg,#d29bff,#ff6ad5);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #b26bff66)}
 .dniv{color:#7fb0ff;font-weight:700;font-size:14px}
@@ -481,7 +487,7 @@ button.tx:hover{background:#ffffff08}
 .pacto{background:#150e26;border:1px solid #8d4dff;border-radius:22px;padding:18px;text-align:center;box-shadow:0 0 30px #9d4dff44;width:100%}
 .pacto p{margin:8px 0;font-size:14.5px}
 .pacto .dcap{margin:12px 0}
-.dnom{width:100%;background:#100a1f;border:1px solid #33245a;border-radius:12px;padding:11px;color:var(--txt);text-align:center;font-size:16px;font-weight:700;margin-bottom:14px}
+.dnom{box-sizing:border-box;width:100%;background:#100a1f;border:1px solid #33245a;border-radius:12px;padding:11px;color:var(--txt);text-align:center;font-size:16px;font-weight:700;margin-bottom:14px}
 .huella{position:relative;width:110px;height:110px;border-radius:50%;border:0;background:radial-gradient(circle,#2a1650,#150e26);color:#d29bff;cursor:pointer;display:grid;place-items:center;margin:0 auto 6px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .huella>svg:last-child{width:54px;height:54px}
 .huella>svg:first-child{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
@@ -1811,7 +1817,7 @@ const PASOS=[
  {id:'met',html:()=>titulo('¿Tienes un ','método',' para seguir tu dinero?')+opc('met',[['no','No, para nada','x'],['nosigo','Sí, pero no lo sigo','repetir'],['si','Sí, y lo sigo','escudo']],1)},
  {id:'listo',auto:1600,sinBarra:1,html:()=>`<div class="dcentro"><div class="dpulso">${SV(ICS.estrella)}</div><h2 class="dtit" style="text-align:center">¿Listo para tu <em>diagnóstico financiero</em>?</h2></div>`},
  {id:'sal',html:()=>`<div class="dcentro"><div class="dlogo verde">${SV(ICS.billete)}</div><h2 class="dtit" style="text-align:center">Para empezar, ingresa tu salario</h2>
-   <div class="anillo"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" class="aBase"/></svg><label class="aval"><span>$</span><input id="dSal" inputmode="numeric" placeholder="0" value="${D.sal?D.sal.toLocaleString('es-CO'):''}" oninput="dNum(this);D.sal=num(this.value);dGuardar();dBtn()"></label></div>
+   <div class="anillo"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" class="aBase"/></svg><label class="aval"><span>$</span><input id="dSal" inputmode="numeric" placeholder="0" value="${D.sal?D.sal.toLocaleString('es-CO'):''}" oninput="dNum(this);dAjusta(this);D.sal=num(this.value);dGuardar();dBtn()"></label></div>
    <p class="dnota">Lo que recibes al mes. Podrás cambiarlo más tarde.</p></div>`,btn:['Confirmar',()=>D.sal>0],alt:['Más tarde'],foco:'dSal'},
  {id:'fijos',html:()=>fijosHTML(),btn:null},
  {id:'prep',auto:3600,sinBarra:1,html:()=>`<div class="dcentro"><div class="dpulso">${SV(ICS.estrella)}</div><h2 class="dtit" style="text-align:center">¡Estoy preparando tu análisis personalizado!</h2>
@@ -1836,6 +1842,8 @@ const PASOS=[
 ];
 ICS.calendario='<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>';
 ICS.reloj='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
+// achica la letra cuando el número es largo, para que se vea completo
+function dAjusta(el){if(!el)return;const n=el.value.length,base=el.id==='dSal'?28:34,f=n<=7?base:n<=9?base*.84:n<=11?base*.7:base*.6;el.style.fontSize=Math.round(f)+'px'}
 function dNum(el){const n=num(el.value);el.value=n?n.toLocaleString('es-CO'):''}
 let dTimer=null;
 function pintarDiag(){
@@ -1847,7 +1855,7 @@ function pintarDiag(){
     <div class="dcuerpo" id="dCuerpo">${P.html()}</div>
     ${btn||P.alt?`<div class="dpie">${P.alt?`<button class="dbtn2" onclick="dAlt()">${P.alt[0]}</button>`:''}${btn?`<button class="dbtn" id="dBtn" onclick="dSig()">${btn[0]}</button>`:''}</div>`:''}
   </div>`;
-  dBtn();el.scrollTop=0;
+  dBtn();el.scrollTop=0;el.scrollLeft=0;['dSal','dFij'].forEach(i=>dAjusta(document.getElementById(i)));
   if(P.auto)dTimer=setTimeout(()=>{if(PASOS[D.paso]===P)dSig()},P.auto);
   if(P.foco&&matchMedia('(pointer:fine)').matches)setTimeout(()=>document.getElementById(P.foco)?.focus(),80);
   if(P.id==='estudio')estudioCorrer();
@@ -1878,7 +1886,7 @@ function fijosHTML(){
     if(sel.length)o+=`<div class="ssel">${sel.map(n=>`<div class="srow">${icoPago(n,'Suscripciones',28)}<b>${esc(n)}</b><label>$<input inputmode="numeric" value="${(D.subs[n].v||0).toLocaleString('es-CO')}" oninput="dNum(this);D.subs['${n}'].v=num(this.value);dGuardar()" onchange="pintarDiag()"></label><label>día<input inputmode="numeric" class="dd" value="${D.subs[n].dia||''}" placeholder="—" oninput="D.subs['${n}'].dia=Math.min(31,parseInt(this.value)||0);dGuardar()"></label></div>`).join('')}<p class="dnota" style="margin:6px 0 0">Precios aproximados: cámbialos por lo que pagas.</p></div>`;
   }else{
     const v=fijosVal(F.k);
-    o+=`<label class="dgrande"><span>$</span><input id="dFij" inputmode="numeric" placeholder="0" value="${v?v.toLocaleString('es-CO'):''}" oninput="dNum(this);dFijSet(num(this.value))"></label>`;
+    o+=`<label class="dgrande"><span>$</span><input id="dFij" inputmode="numeric" placeholder="0" value="${v?v.toLocaleString('es-CO'):''}" oninput="dNum(this);dAjusta(this);dFijSet(num(this.value))"></label>`;
     if(F.dia&&v)o+=`<p class="dnota" style="text-align:center;margin:10px 0 6px">¿Qué día del mes lo pagas?</p><div class="ddias">${Array.from({length:31},(_,i)=>`<button class="${D.viv.dia===i+1?'on':''}" onclick="D.viv.dia=${i+1};dGuardar();pintarDiag()">${i+1}</button>`).join('')}</div>`;
     if(F.modo&&v)o+=`<div class="dmodo">${[['semana','Cada semana',$m(Math.round(v/4.33/100)*100)+'/semana'],['depende','Depende',$m(v)+'/mes']].map(([k,t,s])=>`<button class="${D.mer.modo===k?'on':''}" onclick="D.mer.modo='${k}';dGuardar();pintarDiag()">${SV(ICS.calendario)}<b>${t}</b><small>${s}</small></button>`).join('')}</div>`;
   }
@@ -1957,12 +1965,12 @@ function pot1HTML(){
 function fraseHTML(k,a,b,c){
   const ic=['<path d="M7 14V4M7 14l3.5 6.5c1.2.4 2.5-.4 2.5-1.7V15h5.3a2 2 0 0 0 2-2.3l-1-6A2 2 0 0 0 17.3 5H10a3 3 0 0 0-3 2"/><rect x="2" y="4" width="5" height="10" rx="1"/>'];
   return `<div style="padding-top:12vh"><h2 class="dtit">${a}<em>${b}</em>${c}</h2></div>
-   <div class="escala"><div class="eleg"><small>Para nada</small><small>Totalmente</small></div><div class="ebtn">${[1,2,3,4,5].map(n=>`<button class="${D.r[k]==n?'on':''}" onclick="dResp('${k}','${n}',1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:${n>3?'rotate(180deg)':n===3?'rotate(-90deg)':'none'};width:${n===1||n===5?26:n===3?18:21}px">${ic[0]}</svg></button>`).join('')}</div></div>`;
+   <div class="escala"><div class="ebtn">${[1,2,3,4,5].map(n=>`<button class="${D.r[k]==n?'on':''}" onclick="dResp('${k}','${n}',1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:${n>3?'rotate(180deg)':n===3?'rotate(-90deg)':'none'};width:${n===1||n===5?28:n===3?18:22}px">${ic[0]}</svg></button>`).join('')}</div><div class="eleg"><span>Para nada</span><span>Totalmente</span></div></div>`;
 }
 function caminoSVG(){
   const N=dNums(),b=Math.max(100000,Math.round(Math.max(0,N.libre)/1000)*1000);
-  const p=[[30,170,'Estás aquí'],[110,140,$c(b)],[180,100,$c(b*10)],[250,40,$c(b*100)]];
-  return `<svg class="camino" viewBox="0 0 300 200"><path d="M30 170 C80 165 100 150 110 140 S160 110 180 100 S230 60 250 40" fill="none" stroke="#d29bff" stroke-width="3" style="filter:drop-shadow(0 0 6px #b26bff)"/>
+  const p=[[48,170,'Estás aquí'],[120,140,$c(b)],[188,100,$c(b*10)],[252,44,$c(b*100)]];
+  return `<svg class="camino" viewBox="0 0 300 200"><path d="M48 170 C90 165 110 150 120 140 S168 110 188 100 S234 64 252 44" fill="none" stroke="#d29bff" stroke-width="3" style="filter:drop-shadow(0 0 6px #b26bff)"/>
    ${p.map(([x,y,t],i)=>`<circle cx="${x}" cy="${y}" r="${i?6:9}" fill="${i?'#150e26':'#ff4fd8'}" stroke="#d29bff" stroke-width="2.5"/><rect x="${x-(i?32:40)}" y="${y-30}" width="${i?64:80}" height="20" rx="10" fill="${i?'#241a4a':'#9d4dff'}"/><text x="${x}" y="${y-16}" text-anchor="middle">${t}</text>`).join('')}</svg>`;
 }
 function meta3Base(){const N=dNums();return Math.max(0,N.libre)*36}
