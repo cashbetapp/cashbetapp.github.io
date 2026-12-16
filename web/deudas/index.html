@@ -343,6 +343,9 @@ button.tx:hover{background:#ffffff08}
 .prow .anotar{color:var(--verde);font-weight:600}
 .lapiz{background:none;border:1px solid var(--line);border-radius:10px;color:var(--mut);width:36px;height:36px;display:grid;place-items:center;cursor:pointer;flex:none}
 .lapiz svg{width:17px;height:17px}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:9999;max-width:min(92vw,420px);width:max-content;
+  background:#1b1230;color:#fff;border:1px solid #2ee6a6;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.35;box-shadow:0 10px 30px #0009;transition:.25s}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .item.editando{outline:2px solid #c46cff;outline-offset:-2px;border-radius:12px}
 #platLista .item .lapiz{width:32px;height:32px;margin-left:4px}.lapiz:hover{color:var(--txt)}
 #diag{position:fixed;inset:0;z-index:40;display:none;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;background:radial-gradient(700px 420px at 90% -5%,#4a1890aa,transparent 60%),radial-gradient(600px 420px at -10% 105%,#6a0f6a88,transparent 60%),#0b0716;overscroll-behavior:contain}
@@ -1417,6 +1420,7 @@ function guardarTx(){
   if(t.cuenta&&!t.cuenta.startsWith('tc:'))try{localStorage.setItem('misdeudas_ultcta',t.cuenta)}catch(e){}
   if(viejo)datos.trans[datos.trans.indexOf(viejo)]=t;else datos.trans.push(t);
   guardar();cerrar('mGen');pintar();
+  if(t.tipo==='gasto'&&t.cat)revisarTope(t.cat,t.fecha.slice(0,7));
 }
 function borrarTx(id){
   if(!confirm('¿Borrar este movimiento?'))return;
@@ -1664,12 +1668,12 @@ function ocurr(x,ym){
 }
 function eventosMes(ym){
   const ev=[],H=hoy();
-  datos.gastos.forEach(x=>ocurr(x,ym).forEach(d=>ev.push({dia:d,nom:x.nombre,v:x.valor,tipo:'gasto',cat:x.cat})));
-  datos.ingresos.forEach(x=>ocurr(x,ym).forEach(d=>ev.push({dia:d,nom:x.nombre,v:x.valor,tipo:'ingreso',cat:'Sueldo'})));
+  datos.gastos.forEach(x=>ocurr(x,ym).forEach(d=>ev.push({dia:d,nom:x.nombre,v:x.valor,tipo:'gasto',cat:x.cat,id:x.id})));
+  datos.ingresos.forEach(x=>ocurr(x,ym).forEach(d=>ev.push({dia:d,nom:x.nombre,v:x.valor,tipo:'ingreso',cat:'Sueldo',id:x.id})));
   datos.deudas.forEach(dd=>{const c=calcular(dd);if(c.pagada||!(dd.cuota>0)||ym<dd.fechaInicio.slice(0,7))return;
     const dia=Math.min(Number((dd.proximoPago||dd.fechaInicio).slice(8)),diasDelMes(ym));
     const pagado=c.prox&&c.prox.slice(0,7)>ym&&ym>=H.slice(0,7);
-    ev.push({dia,nom:dd.nombre,v:c.prox&&c.prox.slice(0,7)===ym?c.aPagar:dd.cuota,tipo:'deuda',cat:'Pago de deudas',pagado,mora:c.venc>0&&ym===H.slice(0,7)})});
+    ev.push({dia,nom:dd.nombre,v:c.prox&&c.prox.slice(0,7)===ym?c.aPagar:dd.cuota,tipo:'deuda',cat:'Pago de deudas',id:dd.id,pagado,mora:c.venc>0&&ym===H.slice(0,7)})});
   return ev.sort((a,b)=>a.dia-b.dia);
 }
 function calHTML(){
@@ -2176,7 +2180,7 @@ const VAPID_PUB='BKrTLfpmyS-tz7TVP1JhQwDOAVE07qSGOrHDZQn08ynpOO68zz-o_jg2J0gxN22
 const CLAVE_AV='misdeudas_avisos';
 ICS.campana='<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/>';
 function avCfg(){let c={};try{c=JSON.parse(localStorage.getItem(CLAVE_AV))||{}}catch(e){}
-  return Object.assign({on:false,hora:8,pagos:true,subsc:true,sueldo:true,rutina:!!(datos.perfil?.resp?.tiempo&&datos.perfil.resp.tiempo!=='min'),rutinaHora:20},c)}
+  return Object.assign({on:false,hora:8,pagos:true,subsc:true,sueldo:true,presu:true,rutina:!!(datos.perfil?.resp?.tiempo&&datos.perfil.resp.tiempo!=='min'),rutinaHora:20},c)}
 function avGuardarCfg(c){localStorage.setItem(CLAVE_AV,JSON.stringify(c))}
 const esIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const instalada=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -2189,7 +2193,7 @@ function avEventos(){
   for(let k=0;k<2;k++){const ym=sumarMeses(H.slice(0,7)+'-01',k,1).slice(0,7);
     eventosMes(ym).forEach(e=>{const f=ym+'-'+String(e.dia).padStart(2,'0');if(f<H||f>lim||e.pagado)return;
       if(e.tipo==='gasto'){const g=datos.gastos.find(x=>x.nombre===e.nom&&x.dia);if(!g)return}
-      out.push({f,t:e.tipo,n:e.nom,v:Math.round(e.v||0),c:e.cat||''})})}
+      out.push({f,t:e.tipo,n:e.nom,v:Math.round(e.v||0),c:e.cat||'',i:e.id||''})})}
   return out.slice(0,120);
 }
 function ultimaTx(){return datos.trans.reduce((m,t)=>t.fecha>m?t.fecha:m,'')}
@@ -2198,7 +2202,7 @@ function avisosSync(){
   const c=avCfg();if(!c.on||!USUARIO||!FB)return;
   clearTimeout(avSyncT);avSyncT=setTimeout(async()=>{
     try{await FB.db.collection('avisos').doc(USUARIO.uid).set({on:true,hora:c.hora,pagos:c.pagos,subsc:c.subsc,sueldo:c.sueldo,rutina:c.rutina,rutinaHora:c.rutinaHora,
-      eventos:avEventos(),ultimaTx:ultimaTx(),mod:Date.now()},{merge:true})}catch(e){console.warn('avisos',e)}},800);
+      eventos:avEventos(),ultimaTx:ultimaTx(),presuOn:c.presu,presu:presuAvisos(),rk:datos.atajo||'',mod:Date.now()},{merge:true})}catch(e){console.warn('avisos',e)}},800);
 }
 async function avisosActivar(){
   const est=document.getElementById('avEst');const msg=t=>{if(est)est.innerHTML=t};
@@ -2248,6 +2252,7 @@ function pintarAvisos(){
       ${sw('pagos','Cuotas de deudas','El día antes y el mismo día del pago')}
       ${sw('subsc','Suscripciones y pagos fijos','El día que se cobran (Netflix, arriendo...)')}
       ${sw('sueldo','Día de sueldo','Para que repartas la plata apenas llegue')}
+      ${sw('presu','Alertas de presupuesto','Cuando llegues al 80 % del tope de una categoría y si te pasas')}
       <div class="avfila"><span>Hora de los avisos</span>${horas('hora',[6,7,8,9,10,12,14,18])}</div>
       ${sw('rutina','Rutina diaria','Si no has anotado nada en el día, te pregunto si gastaste algo')}
       ${c.rutina?`<div class="avfila"><span>Hora de la rutina</span>${horas('rutinaHora',[12,18,19,20,21,22])}</div>`:''}
@@ -2258,6 +2263,83 @@ function pintarAvisos(){
   B.innerHTML=o;
 }
 
+/* ---- mensajes del banco (SMS) que llegan por la automatización del iPhone ---- */
+const BANCOS_SMS=[['bancolombia','Bancolombia'],['nequi','Nequi'],['daviplata','Daviplata'],['davivienda','Davivienda'],['bbva','BBVA'],['bogota','Bogotá'],['occidente','Occidente'],['popular','Popular'],['av villas','AV Villas'],['scotiabank','Scotiabank'],['colpatria','Colpatria'],['falabella','Falabella'],['itau','Itaú'],['lulo','Lulo'],['rappipay','RappiPay'],['movii','Movii'],['caja social','Caja Social'],['nu colombia','Nu'],['nubank','Nu']];
+const CAT_PAL=[[/mercad|\bd1\b|\bara\b|exito|olimpica|jumbo|carulla|tienda|fruver|supermerc|makro|metro\b|isimo|justo y bueno|panader|carnicer/,'Comida y mercado'],
+  [/almuerz|desayun|restaur|rappi|domicil|hamburg|pizza|cafe|helad|cerve|licor|cine|cinemark|cinecolombia|\bbar\b|mcdonald|kfc|frisby|crepes|el corral|presto|juan valdez|starbucks|subway|ifood|didi food/,'Salidas y diversión'],
+  [/\bbus\b|taxi|uber|didi|indriver|cabify|transmilenio|tullave|\bmio\b|metro de|gasolin|terpel|primax|biomax|texaco|esso|parquead|peaje|sitp/,'Transporte'],
+  [/\bluz\b|acueduct|\bepm\b|codensa|enel|vanti|gases|energia|aguas de|emcali|air-e|afinia/,'Servicios (luz, agua, gas)'],
+  [/arriendo|administracion|hipotec/,'Arriendo o vivienda'],
+  [/celular|recarga|claro|movistar|\btigo\b|\bwom\b|\betb\b|internet/,'Celular e internet'],
+  [/droguer|farmac|cruz verde|cafam|colsubsidio|la rebaja|medic|clinica|hospital|\beps\b|odont/,'Salud'],
+  [/ropa|zapat|tenis|falabella|zara|h&m|koaj|arturo calle|studio f|pull|bershka|peluquer|barber|cosmet/,'Ropa y personales'],
+  [/netflix|spotify|disney|\bhbo\b|\bmax\b|prime video|amazon prime|youtube|icloud|apple\.com|google one|smart ?fit|bodytech|gimnas/,'Suscripciones'],
+  [/colegio|universid|curso|libreria|matricul|platzi/,'Estudio']];
+function catTexto(t){const m=marcaDe(t);if(m&&m.cat&&CATS.includes(m.cat))return m.cat;const n=sinTilde(t);const k=CAT_PAL.find(([r])=>r.test(n));return k?k[1]:'Otros'}
+function montoSMS(s){
+  const m=s.match(/(?:cop|\$|usd)\s*\$?\s*(\d[\d.,]*)/i)||s.match(/\b(?:por|de|valor)\s+(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?)/i);if(!m)return 0;
+  let n=m[1].replace(/[.,]+$/,'');if(/[.,]\d{1,2}$/.test(n))n=n.replace(/[.,]\d{1,2}$/,'');return +n.replace(/\D/g,'')||0}
+function leerSMS(raw){
+  let t=String(raw||'');try{t=decodeURIComponent(t.replace(/\+/g,' '))}catch(e){}
+  t=t.replace(/\s+/g,' ').trim();const n=sinTilde(t);if(!t)return null;
+  const v=montoSMS(t);if(!v)return null;
+  let tipo=null;
+  if(/recibiste|te (?:enviaron|transfirieron|consignaron|llego)|consignacion|abono a tu|abonaron|ha recibido|recibio|pago de nomina|\bnomina\b|deposito/.test(n))tipo='ingreso';
+  else if(/compraste|compra por|compra de|compra en|le informa compra|pagaste|pago por|pago de|transferiste|enviaste|retiraste|retiro|debito|realizaste|transaccion|avance|uso de (?:su|tu) tarjeta/.test(n))tipo='gasto';
+  if(!tipo)return null;
+  if(/codigo|clave|\botp\b|token|no compartas/.test(n)&&!/compraste|pagaste|transferiste|enviaste|recibiste/.test(n))return null;
+  const banco=(BANCOS_SMS.find(([k])=>n.includes(k))||[])[1]||'';
+  let lugar='';
+  for(const m of t.matchAll(/(?:^|\s)(?:en|a|de)\s+([A-Za-zÁÉÍÓÚÑáéíóúñ0-9*][^,.;:\n$]{1,40}?)(?=\s+(?:con|desde|en|de|el|por|a las|hoy|cuenta|tu|su|t\.?\s?(?:deb|cred)|tarjeta|producto)\b|\s+\d{1,2}[/-]\d|[,.;:]|$)/gi)){
+    const x=m[1].trim().replace(/^(?:pago de )?nomina de /i,'');if(/^(tu|su|la|el|los|las|una|un|cuenta|tarjeta|nequi|bancolombia|cop|\d+)$/i.test(x)||/^\d/.test(x))continue;lugar=x;break}
+  return {tipo,valor:v,lugar,banco,credito:/t\.?\s?cred|tarjeta de credito|\btc\b|credito/.test(n),retiro:/retir|avance/.test(n),pagoTarjeta:/pago (?:a|de) (?:tu |su )?tarjeta|pago tc/.test(n),texto:t};
+}
+function aplicarSMS(tid,raw,fecha){
+  const s=leerSMS(raw);if(!s||s.pagoTarjeta)return false;
+  const nb=sinTilde(s.banco).split(' ')[0];
+  let cta=(nb&&datos.cuentas.find(c=>sinTilde(c.nombre).includes(nb)))?.id||'';
+  if(!cta){cta=localStorage.getItem('misdeudas_ultcta')??(datos.cuentas[0]?.id||'');if(cta.startsWith('tc:')||!datos.cuentas.some(c=>c.id===cta))cta=datos.cuentas[0]?.id||''}
+  const base={id:tid,creado:Date.now(),valor:s.valor,fecha,cuenta:cta,rapido:true,sms:true};
+  if(s.retiro){const ef=datos.cuentas.find(c=>c.tipo==='efectivo');if(!ef||!cta||ef.id===cta)return false;
+    datos.trans.push({...base,tipo:'transf',destino:ef.id,nota:'Retiro '+s.banco});return 'Retiro de '+$m(s.valor)+' pasado a efectivo'}
+  if(s.tipo==='ingreso'){datos.trans.push({...base,tipo:'ingreso',cat:/nomina|sueldo|salario/.test(sinTilde(s.texto))?'Sueldo':'Otros ingresos',nota:s.lugar||('Recibido '+s.banco).trim()});return 'Ingreso de '+$m(s.valor)+(s.lugar?' de '+s.lugar:'')}
+  const cat=catTexto(s.lugar||s.texto),nota=s.lugar||((/transfer|enviaste/.test(sinTilde(s.texto))?'Transferencia ':'Compra ')+s.banco).trim();
+  if(s.credito&&nb){const d=datos.deudas.find(z=>z.tipo==='tarjeta'&&sinTilde(z.nombre).includes(nb)&&!calcular(z).pagada);
+    if(d){const dm=uid();d.movs.push({id:dm,tipo:'cargo',valor:s.valor,fecha:fecha<d.fechaInicio?d.fechaInicio:fecha,nota});
+      datos.trans.push({...base,tipo:'gasto',cat,nota,cuenta:'tc:'+d.id,deuda:d.id,dmov:dm});return {txt:'Gasto de '+$m(s.valor)+' en '+nota+' (tarjeta '+d.nombre+')',cat}}}
+  datos.trans.push({...base,tipo:'gasto',cat,nota});return {txt:'Gasto de '+$m(s.valor)+' en '+nota,cat};
+}
+/* ---- alertas de presupuesto ---- */
+function toast(msg,color){let el=document.getElementById('toast');
+  if(!el){el=document.createElement('div');el.id='toast';el.onclick=()=>el.classList.remove('on');document.body.appendChild(el)}
+  el.innerHTML=esc(msg);el.style.borderColor=color==='rojo'?'#ff4d5e':color==='ambar'?'#f5a623':'#2ee6a6';el.classList.add('on');
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),6000)}
+function revisarTope(cat,ym){
+  if(!cat||cat==='Pago de deudas'||ym!==hoy().slice(0,7)||datos.presu[cat]==null)return;
+  const tope=presuCat(cat);if(!(tope>0))return;
+  const g=gastadoMes(ym).cats[cat]||0,pct=g/tope,lvl=g>tope?100:pct>=.8?80:0;if(!lvl)return;
+  const k=`p${lvl}|${ym}|${cat}`;let ya={};try{ya=JSON.parse(localStorage.getItem('misdeudas_topes')||'{}')}catch(e){}
+  if(ya[k])return;ya[k]=1;if(lvl===100)ya[`p80|${ym}|${cat}`]=1;
+  for(const x of Object.keys(ya))if(x.split('|')[1]<ym)delete ya[x];localStorage.setItem('misdeudas_topes',JSON.stringify(ya));
+  const msg=lvl===100?`Te pasaste del presupuesto de ${corto(cat)}: llevas ${$m(g)} de ${$m(tope)}.`:`Ya usaste el ${Math.round(pct*100)} % de ${corto(cat)}. Te quedan ${$m(tope-g)} este mes.`;
+  setTimeout(()=>{toast(msg,lvl===100?'rojo':'ambar');sonar('aviso')},400);
+  if(USUARIO&&FB){const e={[k]:true};if(lvl===100)e[`p80|${ym}|${cat}`]=true;FB.db.collection('avisos').doc(USUARIO.uid).set({env:e},{merge:true}).catch(()=>{})}
+}
+function presuAvisos(){const ym=hoy().slice(0,7),G=gastadoMes(ym),o={};
+  Object.keys(datos.presu||{}).forEach(c=>{const t=presuCat(c);if(t>0&&c!=='Pago de deudas')o[c]={n:corto(c),tope:Math.round(t),g:Math.round(G.cats[c]||0)}});return {ym,cats:o}}
+/* ---- al tocar un recordatorio se abre el formulario listo ---- */
+function abrirDesdeAviso(){
+  const q=new URLSearchParams(location.search),a=q.get('abrir');if(!a)return;
+  history.replaceState(null,'',location.pathname);
+  const [t,id]=a.split(':'),fmt=v=>Math.round(v||0).toLocaleString('es-CO');
+  setTimeout(()=>{
+    if(t==='deuda'){const d=datos.deudas.find(x=>x.id===id);abrirTx('deuda');const s=document.getElementById('tDeuda');
+      if(d&&s&&[...s.options].some(o=>o.value===id)){s.value=id;val('tValor','');s.dispatchEvent(new Event('change'))}}
+    else if(t==='gasto'){const g=datos.gastos.find(x=>x.id===id);abrirTx('gasto',null,g?.cat);if(g){val('tValor',fmt(g.valor));val('tNota',g.nombre)}}
+    else if(t==='ingreso'){const g=datos.ingresos.find(x=>x.id===id);abrirTx('ingreso');if(g){val('tValor',fmt(g.valor));val('tNota',g.nombre)}}
+    else abrirTx('gasto');
+  },500);
+}
 /* ================== atajo rápido (iPhone: centro de control / pantalla de inicio) ================== */
 // La página rapido.html deja lo anotado en rapido/{clave}/items; la app lo recoge, lo guarda y lo borra de ahí.
 let rapEscucha=null,rapUltDoc='';
@@ -2272,27 +2354,30 @@ async function rapPublicar(forzar){
 function rapAplicar(id,x){
   const tid='r_'+id;if(datos.trans.some(t=>t.id===tid)||datos.deudas.some(d=>d.id===tid))return false;
   const v=Math.round(+x.valor||0);if(!(v>0))return false;
-  const f=/^\d{4}-\d{2}-\d{2}$/.test(x.fecha||'')?x.fecha:hoy(),nota=String(x.nota||'').slice(0,80).trim();
+  const f=/^\d{4}-\d{2}-\d{2}$/.test(x.fecha||'')?x.fecha:hoy();
+  if(x.cat==='sms')return aplicarSMS(tid,x.nota,f);
+  const nota=String(x.nota||'').slice(0,80).trim();
   let cta=localStorage.getItem('misdeudas_ultcta')??(datos.cuentas[0]?.id||'');if(cta.startsWith('tc:')||!datos.cuentas.some(c=>c.id===cta))cta=datos.cuentas[0]?.id||'';
   const base={id:tid,creado:Date.now(),valor:v,fecha:f,cuenta:cta,nota,rapido:true};
-  if(x.tipo==='gasto'){const c=CATS.includes(x.cat)?x.cat:(marcaDe(nota)?.cat&&CATS.includes(marcaDe(nota).cat)?marcaDe(nota).cat:'Otros');datos.trans.push({...base,tipo:'gasto',cat:c})}
-  else if(x.tipo==='ingreso'){datos.trans.push({...base,tipo:'ingreso',cat:CATS_ING.includes(x.cat)?x.cat:'Sueldo'})}
+  if(x.tipo==='gasto'){const c=CATS.includes(x.cat)?x.cat:(marcaDe(nota)?.cat&&CATS.includes(marcaDe(nota).cat)?marcaDe(nota).cat:'Otros');datos.trans.push({...base,tipo:'gasto',cat:c});return {txt:'Gasto de '+$m(v)+(nota?' en '+nota:''),cat:c}}
+  else if(x.tipo==='ingreso'){datos.trans.push({...base,tipo:'ingreso',cat:CATS_ING.includes(x.cat)?x.cat:'Sueldo'});return 'Ingreso de '+$m(v)+(nota?' ('+nota+')':'')}
   else if(x.tipo==='pago'){const d=datos.deudas.find(z=>z.id===x.deuda);if(!d)return false;
     const ff=f<d.fechaInicio?d.fechaInicio:f,dm=uid();
     d.movs.push({id:dm,tipo:'abono',valor:v,fecha:ff,nota:'Desde el atajo',alDia:true});
-    datos.trans.push({...base,fecha:ff,tipo:'gasto',cat:'Pago de deudas',deuda:d.id,dmov:dm,nota:'Pago '+d.nombre})}
-  else if(x.tipo==='deuda'){datos.deudas.push({id:tid,movs:[],nombre:nota||'Deuda nueva',tipo:'persona',saldoInicial:v,fechaInicio:f,proximoPago:'',cuota:0,tasa:0,tasaTipo:'EA',tasaMora:'',cargoMora:0,manejo:0,nota:'Anotada desde el atajo',red:''})}
-  else return false;
-  return true;
+    datos.trans.push({...base,fecha:ff,tipo:'gasto',cat:'Pago de deudas',deuda:d.id,dmov:dm,nota:'Pago '+d.nombre});return 'Pago de '+$m(v)+' a '+d.nombre}
+  else if(x.tipo==='deuda'){datos.deudas.push({id:tid,movs:[],nombre:nota||'Deuda nueva',tipo:'persona',saldoInicial:v,fechaInicio:f,proximoPago:'',cuota:0,tasa:0,tasaTipo:'EA',tasaMora:'',cargoMora:0,manejo:0,nota:'Anotada desde el atajo',red:''});return 'Deuda nueva: '+(nota||'Deuda nueva')+' por '+$m(v)}
+  return false;
 }
 function rapEscuchar(){
   if(rapEscucha){rapEscucha();rapEscucha=null}
   if(!datos.atajo||!USUARIO||!FB)return;
   rapPublicar().catch(()=>{});
   rapEscucha=FB.db.collection('rapido').doc(datos.atajo).collection('items').onSnapshot(async s=>{
-    if(s.empty)return;let n=0;const docs=s.docs;
-    for(const d of docs)if(rapAplicar(d.id,d.data()))n++;
-    if(n){guardar();pintar();sonar('moneda')}
+    if(s.empty)return;const docs=s.docs,hechos=[];
+    for(const d of docs){let r=false;try{r=rapAplicar(d.id,d.data())}catch(e){console.warn('atajo',e)}if(r)hechos.push(r)}
+    if(hechos.length){guardar();pintar();sonar('moneda');const r=hechos[0];
+      toast(hechos.length===1?'Anotado: '+(r.txt||r):'Anoté '+hechos.length+' movimientos nuevos');
+      const ym=hoy().slice(0,7);[...new Set(hechos.map(h=>h.cat).filter(Boolean))].forEach(c=>revisarTope(c,ym))}
     for(const d of docs)try{await d.ref.delete()}catch(e){}
   },e=>console.warn('atajo',e));
 }
@@ -2307,6 +2392,10 @@ async function atajoCrear(){
     await rapPublicar(true);rapEscuchar();pintarAtajo()}
   catch(e){if(est)est.textContent=e&&e.code==='permission-denied'?'Falta activar el permiso en Firebase (regla "rapido").':'No se pudo crear. Revisa tu internet e intenta otra vez.'}
 }
+const rapApi=()=>'https://firestore.googleapis.com/v1/projects/'+FB_CFG.projectId+'/databases/(default)/documents/rapido/'+datos.atajo+'/items?key='+FB_CFG.apiKey;
+const RAP_JSON='{"fields":{"tipo":{"stringValue":"gasto"},"cat":{"stringValue":"sms"},"valor":{"integerValue":"1"},"nota":{"stringValue":"MENSAJE"}}}';
+function copiarTxt(txt,btn){const ok=()=>{if(btn){const o=btn.textContent;btn.textContent='Copiado';setTimeout(()=>btn.textContent=o,1800)}};
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok).catch(()=>prompt('Copia esto:',txt));else prompt('Copia esto:',txt)}
 function atajoCopiar(){navigator.clipboard?.writeText(rapUrl()).then(()=>{const b=document.getElementById('ataCop');if(b)b.textContent='Copiado'}).catch(()=>prompt('Copia este enlace:',rapUrl()))}
 function atajoNuevo(){if(!confirm('El enlace viejo dejará de funcionar y tendrás que poner el nuevo en tu atajo. ¿Seguir?'))return;
   const v=datos.atajo;datos.atajo=rapNuevaClave();guardar();if(USUARIO&&FB&&v)FB.db.collection('rapido').doc(v).delete().catch(()=>{});atajoCrear()}
@@ -2327,6 +2416,17 @@ function pintarAtajo(){
      <li>Arriba, cámbiale el nombre a <b>Anotar gasto</b> y toca <b>OK</b>.</li>
      <li>Desliza desde la esquina de arriba a la derecha para abrir el <b>centro de control</b>, mantén presionado un espacio vacío, toca <b>Agregar un control</b>, busca <b>Atajos</b>, elige <b>Anotar gasto</b>.</li></ol>
      <p class="nota">También puedes ponerlo en la pantalla de inicio: abre el enlace en Safari → Compartir → Agregar a inicio.</p></div>
+    <div class="sec"><h4>${P('#2ee6a6')}Anotar solo con los mensajes del banco</h4>
+     <p>Cuando te llegue el SMS del banco ("Compraste $45.000 en Éxito..."), el iPhone lo manda solo a la app: valor, lugar, categoría y cuenta. Sirve con los bancos que avisan por <b>SMS</b> (Bancolombia, Davivienda, Nequi, BBVA y otros).</p>
+     <ol class="pasos">
+      <li>Abre <b>Atajos</b> → abajo <b>Automatización</b> → <b>+</b> (o <b>Nueva automatización</b>).</li>
+      <li>Elige <b>Mensaje</b>. En <b>El mensaje contiene</b> escribe el nombre del banco tal como sale en el SMS (ej: <b>Bancolombia</b>). Marca <b>Ejecutar inmediatamente</b> → <b>Siguiente</b>.</li>
+      <li>Toca <b>Nuevo atajo en blanco</b>. Agrega la acción <b>Codificar URL</b> (en inglés <i>URL Encode</i>) y en ella toca el texto azul y elige <b>Entrada del atajo</b>.</li>
+      <li>Agrega la acción <b>Texto</b> y pega esto: <button class="btn chico" onclick="copiarTxt(RAP_JSON,this)">Copiar texto</button><br>Luego borra la palabra <b>MENSAJE</b> (deja las comillas) y en su lugar toca, arriba del teclado, <b>Texto codificado como URL</b>.</li>
+      <li>Agrega la acción <b>Obtener contenido de URL</b>. Toca <b>URL</b> y pega esta dirección: <button class="btn chico" onclick="copiarTxt(rapApi(),this)">Copiar dirección</button></li>
+      <li>En esa misma acción toca <b>Mostrar más</b>: <b>Método</b> = <b>POST</b>, <b>Cuerpo de la solicitud</b> = <b>Archivo</b> y elige <b>Texto</b>. En <b>Encabezados</b> agrega: clave <b>Content-Type</b>, valor <b>application/json</b>.</li>
+      <li>Toca <b>OK</b>. Repite desde el paso 1 para cada banco que uses (solo cambia el nombre del banco en el paso 2).</li></ol>
+     <p class="nota">Los mensajes de claves o códigos no se anotan. Los retiros en cajero pasan a tu cuenta de Efectivo (si la tienes). Si una compra queda en una categoría equivocada, tócala en Mov. y cámbiala.</p></div>
     <div class="pie" style="position:static;margin:10px 0 0;padding:0;border:0;background:none"><button class="btn peligro" onclick="atajoNuevo()">Cambiar el enlace</button></div>`;
   B.innerHTML=o;
 }
@@ -3009,7 +3109,7 @@ if(location.protocol.startsWith('http')&&'serviceWorker' in navigator)navigator.
 // cuando llega una versión nueva de la app, recarga una sola vez para mostrarla
 if(location.protocol.startsWith('http')&&'serviceWorker' in navigator){const habia=!!navigator.serviceWorker.controller;let recargo=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!habia||recargo)return;recargo=true;location.reload()})}
-pintar();pintarCuenta();irVista(localStorage.getItem('misdeudas_vista')||'mov');
+pintar();pintarCuenta();irVista(localStorage.getItem('misdeudas_vista')||'mov');abrirDesdeAviso();
 try{if(localStorage.getItem(CLAVE_DIAG)||(!datos.perfil?.hecho&&vacio(datos)))abrirDiag()}catch(e){console.error(e)}
 if(ES_WEB){recibirImportacion();
   const reconectar=()=>{if(localStorage.getItem('misdeudas_cuenta')==='1'&&!FB)fbCargar().catch(()=>{fbProm=null})};
