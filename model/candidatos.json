@@ -1,0 +1,1806 @@
+{
+ "generado": "2026-12-26T23:19Z",
+ "reglas": {
+  "probabilidad": "70-85 %",
+  "cuota_minima": 1.4,
+  "objetivo_diario": "15-20 (no se rellena si no hay oportunidades)",
+  "categorias": "validado / en evaluación / experimental según validacion.json (sin cambios)",
+  "nba_en_listas": false
+ },
+ "cobertura": {
+  "2026-12-26": {
+   "futbol": 0,
+   "nba": 4
+  },
+  "2026-12-27": {
+   "futbol": 3,
+   "nba": 12
+  },
+  "2026-12-28": {
+   "futbol": 0,
+   "nba": 4
+  },
+  "2026-12-29": {
+   "futbol": 3,
+   "nba": 9
+  },
+  "2026-12-30": {
+   "futbol": 7,
+   "nba": 6
+  },
+  "2026-12-31": {
+   "futbol": 0,
+   "nba": 9
+  },
+  "2027-01-01": {
+   "futbol": 1,
+   "nba": 6
+  },
+  "2027-01-02": {
+   "futbol": 21,
+   "nba": 10
+  }
+ },
+ "ligas": {
+  "Premier League": 21,
+  "NBA": 60,
+  "Ligue 1": 5,
+  "LaLiga": 4,
+  "Serie A": 5
+ },
+ "candidatos": 18684,
+ "mercados_evaluados": 28,
+ "por_mercado": {
+  "Tiros (jugador)": 4242,
+  "Tiros a puerta (jugador)": 2828,
+  "Faltas (jugador)": 2828,
+  "Tarjetas (jugador)": 1414,
+  "pts (equipo)": 1200,
+  "Córners (equipo)": 700,
+  "Tiros a puerta (equipo)": 700,
+  "Tiros (equipo)": 700,
+  "Faltas (equipo)": 560,
+  "Tarjetas (equipo)": 560,
+  "Tiros a puerta (partido)": 420,
+  "Tiros (partido)": 420,
+  "Córners (partido)": 350,
+  "Faltas (partido)": 350,
+  "Tarjetas (partido)": 350,
+  "Goles": 280,
+  "Resultado": 210,
+  "NBA · Ganador": 120,
+  "Jugadores NBA · Puntos": 71,
+  "Jugadores NBA · Rebotes": 68,
+  "Jugadores NBA · Pts+Reb": 66,
+  "Jugadores NBA · Pts+Reb+Ast": 54,
+  "Jugadores NBA · Pts+Ast": 49,
+  "Jugadores NBA · Ast+Reb": 45,
+  "Jugadores NBA · Triples": 43,
+  "Jugadores NBA · Asistencias": 36,
+  "NBA · Hándicap": 10,
+  "NBA · Total de puntos": 10
+ },
+ "escenarios": {
+  "1.18": {
+   "descartes": {
+    "probabilidad < 70 %": 13380,
+    "probabilidad > 85 % (el modelo no publica tan alto)": 2543,
+    "duplicado o correlacionado con otro pick del mismo partido": 1426,
+    "NBA bloqueada (no demostró 70 % real)": 67,
+    "cuota real sin valor (EV < 0)": 1
+   },
+   "descartes_pct": {
+    "probabilidad < 70 %": 71.6,
+    "probabilidad > 85 % (el modelo no publica tan alto)": 13.6,
+    "duplicado o correlacionado con otro pick del mismo partido": 7.6,
+    "NBA bloqueada (no demostró 70 % real)": 0.4,
+    "cuota real sin valor (EV < 0)": 0.0
+   },
+   "publicables_por_dia": {
+    "2026-12-26": 0,
+    "2026-12-27": 93,
+    "2026-12-28": 0,
+    "2026-12-29": 86,
+    "2026-12-30": 212,
+    "2026-12-31": 0,
+    "2027-01-01": 29,
+    "2027-01-02": 622
+   },
+   "experimentales_por_dia": {
+    "2026-12-26": 0,
+    "2026-12-27": 15,
+    "2026-12-28": 0,
+    "2026-12-29": 21,
+    "2026-12-30": 42,
+    "2026-12-31": 0,
+    "2027-01-01": 8,
+    "2027-01-02": 139
+   },
+   "por_mercado": {
+    "Tiros a puerta (jugador)": 378,
+    "Faltas (jugador)": 247,
+    "Córners (equipo)": 70,
+    "Tiros a puerta (equipo)": 70,
+    "Faltas (equipo)": 69,
+    "Tiros (equipo)": 68,
+    "Tarjetas (equipo)": 58,
+    "Tiros (jugador)": 45,
+    "Tiros a puerta (partido)": 35,
+    "Faltas (partido)": 35,
+    "Tarjetas (partido)": 35,
+    "Goles": 35,
+    "Córners (partido)": 35,
+    "Tiros (partido)": 34,
+    "Resultado": 34,
+    "Tarjetas (jugador)": 19
+   },
+   "por_categoria": {
+    "validado": 70,
+    "en evaluación": 972,
+    "experimental": 225
+   }
+  },
+  "1.30": {
+   "descartes": {
+    "probabilidad < 70 %": 13380,
+    "probabilidad > 85 % (el modelo no publica tan alto)": 2543,
+    "cuota < 1.30": 1528,
+    "duplicado o correlacionado con otro pick del mismo partido": 303,
+    "NBA bloqueada (no demostró 70 % real)": 60
+   },
+   "descartes_pct": {
+    "probabilidad < 70 %": 71.6,
+    "probabilidad > 85 % (el modelo no publica tan alto)": 13.6,
+    "cuota < 1.30": 8.2,
+    "duplicado o correlacionado con otro pick del mismo partido": 1.6,
+    "NBA bloqueada (no demostró 70 % real)": 0.3
+   },
+   "publicables_por_dia": {
+    "2026-12-26": 0,
+    "2026-12-27": 64,
+    "2026-12-28": 0,
+    "2026-12-29": 61,
+    "2026-12-30": 135,
+    "2026-12-31": 0,
+    "2027-01-01": 17,
+    "2027-01-02": 376
+   },
+   "experimentales_por_dia": {
+    "2026-12-26": 0,
+    "2026-12-27": 15,
+    "2026-12-28": 0,
+    "2026-12-29": 18,
+    "2026-12-30": 39,
+    "2026-12-31": 0,
+    "2027-01-01": 7,
+    "2027-01-02": 138
+   },
+   "por_mercado": {
+    "Faltas (jugador)": 229,
+    "Tiros a puerta (jugador)": 138,
+    "Tiros (jugador)": 113,
+    "Córners (equipo)": 52,
+    "Tiros a puerta (equipo)": 47,
+    "Faltas (equipo)": 42,
+    "Tiros (equipo)": 40,
+    "Córners (partido)": 34,
+    "Resultado": 32,
+    "Faltas (partido)": 30,
+    "Tarjetas (equipo)": 28,
+    "Tarjetas (partido)": 27,
+    "Tiros (partido)": 24,
+    "Tiros a puerta (partido)": 18,
+    "Goles": 14,
+    "Tarjetas (jugador)": 2
+   },
+   "por_categoria": {
+    "validado": 52,
+    "en evaluación": 601,
+    "experimental": 217
+   }
+  },
+  "1.40": {
+   "descartes": {
+    "probabilidad < 70 %": 13380,
+    "probabilidad > 85 % (el modelo no publica tan alto)": 2543,
+    "cuota < 1.40": 2430,
+    "NBA bloqueada (no demostró 70 % real)": 55,
+    "duplicado o correlacionado con otro pick del mismo partido": 17
+   },
+   "descartes_pct": {
+    "probabilidad < 70 %": 71.6,
+    "probabilidad > 85 % (el modelo no publica tan alto)": 13.6,
+    "cuota < 1.40": 13.0,
+    "NBA bloqueada (no demostró 70 % real)": 0.3,
+    "duplicado o correlacionado con otro pick del mismo partido": 0.1
+   },
+   "publicables_por_dia": {
+    "2026-12-26": 0,
+    "2026-12-27": 17,
+    "2026-12-28": 0,
+    "2026-12-29": 15,
+    "2026-12-30": 34,
+    "2026-12-31": 0,
+    "2027-01-01": 3,
+    "2027-01-02": 116
+   },
+   "experimentales_por_dia": {
+    "2026-12-26": 0,
+    "2026-12-27": 6,
+    "2026-12-28": 0,
+    "2026-12-29": 10,
+    "2026-12-30": 17,
+    "2026-12-31": 0,
+    "2027-01-01": 2,
+    "2027-01-02": 39
+   },
+   "por_mercado": {
+    "Faltas (jugador)": 81,
+    "Tiros (jugador)": 49,
+    "Tiros a puerta (jugador)": 24,
+    "Tiros a puerta (equipo)": 13,
+    "Córners (equipo)": 12,
+    "Resultado": 11,
+    "Faltas (equipo)": 10,
+    "Tiros a puerta (partido)": 9,
+    "Tiros (partido)": 9,
+    "Tarjetas (equipo)": 9,
+    "Tiros (equipo)": 8,
+    "Córners (partido)": 8,
+    "Faltas (partido)": 6,
+    "Tarjetas (partido)": 5,
+    "Goles": 5
+   },
+   "por_categoria": {
+    "validado": 12,
+    "en evaluación": 173,
+    "experimental": 74
+   }
+  }
+ },
+ "ranking": {
+  "2026-12-26": [],
+  "2026-12-27": [
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T19:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "C Palace vs Arsenal",
+    "mercado": "Córners (equipo)",
+    "txt": "C Palace: más de 2.5 córners",
+    "p": 0.705,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     72.9,
+     85.0
+    ],
+    "cat": "validado"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T14:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Coventry vs Chelsea",
+    "mercado": "Córners (equipo)",
+    "txt": "Coventry: menos de 5.5 córners",
+    "p": 0.7023,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     72.9,
+     85.0
+    ],
+    "cat": "validado"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T19:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "C Palace vs Arsenal",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Jefferson Lerma: menos de 0.5 tiros a puerta",
+    "p": 0.7133,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T19:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "C Palace vs Arsenal",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Adam Wharton: menos de 0.5 tiros a puerta",
+    "p": 0.7118,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T14:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Coventry vs Chelsea",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Stephen Mfuni: menos de 0.5 tiros a puerta",
+    "p": 0.7087,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T19:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "C Palace vs Arsenal",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Declan Rice: menos de 0.5 tiros a puerta",
+    "p": 0.703,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T19:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "C Palace vs Arsenal",
+    "mercado": "Tiros (partido)",
+    "txt": "menos de 28.5 tiros",
+    "p": 0.7117,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.7,
+     88.0
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T16:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Man Utd vs Nottm Forest",
+    "mercado": "Faltas (jugador)",
+    "txt": "Bruno Fernandes: menos de 1.5 faltas",
+    "p": 0.7148,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T14:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Coventry vs Chelsea",
+    "mercado": "Faltas (jugador)",
+    "txt": "Moisés Caicedo: más de 0.5 faltas",
+    "p": 0.7126,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T19:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "C Palace vs Arsenal",
+    "mercado": "Faltas (jugador)",
+    "txt": "Ben Chilwell: menos de 1.5 faltas",
+    "p": 0.7117,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T16:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Man Utd vs Nottm Forest",
+    "mercado": "Faltas (jugador)",
+    "txt": "Ryan Yates: menos de 1.5 faltas",
+    "p": 0.7116,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T16:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Man Utd vs Nottm Forest",
+    "mercado": "Faltas (jugador)",
+    "txt": "Joshua Zirkzee: menos de 1.5 faltas",
+    "p": 0.7079,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T19:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "C Palace vs Arsenal",
+    "mercado": "Faltas (jugador)",
+    "txt": "Bruno Guimarães: menos de 1.5 faltas",
+    "p": 0.7078,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T19:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "C Palace vs Arsenal",
+    "mercado": "Faltas (jugador)",
+    "txt": "Kai Havertz: menos de 1.5 faltas",
+    "p": 0.7065,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T16:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Man Utd vs Nottm Forest",
+    "mercado": "Faltas (jugador)",
+    "txt": "Mason Mount: más de 0.5 faltas",
+    "p": 0.7028,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T14:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Coventry vs Chelsea",
+    "mercado": "Tiros a puerta (equipo)",
+    "txt": "Chelsea: más de 3.5 tiros a puerta",
+    "p": 0.7049,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     61.5,
+     78.2
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T16:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Man Utd vs Nottm Forest",
+    "mercado": "Faltas (equipo)",
+    "txt": "Man Utd: más de 8.5 faltas",
+    "p": 0.7071,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     60.3,
+     78.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T16:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Man Utd vs Nottm Forest",
+    "mercado": "Tiros (jugador)",
+    "txt": "Youri Tielemans: menos de 1.5 tiros",
+    "p": 0.7127,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     64.5,
+     72.9
+    ],
+    "cat": "experimental"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T14:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Coventry vs Chelsea",
+    "mercado": "Tiros (jugador)",
+    "txt": "Jack Rudoni: menos de 2.5 tiros",
+    "p": 0.7097,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     64.5,
+     72.9
+    ],
+    "cat": "experimental"
+   },
+   {
+    "dia": "2026-12-27",
+    "at": "2026-12-27T16:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Man Utd vs Nottm Forest",
+    "mercado": "Tiros (jugador)",
+    "txt": "Kobbie Mainoo: más de 0.5 tiros",
+    "p": 0.7,
+    "justa": 1.43,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     64.5,
+     72.9
+    ],
+    "cat": "experimental"
+   }
+  ],
+  "2026-12-28": [],
+  "2026-12-29": [
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Hull vs Leeds",
+    "mercado": "Faltas (partido)",
+    "txt": "menos de 23.5 faltas",
+    "p": 0.7045,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.8,
+     87.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Spurs vs Brighton",
+    "mercado": "Faltas (partido)",
+    "txt": "más de 21.5 faltas",
+    "p": 0.7024,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.8,
+     87.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Everton vs Man City",
+    "mercado": "Faltas (jugador)",
+    "txt": "Tyler Dibling: más de 0.5 faltas",
+    "p": 0.716,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Spurs vs Brighton",
+    "mercado": "Faltas (jugador)",
+    "txt": "Pascal Struijk: menos de 1.5 faltas",
+    "p": 0.7124,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Hull vs Leeds",
+    "mercado": "Faltas (jugador)",
+    "txt": "Mohamed Belloumi: menos de 1.5 faltas",
+    "p": 0.7109,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Spurs vs Brighton",
+    "mercado": "Faltas (jugador)",
+    "txt": "Luka Vuskovic: más de 0.5 faltas",
+    "p": 0.7088,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Hull vs Leeds",
+    "mercado": "Faltas (jugador)",
+    "txt": "Lucas Gourna-Douath: menos de 1.5 faltas",
+    "p": 0.7069,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Everton vs Man City",
+    "mercado": "Faltas (jugador)",
+    "txt": "Jack Grealish: menos de 1.5 faltas",
+    "p": 0.7058,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Everton vs Man City",
+    "mercado": "Faltas (jugador)",
+    "txt": "Josko Gvardiol: más de 0.5 faltas",
+    "p": 0.7046,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Everton vs Man City",
+    "mercado": "Faltas (jugador)",
+    "txt": "Hayden Hackney: menos de 1.5 faltas",
+    "p": 0.7045,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Everton vs Man City",
+    "mercado": "Faltas (jugador)",
+    "txt": "Enzo Fernández: menos de 1.5 faltas",
+    "p": 0.7032,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Hull vs Leeds",
+    "mercado": "Resultado",
+    "txt": "No hay empate",
+    "p": 0.7095,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     61.9,
+     81.8
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Spurs vs Brighton",
+    "mercado": "Resultado",
+    "txt": "No hay empate",
+    "p": 0.706,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     61.9,
+     81.8
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Everton vs Man City",
+    "mercado": "Goles",
+    "txt": "Menos de 3.5 goles",
+    "p": 0.7076,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     60.5,
+     84.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Hull vs Leeds",
+    "mercado": "Faltas (equipo)",
+    "txt": "Leeds: más de 8.5 faltas",
+    "p": 0.7084,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     60.3,
+     78.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Everton vs Man City",
+    "mercado": "Tiros (jugador)",
+    "txt": "Iliman Ndiaye: menos de 2.5 tiros",
+    "p": 0.7105,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     64.5,
+     72.9
+    ],
+    "cat": "experimental"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Spurs vs Brighton",
+    "mercado": "Tiros (jugador)",
+    "txt": "Sandro Tonali: más de 0.5 tiros",
+    "p": 0.7069,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     64.5,
+     72.9
+    ],
+    "cat": "experimental"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Hull vs Leeds",
+    "mercado": "Tiros (jugador)",
+    "txt": "Ao Tanaka: menos de 1.5 tiros",
+    "p": 0.7057,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     64.5,
+     72.9
+    ],
+    "cat": "experimental"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Everton vs Man City",
+    "mercado": "Tiros (jugador)",
+    "txt": "James Garner: más de 0.5 tiros",
+    "p": 0.7021,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     64.5,
+     72.9
+    ],
+    "cat": "experimental"
+   },
+   {
+    "dia": "2026-12-29",
+    "at": "2026-12-29T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Everton vs Man City",
+    "mercado": "Tiros (jugador)",
+    "txt": "James Tarkowski: menos de 0.5 tiros",
+    "p": 0.7021,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     64.5,
+     72.9
+    ],
+    "cat": "experimental"
+   }
+  ],
+  "2026-12-30": [
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Man Utd vs Sunderland",
+    "mercado": "Córners (equipo)",
+    "txt": "Sunderland: menos de 4.5 córners",
+    "p": 0.7152,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     72.9,
+     85.0
+    ],
+    "cat": "validado"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "C Palace vs Bournemouth",
+    "mercado": "Córners (equipo)",
+    "txt": "C Palace: más de 2.5 córners",
+    "p": 0.709,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     72.9,
+     85.0
+    ],
+    "cat": "validado"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Coventry vs Brentford",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Gustavo Hamer: menos de 0.5 tiros a puerta",
+    "p": 0.7167,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Man Utd vs Sunderland",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Harry Maguire: menos de 0.5 tiros a puerta",
+    "p": 0.7109,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Man Utd vs Sunderland",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Andrey Santos: menos de 0.5 tiros a puerta",
+    "p": 0.7095,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Coventry vs Brentford",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Stephen Mfuni: menos de 0.5 tiros a puerta",
+    "p": 0.7072,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Coventry vs Brentford",
+    "mercado": "Faltas (partido)",
+    "txt": "menos de 23.5 faltas",
+    "p": 0.7153,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.8,
+     87.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "C Palace vs Bournemouth",
+    "mercado": "Faltas (partido)",
+    "txt": "menos de 25.5 faltas",
+    "p": 0.7132,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.8,
+     87.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Aston Villa vs Liverpool",
+    "mercado": "Faltas (partido)",
+    "txt": "menos de 27.5 faltas",
+    "p": 0.7102,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.8,
+     87.5
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Ipswich vs Chelsea",
+    "mercado": "Tiros (partido)",
+    "txt": "menos de 28.5 tiros",
+    "p": 0.7009,
+    "justa": 1.43,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.7,
+     88.0
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Newcastle vs Nottm Forest",
+    "mercado": "Faltas (jugador)",
+    "txt": "Xaver Schlager: más de 0.5 faltas",
+    "p": 0.7157,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Newcastle vs Nottm Forest",
+    "mercado": "Faltas (jugador)",
+    "txt": "Ryan Yates: menos de 1.5 faltas",
+    "p": 0.7153,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Fulham vs Arsenal",
+    "mercado": "Faltas (jugador)",
+    "txt": "Bruno Guimarães: menos de 1.5 faltas",
+    "p": 0.7146,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Fulham vs Arsenal",
+    "mercado": "Faltas (jugador)",
+    "txt": "Kai Havertz: menos de 1.5 faltas",
+    "p": 0.7133,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Ipswich vs Chelsea",
+    "mercado": "Faltas (jugador)",
+    "txt": "Moisés Caicedo: más de 0.5 faltas",
+    "p": 0.7118,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Ipswich vs Chelsea",
+    "mercado": "Faltas (jugador)",
+    "txt": "Issa Diop: menos de 1.5 faltas",
+    "p": 0.7114,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Man Utd vs Sunderland",
+    "mercado": "Faltas (jugador)",
+    "txt": "Wilson Isidor: más de 0.5 faltas",
+    "p": 0.711,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Aston Villa vs Liverpool",
+    "mercado": "Faltas (jugador)",
+    "txt": "Dominik Szoboszlai: más de 0.5 faltas",
+    "p": 0.7106,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T19:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Man Utd vs Sunderland",
+    "mercado": "Faltas (jugador)",
+    "txt": "Noah Sadiki: menos de 1.5 faltas",
+    "p": 0.7096,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2026-12-30",
+    "at": "2026-12-30T20:15Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Aston Villa vs Liverpool",
+    "mercado": "Faltas (jugador)",
+    "txt": "Trey Nyoni: menos de 1.5 faltas",
+    "p": 0.7093,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   }
+  ],
+  "2026-12-31": [],
+  "2027-01-01": [
+   {
+    "dia": "2027-01-01",
+    "at": "2027-01-01T20:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Leeds vs Everton",
+    "mercado": "Faltas (jugador)",
+    "txt": "James Garner: más de 0.5 faltas",
+    "p": 0.7133,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2027-01-01",
+    "at": "2027-01-01T20:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Leeds vs Everton",
+    "mercado": "Faltas (jugador)",
+    "txt": "Sean Longstaff: menos de 1.5 faltas",
+    "p": 0.7093,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     67.3,
+     74.4
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2027-01-01",
+    "at": "2027-01-01T20:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Leeds vs Everton",
+    "mercado": "Resultado",
+    "txt": "No hay empate",
+    "p": 0.7082,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     61.9,
+     81.8
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2027-01-01",
+    "at": "2027-01-01T20:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Leeds vs Everton",
+    "mercado": "Tiros (jugador)",
+    "txt": "James Tarkowski: menos de 0.5 tiros",
+    "p": 0.7134,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     64.5,
+     72.9
+    ],
+    "cat": "experimental"
+   },
+   {
+    "dia": "2027-01-01",
+    "at": "2027-01-01T20:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Leeds vs Everton",
+    "mercado": "Córners (partido)",
+    "txt": "menos de 11.5 córners",
+    "p": 0.7034,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     55.1,
+     73.3
+    ],
+    "cat": "experimental"
+   }
+  ],
+  "2027-01-02": [
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T13:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Rayo vs Atlético",
+    "mercado": "Córners (equipo)",
+    "txt": "Rayo: menos de 6.5 córners",
+    "p": 0.7159,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     72.9,
+     85.0
+    ],
+    "cat": "validado"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T20:00Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Toulouse vs Angers",
+    "mercado": "Córners (equipo)",
+    "txt": "Angers: más de 2.5 córners",
+    "p": 0.7149,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     72.9,
+     85.0
+    ],
+    "cat": "validado"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T15:15Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Levante vs Valencia",
+    "mercado": "Córners (equipo)",
+    "txt": "Levante: más de 3.5 córners",
+    "p": 0.7126,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     72.9,
+     85.0
+    ],
+    "cat": "validado"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T14:00Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Fiorentina vs Lazio",
+    "mercado": "Córners (equipo)",
+    "txt": "Lazio: menos de 5.5 córners",
+    "p": 0.7121,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     72.9,
+     85.0
+    ],
+    "cat": "validado"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T20:00Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Monaco vs Nice",
+    "mercado": "Córners (equipo)",
+    "txt": "Monaco: menos de 6.5 córners",
+    "p": 0.7081,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     72.9,
+     85.0
+    ],
+    "cat": "validado"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T17:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Bournemouth vs Aston Villa",
+    "mercado": "Córners (equipo)",
+    "txt": "Aston Villa: más de 2.5 córners",
+    "p": 0.7039,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     72.9,
+     85.0
+    ],
+    "cat": "validado"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T19:45Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Monza vs Milan",
+    "mercado": "Córners (equipo)",
+    "txt": "Monza: más de 2.5 córners",
+    "p": 0.7017,
+    "justa": 1.43,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     72.9,
+     85.0
+    ],
+    "cat": "validado"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T15:00Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Brentford vs C Palace",
+    "mercado": "Córners (equipo)",
+    "txt": "Brentford: más de 4.5 córners",
+    "p": 0.7009,
+    "justa": 1.43,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     72.9,
+     85.0
+    ],
+    "cat": "validado"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T12:30Z",
+    "dep": "futbol",
+    "liga": "Premier League",
+    "partido": "Brighton vs Man Utd",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Jack Hinshelwood: menos de 1.5 tiros a puerta",
+    "p": 0.7164,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T13:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Rayo vs Atlético",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Jorge de Frutos: menos de 1.5 tiros a puerta",
+    "p": 0.716,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T14:00Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Fiorentina vs Lazio",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Fisayo Dele-Bashiru: menos de 0.5 tiros a puerta",
+    "p": 0.7148,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T11:30Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Cagliari vs Genoa",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Alessandro Romano: menos de 0.5 tiros a puerta",
+    "p": 0.7136,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T11:30Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Cagliari vs Genoa",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Harry Winks: menos de 0.5 tiros a puerta",
+    "p": 0.7136,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T13:00Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Rayo vs Atlético",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Florian Lejeune: menos de 0.5 tiros a puerta",
+    "p": 0.7124,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T14:00Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Fiorentina vs Lazio",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Cher Ndour: menos de 0.5 tiros a puerta",
+    "p": 0.7123,
+    "justa": 1.4,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T11:30Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "Cagliari vs Genoa",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Mikael Ellertsson: menos de 0.5 tiros a puerta",
+    "p": 0.7107,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T20:00Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Toulouse vs Angers",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Casper Tengstedt: más de 0.5 tiros a puerta",
+    "p": 0.7097,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T17:30Z",
+    "dep": "futbol",
+    "liga": "LaLiga",
+    "partido": "Real Sociedad vs Osasuna",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Raúl Moro: menos de 0.5 tiros a puerta",
+    "p": 0.7095,
+    "justa": 1.41,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T17:00Z",
+    "dep": "futbol",
+    "liga": "Serie A",
+    "partido": "AS Roma vs Frosinone",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Nahuel Molina: menos de 0.5 tiros a puerta",
+    "p": 0.7059,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   },
+   {
+    "dia": "2027-01-02",
+    "at": "2027-01-02T16:00Z",
+    "dep": "futbol",
+    "liga": "Ligue 1",
+    "partido": "Brest vs Marseille",
+    "mercado": "Tiros a puerta (jugador)",
+    "txt": "Ludovic Ajorque: más de 0.5 tiros a puerta",
+    "p": 0.7051,
+    "justa": 1.42,
+    "cuota": null,
+    "ev_pct": null,
+    "acierto_real_ic95": [
+     68.7,
+     79.7
+    ],
+    "cat": "en evaluación"
+   }
+  ]
+ }
+}

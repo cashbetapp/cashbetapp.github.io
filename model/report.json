@@ -1,0 +1,340 @@
+{
+ "fecha": "2026-12-26",
+ "corte": "2026-02-01",
+ "futbol": {
+  "ajustes": {
+   "xi": 0.0015,
+   "ridge": 6.0,
+   "wsot": 0.7,
+   "rho": -0.1,
+   "disp": 3.0
+  },
+  "partidos_prueba": 2204,
+  "1X2_acierto": 51.4,
+  "1X2_acierto_siempre_local": 44.7,
+  "1X2_por_liga": {
+   "eng.1": 45.2,
+   "esp.1": 54.7,
+   "ita.1": 56.7,
+   "ger.1": 55.3,
+   "fra.1": 52.2,
+   "uefa.champions": 56.0,
+   "col.1": 49.7,
+   "mex.1": 44.8
+  },
+  "mercados": {
+   "Gana local": {
+    "n": 2204,
+    "ll": 0.6376,
+    "ll_base": 0.6875,
+    "acierto": 0.6411,
+    "acierto_base": 0.5531
+   },
+   "Empate": {
+    "n": 2204,
+    "ll": 0.5626,
+    "ll_base": 0.5668,
+    "acierto": 0.7459,
+    "acierto_base": 0.7459
+   },
+   "Gana visitante": {
+    "n": 2204,
+    "ll": 0.5628,
+    "ll_base": 0.61,
+    "acierto": 0.7196,
+    "acierto_base": 0.701
+   },
+   "Ambos marcan": {
+    "n": 2204,
+    "ll": 0.6802,
+    "ll_base": 0.6854,
+    "acierto": 0.5712,
+    "acierto_base": 0.5622
+   },
+   "Más de 1.5 goles": {
+    "n": 2204,
+    "ll": 0.5195,
+    "ll_base": 0.5258,
+    "acierto": 0.7809,
+    "acierto_base": 0.7809
+   },
+   "Más de 2.5 goles": {
+    "n": 2204,
+    "ll": 0.6759,
+    "ll_base": 0.6887,
+    "acierto": 0.5712,
+    "acierto_base": 0.5472
+   },
+   "Más de 3.5 goles": {
+    "n": 2204,
+    "ll": 0.6063,
+    "ll_base": 0.6226,
+    "acierto": 0.6887,
+    "acierto_base": 0.6856
+   },
+   "Más de 8.5 córners": {
+    "n": 2193,
+    "ll": 0.6839,
+    "ll_base": 0.6642,
+    "acierto": 0.5559,
+    "acierto_base": 0.6197
+   },
+   "Más de 9.5 córners": {
+    "n": 2193,
+    "ll": 0.6957,
+    "ll_base": 0.6931,
+    "acierto": 0.5285,
+    "acierto_base": 0.5039
+   },
+   "Más de 10.5 córners": {
+    "n": 2193,
+    "ll": 0.6648,
+    "ll_base": 0.667,
+    "acierto": 0.6101,
+    "acierto_base": 0.6138
+   }
+  },
+  "calibracion": [
+   {
+    "rango": "50-60%",
+    "n": 8667,
+    "dijo": 54.8,
+    "paso": 54.2
+   },
+   {
+    "rango": "60-70%",
+    "n": 6041,
+    "dijo": 64.8,
+    "paso": 63.5
+   },
+   {
+    "rango": "70-80%",
+    "n": 5633,
+    "dijo": 74.3,
+    "paso": 74.5
+   },
+   {
+    "rango": "80-90%",
+    "n": 1557,
+    "dijo": 83.5,
+    "paso": 82.9
+   },
+   {
+    "rango": "90-100%",
+    "n": 109,
+    "dijo": 92.4,
+    "paso": 89.9
+   }
+  ],
+  "cal_mercado": {
+   "col.1": {
+    "1X": {
+     "n": 508,
+     "dijo": 0.7556,
+     "paso": 0.7874
+    },
+    "12": {
+     "n": 562,
+     "dijo": 0.7157,
+     "paso": 0.7171
+    },
+    "mas_1.5": {
+     "n": 527,
+     "dijo": 0.7179,
+     "paso": 0.7211
+    },
+    "menos_2.5": {
+     "n": 180,
+     "dijo": 0.6493,
+     "paso": 0.5667
+    },
+    "menos_3.5": {
+     "n": 552,
+     "dijo": 0.7682,
+     "paso": 0.7699
+    },
+    "X2": {
+     "n": 201,
+     "dijo": 0.674,
+     "paso": 0.6318
+    },
+    "btts_no": {
+     "n": 57,
+     "dijo": 0.6287,
+     "paso": 0.5789
+    },
+    "1": {
+     "n": 66,
+     "dijo": 0.6567,
+     "paso": 0.697
+    },
+    "btts_si": {
+     "n": 14,
+     "dijo": 0.6196,
+     "paso": 0.7143
+    },
+    "mas_2.5": {
+     "n": 18,
+     "dijo": 0.6363,
+     "paso": 0.5
+    },
+    "2": {
+     "n": 1,
+     "dijo": 0.6421,
+     "paso": 0.0
+    }
+   },
+   "mex.1": {
+    "1X": {
+     "n": 335,
+     "dijo": 0.7313,
+     "paso": 0.7493
+    },
+    "12": {
+     "n": 438,
+     "dijo": 0.7423,
+     "paso": 0.7352
+    },
+    "mas_1.5": {
+     "n": 438,
+     "dijo": 0.7955,
+     "paso": 0.7877
+    },
+    "menos_3.5": {
+     "n": 379,
+     "dijo": 0.6818,
+     "paso": 0.6702
+    },
+    "X2": {
+     "n": 189,
+     "dijo": 0.6942,
+     "paso": 0.672
+    },
+    "btts_si": {
+     "n": 131,
+     "dijo": 0.6304,
+     "paso": 0.5191
+    },
+    "1": {
+     "n": 48,
+     "dijo": 0.6503,
+     "paso": 0.6875
+    },
+    "mas_2.5": {
+     "n": 108,
+     "dijo": 0.6373,
+     "paso": 0.5185
+    },
+    "menos_2.5": {
+     "n": 2,
+     "dijo": 0.6145,
+     "paso": 0.0
+    },
+    "2": {
+     "n": 3,
+     "dijo": 0.6258,
+     "paso": 0.6667
+    }
+   }
+  }
+ },
+ "nba": {
+  "ajustes": {
+   "xi": 0.012,
+   "freno": 5.0,
+   "coef_margen": 1.069,
+   "pts_por_ausencias": -18.49,
+   "pts_por_b2b": -1.27
+  },
+  "partidos_prueba": 1050,
+  "ganador": {
+   "acierto_solo_ratings": 69.2,
+   "acierto_con_ausencias_y_cansancio": 69.3,
+   "acierto_siempre_local": 53.2,
+   "ll_solo_ratings": 0.6002,
+   "ll_con_factores": 0.5919,
+   "ll_base": 0.6912
+  },
+  "margen_error_medio": 11.58,
+  "total_error_medio": 14.84,
+  "total_error_medio_base": 15.74,
+  "calibracion_ganador": [
+   {
+    "rango": "50-60%",
+    "n": 360,
+    "dijo": 55.0,
+    "paso": 57.2
+   },
+   {
+    "rango": "60-70%",
+    "n": 290,
+    "dijo": 65.0,
+    "paso": 70.3
+   },
+   {
+    "rango": "70-80%",
+    "n": 263,
+    "dijo": 74.4,
+    "paso": 75.3
+   },
+   {
+    "rango": "80-90%",
+    "n": 122,
+    "dijo": 83.8,
+    "paso": 86.9
+   },
+   {
+    "rango": "90-100%",
+    "n": 15,
+    "dijo": 91.5,
+    "paso": 93.3
+   }
+  ]
+ },
+ "nba_props": {
+  "PTS": {
+   "n": 22324,
+   "error_modelo": 4.71,
+   "error_promedio_simple": 4.9,
+   "mejora_%": 3.9
+  },
+  "REB": {
+   "n": 22324,
+   "error_modelo": 1.91,
+   "error_promedio_simple": 1.95,
+   "mejora_%": 1.9
+  },
+  "AST": {
+   "n": 22324,
+   "error_modelo": 1.37,
+   "error_promedio_simple": 1.41,
+   "mejora_%": 2.2
+  },
+  "3PM": {
+   "n": 22324,
+   "error_modelo": 0.9,
+   "error_promedio_simple": 0.91,
+   "mejora_%": 1.3
+  }
+ },
+ "parametros": {
+  "futbol": {
+   "xi": 0.0015,
+   "ridge": 6.0,
+   "wsot": 0.7,
+   "rho": -0.1,
+   "disp": 3.0
+  },
+  "nba": {
+   "xi": 0.012,
+   "ridge": 5.0,
+   "coef": [
+    1.0686967083773629,
+    -18.487032580363987,
+    -1.268097724139738,
+    -0.2857862173376484
+   ],
+   "sd": 14.339126264329485
+  }
+ }
+}
